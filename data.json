@@ -17,7 +17,6 @@
     ],
     "interests": [
       "System Identification",
-      "Real-Time Optimization of Autonomous Systems",
       "Multi-Agent Systems",
       "Machine Learning",
       "Control Theory"
@@ -32,17 +31,11 @@
       "detail": "Supervisor: Lecturer Dan Yu"
     },
     {
-      "period": "Feb 2021 – Jun 2023",
+      "period": "Sept 2019 – Jun 2023",
       "school": "Shenyang Aerospace University (SAU)",
       "degree": "Bachelor of Engineering in Aircraft Design and Engineering",
       "detail": "Undergraduate Thesis: \"Comparative Study of Population-Based Metaheuristic Algorithms\" (Supervised by Associate Prof. Yiming Du)."
     },
-    {
-      "period": "Sept 2019 – Feb 2021",
-      "school": "Shenyang Aerospace University (SAU)",
-      "degree": "Major in Mechanical Engineering (transferred to Aircraft Design and Engineering)",
-      "detail": "Foundational coursework in mechanical engineering before transferring to Aircraft Design and Engineering."
-    }
   ],
   "experience": [
     {
