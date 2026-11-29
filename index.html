@@ -1312,15 +1312,25 @@
       } catch (e) {}
     }
 
+    function getPublicationCategory(pub) {
+      const arxivUrl = (pub.links && pub.links.arxiv) || pub.arxiv || '';
+      if (String(arxivUrl).trim()) return 'preprint';
+
+      const status = String(pub.status || '').trim().toLowerCase();
+      const isAccepted = ['accepted', 'published', 'in press'].includes(status);
+      if (isAccepted && pub.type === 'journal') return 'journal';
+      if (isAccepted && pub.type === 'conference') return 'conference';
+      return 'submitted';
+    }
+
     function renderPubTabs() {
       const pubs = siteData.publications || [];
-      const isSubmittedPublication = pub => ['submitted', 'under review'].includes(String(pub.status || '').trim().toLowerCase());
       const counts = {
         all: pubs.length,
-        journal: pubs.filter(p => p.type === 'journal').length,
-        conference: pubs.filter(p => p.type === 'conference').length,
-        preprint: pubs.filter(p => p.type === 'preprint').length,
-        submitted: pubs.filter(isSubmittedPublication).length
+        journal: pubs.filter(p => getPublicationCategory(p) === 'journal').length,
+        conference: pubs.filter(p => getPublicationCategory(p) === 'conference').length,
+        preprint: pubs.filter(p => getPublicationCategory(p) === 'preprint').length,
+        submitted: pubs.filter(p => getPublicationCategory(p) === 'submitted').length
       };
       const labels = {
         all: `All (${counts.all})`,
@@ -1340,9 +1350,7 @@
       const container = document.getElementById('pub-list');
       const q = state.searchQuery.trim().toLowerCase();
       const filtered = (siteData.publications || []).filter(pub => {
-        if (state.pubFilter === 'submitted') {
-          if (!['submitted', 'under review'].includes(String(pub.status || '').trim().toLowerCase())) return false;
-        } else if (state.pubFilter !== 'all' && pub.type !== state.pubFilter) return false;
+        if (state.pubFilter !== 'all' && getPublicationCategory(pub) !== state.pubFilter) return false;
         if (state.selectedOnly && !pub.selected) return false;
         if (q) {
           const hay = [pub.title, pub.venueShort, pub.venueFull, pub.abstract, ...(Array.isArray(pub.authors) ? pub.authors : typeof pub.authors === 'string' ? pub.authors.split(',') : []).map(a => typeof a === 'string' ? a : (a && a.name) || '')].join(' ').toLowerCase();
