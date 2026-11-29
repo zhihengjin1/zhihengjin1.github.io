@@ -1,0 +1,122 @@
+{
+  "profile": {
+    "name": {
+      "zh": "金志恒",
+      "en": "Zhiheng Jin"
+    },
+    "role": {
+      "zh": "博士研究生 / 研究员",
+      "en": "Ph.D. Student / Researcher"
+    },
+    "affiliation": {
+      "zh": "示例大学计算机学院",
+      "en": "School of Computer Science, Example University"
+    },
+    "email": "zhihengjin1@example.com",
+    "bio": {
+      "zh": [
+        "个人简介第一段：请在此替换为您的学术背景与研究方向介绍。"
+      ],
+      "en": [
+        "Bio paragraph 1: Please replace this with your academic background and research interests."
+      ]
+    },
+    "interests": {
+      "zh": ["人工智能", "机器学习"],
+      "en": ["Artificial Intelligence", "Machine Learning"]
+    }
+  },
+  "news": [
+    {
+      "date": "2026-11",
+      "zh": "个人学术主页正式上线，欢迎交流！",
+      "en": "Launched my personal academic homepage!"
+    }
+  ],
+  "publications": [
+    {
+      "id": "pub-2026-example",
+      "type": "conference",
+      "venueShort": "Conf 2026",
+      "selected": true,
+      "title": {
+        "zh": "示例论文标题",
+        "en": "Example Paper Title"
+      },
+      "authors": [
+        { "name": "Zhiheng Jin", "isMe": true },
+        { "name": "Co-Author", "isMe": false }
+      ],
+      "venueFull": {
+        "zh": "国际会议论文集，2026",
+        "en": "Proceedings of Example Conference, 2026"
+      },
+      "abstract": {
+        "zh": "此处填写论文摘要内容。",
+        "en": "Example abstract of the paper."
+      },
+      "paperUrl": "files/example-paper.pdf",
+      "codeUrl": "https://github.com/zhihengjin1",
+      "bibtex": "@inproceedings{jin2026example,\n  title={Example Paper Title},\n  author={Jin, Zhiheng and Co-Author},\n  booktitle={Example Conference},\n  year={2026}\n}"
+    }
+  ],
+  "education": [
+    {
+      "school": {
+        "zh": "示例大学",
+        "en": "Example University"
+      },
+      "period": "2022 - 2026",
+      "degree": {
+        "zh": "计算机科学博士",
+        "en": "Ph.D. in Computer Science"
+      },
+      "detail": {
+        "zh": "研究方向：人工智能与机器学习。",
+        "en": "Research focus: Artificial Intelligence and Machine Learning."
+      }
+    }
+  ],
+  "experience": [
+    {
+      "org": {
+        "zh": "示例研究院",
+        "en": "Example Research Lab"
+      },
+      "period": "2025.06 - 2025.09",
+      "role": {
+        "zh": "研究实习生",
+        "en": "Research Intern"
+      },
+      "mentor": {
+        "zh": "导师姓名",
+        "en": "Mentor Name"
+      },
+      "highlights": {
+        "zh": ["参与核心算法设计与实验评估。"],
+        "en": ["Worked on core algorithm design and experimental evaluation."]
+      }
+    }
+  ],
+  "service": [
+    {
+      "category": {
+        "zh": "学术审稿",
+        "en": "Academic Reviewing"
+      },
+      "items": [
+        {
+          "title": {
+            "zh": "会议审稿人",
+            "en": "Conference Reviewer"
+          },
+          "period": "2025 - 2026",
+          "detail": {
+            "zh": "NeurIPS, ICML, ICLR 审稿人。",
+            "en": "Reviewer for NeurIPS, ICML, ICLR."
+          }
+        }
+      ]
+    }
+  ]
+}
