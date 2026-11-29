@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>个人学术主页 | Academic Homepage</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', '"PingFang SC"', '"Hiragino Sans GB"', '"Microsoft YaHei"', 'sans-serif'],
+            serif: ['Georgia', '"Noto Serif SC"', '"Songti SC"', 'serif'],
+            mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace']
+          },
+          colors: {
+            academic: {
+              50: '#f4f7fb',
+              100: '#e6eef7',
+              200: '#c8dbf0',
+              500: '#2d5a88',
+              600: '#1e446b',
+              700: '#163452',
+              800: '#0f243a'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    }
+    .nav-link {
+      position: relative;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -2px;
+      width: 0;
+      height: 1.5px;
+      background-color: currentColor;
+      transition: width 0.2s ease;
+    }
+    .nav-link:hover::after {
+      width: 100%;
+    }
+    .fade-in {
+      animation: fadeIn 0.25s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="bg-[#fcfcfd] text-slate-800 dark:bg-slate-950 dark:text-slate-200 font-sans antialiased transition-colors duration-200">
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-40 border-b border-slate-200/80 dark:border-slate-800/80 bg-[#fcfcfd]/90 dark:bg-slate-950/90 backdrop-blur-md">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
+      <a href="#about" class="font-serif font-semibold text-base sm:text-lg tracking-tight text-slate-900 dark:text-white truncate" id="nav-brand">
+        你的姓名
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex items-center gap-5 text-sm text-slate-600 dark:text-slate-300" aria-label="Main navigation">
+        <a href="#about" class="nav-link hover:text-academic-600 dark:hover:text-sky-400 transition-colors" data-i18n="navAbout">简介</a>
+        <a href="#news" class="nav-link hover:text-academic-600 dark:hover:text-sky-400 transition-colors" data-i18n="navNews">动态</a>
+        <a href="#publications" class="nav-link hover:text-academic-600 dark:hover:text-sky-400 transition-colors" data-i18n="navPubs">科研文章</a>
+        <a href="#education" class="nav-link hover:text-academic-600 dark:hover:text-sky-400 transition-colors" data-i18n="navEdu">教育经历</a>
+        <a href="#experience" class="nav-link hover:text-academic-600 dark:hover:text-sky-400 transition-colors" data-i18n="navExp">实习与经历</a>
+        <a href="#service" class="nav-link hover:text-academic-600 dark:hover:text-sky-400 transition-colors" data-i18n="navService">学术服务与教学</a>
+      </nav>
+
+      <!-- Utility Controls -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button id="btn-lang" type="button" class="px-2.5 py-1.5 text-xs font-medium rounded-md border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" title="Switch Language">
+          EN
+        </button>
+        <button id="btn-theme" type="button" class="p-1.5 rounded-md border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" aria-label="Toggle theme" title="切换浅色/深色模式">
+          <svg id="icon-moon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+          <svg id="icon-sun" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
+        </button>
+        <button id="btn-deploy-guide" type="button" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium rounded-md bg-academic-600 hover:bg-academic-700 dark:bg-sky-600 dark:hover:bg-sky-500 text-white transition-colors">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+          <span data-i18n="deployBtn">部署指南</span>
+        </button>
+        <button id="btn-mobile-menu" type="button" class="md:hidden p-1.5 rounded-md border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="Menu">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-[#fcfcfd] dark:bg-slate-950 px-4 py-3 space-y-2 text-sm">
+      <a href="#about" class="block py-1 text-slate-700 dark:text-slate-200 hover:text-academic-600" data-i18n="navAbout">简介</a>
+      <a href="#news" class="block py-1 text-slate-700 dark:text-slate-200 hover:text-academic-600" data-i18n="navNews">动态</a>
+      <a href="#publications" class="block py-1 text-slate-700 dark:text-slate-200 hover:text-academic-600" data-i18n="navPubs">科研文章</a>
+      <a href="#education" class="block py-1 text-slate-700 dark:text-slate-200 hover:text-academic-600" data-i18n="navEdu">教育经历</a>
+      <a href="#experience" class="block py-1 text-slate-700 dark:text-slate-200 hover:text-academic-600" data-i18n="navExp">实习与经历</a>
+      <a href="#service" class="block py-1 text-slate-700 dark:text-slate-200 hover:text-academic-600" data-i18n="navService">学术服务与教学</a>
+      <button id="btn-deploy-guide-mobile" type="button" class="mt-2 w-full py-1.5 text-xs font-medium rounded-md bg-academic-600 text-white" data-i18n="deployBtn">GitHub Pages 部署指南</button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-14">
+
+    <!-- Template Notice Banner (Dismissible) -->
+    <div id="template-banner" class="flex items-start justify-between gap-3 rounded-xl border border-academic-200 dark:border-sky-900/60 bg-academic-50/70 dark:bg-sky-950/30 px-4 py-3 text-xs sm:text-sm text-academic-800 dark:text-sky-200">
+      <div class="flex items-start gap-2.5">
+        <svg class="w-4 h-4 mt-0.5 shrink-0 text-academic-600 dark:text-sky-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path stroke-linecap="round" d="M12 16v-4m0-4h.01"/></svg>
+        <p id="banner-text">当前展示为学术主页标准模板，所有个人资料、教育经历与论文信息均已集中在代码顶部的 <code class="font-mono px-1 py-0.5 rounded bg-white/80 dark:bg-slate-900 text-academic-700 dark:text-sky-300">SITE_DATA</code> 中，把你的真实资料发给我或直接替换即可上线。</p>
+      </div>
+      <button id="btn-dismiss-banner" type="button" class="shrink-0 p-1 rounded hover:bg-academic-100 dark:hover:bg-sky-900/50 text-academic-600 dark:text-sky-300" aria-label="Close notice">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <!-- 1. About / Profile Hero -->
+    <section id="about" class="scroll-mt-20">
+      <div class="flex flex-col-reverse sm:flex-row items-start justify-between gap-8">
+        <!-- Bio Column -->
+        <div class="flex-1 min-w-0 space-y-4">
+          <div>
+            <h1 id="profile-name" class="font-serif text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white">
+              你的姓名
+            </h1>
+            <p id="profile-role" class="mt-1.5 text-base sm:text-lg text-academic-600 dark:text-sky-400 font-medium">
+              博士研究生 / 硕士研究生 · 你的专业方向
+            </p>
+            <p id="profile-affiliation" class="mt-0.5 text-sm text-slate-500 dark:text-slate-400">
+              所在实验室 · 所在院系 · 所在大学（城市，国家/地区）
+            </p>
+          </div>
+
+          <div id="profile-bio" class="space-y-3 text-sm sm:text-[15px] leading-relaxed text-slate-700 dark:text-slate-300">
+          </div>
+
+          <!-- Research Interests -->
+          <div class="pt-1">
+            <h2 class="text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-2" data-i18n="interestsTitle">研究方向</h2>
+            <div id="interests-list" class="flex flex-wrap gap-2"></div>
+          </div>
+
+          <!-- Academic Links -->
+          <div class="pt-2 flex flex-wrap items-center gap-2" id="profile-links">
+            <button id="btn-copy-email" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-slate-900 text-white hover:bg-slate-700 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-white transition-colors">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              <span id="profile-email-label">your.email@university.edu</span>
+            </button>
+            <button type="button" data-link-key="scholar" class="profile-ext-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-academic-500 hover:text-academic-600 dark:hover:border-sky-400 dark:hover:text-sky-400 transition-colors">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422A12.083 12.083 0 0112 21.5a12.083 12.083 0 01-6.16-10.922L12 14z"/></svg>
+              <span>Google Scholar</span>
+            </button>
+            <button type="button" data-link-key="github" class="profile-ext-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-academic-500 hover:text-academic-600 dark:hover:border-sky-400 dark:hover:text-sky-400 transition-colors">
+              <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+              <span>GitHub</span>
+            </button>
+            <button type="button" data-link-key="orcid" class="profile-ext-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-academic-500 hover:text-academic-600 dark:hover:border-sky-400 dark:hover:text-sky-400 transition-colors">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M9 10v5m0-8h.01M12 10h2a2.5 2.5 0 010 5h-2v-5z"/></svg>
+              <span>ORCID</span>
+            </button>
+            <button type="button" data-link-key="cv" class="profile-ext-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-academic-500 hover:text-academic-600 dark:hover:border-sky-400 dark:hover:text-sky-400 transition-colors">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+              <span>CV (PDF)</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Neutral Avatar Placeholder Column -->
+        <div class="shrink-0 flex flex-col items-center sm:items-end">
+          <div class="w-32 h-32 sm:w-40 sm:h-40 rounded-2xl border border-slate-200 dark:border-slate-800 bg-gradient-to-br from-academic-50 to-slate-100 dark:from-slate-900 dark:to-slate-800 shadow-sm flex flex-col items-center justify-center p-4 text-center">
+            <svg class="w-16 h-16 text-academic-500/70 dark:text-sky-400/70" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="8.5" r="4"/>
+              <path stroke-linecap="round" d="M4.5 19.5c1.5-3.5 4.3-5 7.5-5s6 1.5 7.5 5"/>
+            </svg>
+            <span class="mt-2 text-[11px] font-medium text-slate-500 dark:text-slate-400" data-i18n="avatarHint">证件照 / 个人头像</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. News / Updates -->
+    <section id="news" class="scroll-mt-20">
+      <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-2.5 mb-4">
+        <h2 class="font-serif text-xl sm:text-2xl font-bold text-slate-900 dark:text-white" data-i18n="newsTitle">近期动态</h2>
+        <button id="btn-toggle-news" type="button" class="text-xs font-medium text-academic-600 dark:text-sky-400 hover:underline">
+          展开全部
+        </button>
+      </div>
+      <ul id="news-list" class="space-y-2.5 text-sm"></ul>
+    </section>
+
+    <!-- 3. Publications -->
+    <section id="publications" class="scroll-mt-20">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-slate-200 dark:border-slate-800 pb-3 mb-5">
+        <div>
+          <h2 class="font-serif text-xl sm:text-2xl font-bold text-slate-900 dark:text-white" data-i18n="pubsTitle">科研文章</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5" data-i18n="pubsSubtitle">* 表示同等贡献，† 表示通讯作者</p>
+        </div>
+
+        <!-- Search & Filter Controls -->
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="relative">
+            <svg class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path stroke-linecap="round" d="m21 21-4.3-4.3"/></svg>
+            <input id="pub-search" type="search" placeholder="搜索标题、会议或关键词..." class="pl-8 pr-3 py-1.5 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-academic-500/40 w-48 sm:w-52" />
+          </div>
+          <label class="inline-flex items-center gap-1.5 text-xs text-slate-600 dark:text-slate-300 cursor-pointer select-none px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900">
+            <input id="pub-selected-only" type="checkbox" class="rounded text-academic-600 focus:ring-academic-500" />
+            <span data-i18n="selectedOnly">仅看代表作</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div class="flex flex-wrap items-center gap-2 mb-5" id="pub-filter-tabs">
+        <button type="button" data-filter="all" class="pub-tab px-3 py-1 rounded-full text-xs font-medium transition-colors"></button>
+        <button type="button" data-filter="journal" class="pub-tab px-3 py-1 rounded-full text-xs font-medium transition-colors"></button>
+        <button type="button" data-filter="conference" class="pub-tab px-3 py-1 rounded-full text-xs font-medium transition-colors"></button>
+        <button type="button" data-filter="preprint" class="pub-tab px-3 py-1 rounded-full text-xs font-medium transition-colors"></button>
+      </div>
+
+      <!-- Publications List -->
+      <div id="pub-list" class="space-y-4"></div>
+    </section>
+
+    <!-- 4. Education -->
+    <section id="education" class="scroll-mt-20">
+      <div class="border-b border-slate-200 dark:border-slate-800 pb-2.5 mb-5">
+        <h2 class="font-serif text-xl sm:text-2xl font-bold text-slate-900 dark:text-white" data-i18n="eduTitle">教育经历</h2>
+      </div>
+      <div id="edu-list" class="space-y-5"></div>
+    </section>
+
+    <!-- 5. Experience (Internships / Research Visits) -->
+    <section id="experience" class="scroll-mt-20">
+      <div class="border-b border-slate-200 dark:border-slate-800 pb-2.5 mb-5">
+        <h2 class="font-serif text-xl sm:text-2xl font-bold text-slate-900 dark:text-white" data-i18n="expTitle">实习与科研经历</h2>
+      </div>
+      <div id="exp-list" class="space-y-5"></div>
+    </section>
+
+    <!-- 6. Academic Service & Teaching (Expanded) -->
+    <section id="service" class="scroll-mt-20">
+      <div class="border-b border-slate-200 dark:border-slate-800 pb-2.5 mb-5">
+        <h2 class="font-serif text-xl sm:text-2xl font-bold text-slate-900 dark:text-white" data-i18n="serviceTitle">学术服务与教学</h2>
+      </div>
+      <div id="service-list" class="space-y-6"></div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200 dark:border-slate-800 mt-16 py-8">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
+      <p id="footer-copy">© 2026 你的姓名 · Hosted on GitHub Pages</p>
+      <p id="footer-updated">最后更新：2026 年 11 月</p>
+    </div>
+  </footer>
+
+  <!-- GitHub Pages Deployment Guide Modal -->
+  <div id="deploy-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4" role="dialog" aria-modal="true" aria-labelledby="deploy-modal-title">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-lg w-full p-6 shadow-xl space-y-4 fade-in">
+      <div class="flex items-center justify-between">
+        <h3 id="deploy-modal-title" class="font-serif text-lg font-bold text-slate-900 dark:text-white">如何免费部署到 GitHub Pages</h3>
+        <button id="btn-close-modal" type="button" class="p-1 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="Close">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <ol class="space-y-3 text-sm text-slate-600 dark:text-slate-300 list-decimal list-inside">
+        <li>登录 GitHub，新建一个公开仓库，仓库名严格填写为 <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-academic-700 dark:text-sky-300">&lt;你的用户名&gt;.github.io</code>。</li>
+        <li>点击 <strong>Add file → Upload files</strong>，把本页面的 <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800">index.html</code>（以及你的头像照片、CV PDF）直接拖入仓库并提交。</li>
+        <li>等待约 1–2 分钟，访问 <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-academic-700 dark:text-sky-300">https://&lt;你的用户名&gt;.github.io</code> 即可看到你的个人学术主页。</li>
+      </ol>
+      <div class="pt-2 flex justify-end">
+        <button id="btn-close-modal-ok" type="button" class="px-4 py-1.5 text-sm font-medium rounded-lg bg-academic-600 hover:bg-academic-700 text-white transition-colors">我知道了</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-xs sm:text-sm font-medium shadow-lg">
+    <span id="toast-msg"></span>
+  </div>
+
+  <script>
+    /* =========================================================================
+       SITE_DATA: 只需修改这里的字段，即可更新整站内容（支持中英双语）
+       ========================================================================= */
+    const SITE_DATA = {
+      profile: {
+        name: { zh: '你的姓名', en: 'Your Name' },
+        role: {
+          zh: '博士研究生 / 硕士研究生 · 你的专业方向',
+          en: 'Ph.D. / M.S. Candidate · Your Research Field'
+        },
+        affiliation: {
+          zh: '所在实验室 · 所在院系 · 所在大学（城市，国家/地区）',
+          en: 'Your Lab · Department · University (City, Country/Region)'
+        },
+        email: 'your.email@university.edu',
+        links: {
+          scholar: '',
+          github: '',
+          orcid: '',
+          cv: ''
+        },
+        bio: {
+          zh: [
+            '这里填写你的个人简介：目前就读于【所在大学】【所在院系】，师从【导师姓名】教授。此前于【本科/硕士院校】获得【学位名称】学位。',
+            '我的研究兴趣集中在【方向一】、【方向二】与【方向三】，致力于探索具有理论严谨性与实际应用价值的方法。欢迎通过邮件联系学术交流与科研合作。'
+          ],
+          en: [
+            'Short bio goes here: I am currently a graduate student in the [Department] at [University], advised by Prof. [Advisor Name]. Previously, I received my [Degree] from [Previous University].',
+            'My research focuses on [Topic 1], [Topic 2], and [Topic 3], aiming to develop principled and practical methods. Feel free to reach out via email for research discussions or collaborations.'
+          ]
+        },
+        interests: {
+          zh: ['研究方向一', '研究方向二', '研究方向三', '研究方向四'],
+          en: ['Research Area 1', 'Research Area 2', 'Research Area 3', 'Research Area 4']
+        }
+      },
+      news: [
+        {
+          date: '2026.10',
+          zh: '一篇论文被【顶级会议/期刊名称 2026】接收（示例动态）。',
+          en: 'One paper accepted to [Conference/Journal 2026] (sample update).'
+        },
+        {
+          date: '2026.07',
+          zh: '加入【研究机构/实验室名称】进行暑期科研访问（示例动态）。',
+          en: 'Joined [Research Institute/Lab] as a visiting student researcher (sample update).'
+        },
+        {
+          date: '2026.03',
+          zh: '受邀担任【会议/期刊名称】审稿人（示例动态）。',
+          en: 'Invited to serve as a reviewer for [Conference/Journal] (sample update).'
+        },
+        {
+          date: '2025.11',
+          zh: '获得【奖学金/荣誉名称】（示例动态）。',
+          en: 'Awarded [Scholarship / Fellowship Name] (sample update).'
+        },
+        {
+          date: '2025.09',
+          zh: '入学【所在大学】【所在院系】攻读学位（示例动态）。',
+          en: 'Started graduate studies in [Department], [University] (sample update).'
+        }
+      ],
+      publications: [
+        {
+          id: 'pub-1',
+          type: 'conference',
+          selected: true,
+          year: 2026,
+          venueShort: '会议简称 2026',
+          venueFull: {
+            zh: '国际会议全称（Conference Full Name）, 2026 · Oral / Spotlight',
+            en: 'Full Name of International Conference, 2026 · Oral / Spotlight'
+          },
+          title: {
+            zh: '代表作示例 1：你的核心论文标题（请替换为真实论文题目）',
+            en: 'Sample Selected Paper 1: Your Paper Title Here'
+          },
+          authors: [
+            { name: '你的姓名*', isMe: true },
+            { name: '合作者 A*' },
+            { name: '合作者 B' },
+            { name: '导师姓名†' }
+          ],
+          abstract: {
+            zh: '这里展示论文摘要。访客点击“摘要”按钮即可展开阅读，页面默认保持简洁清爽，方便导师与同行快速浏览你的全部代表性工作。',
+            en: 'Paper abstract appears here when expanded. Keeping abstracts collapsible ensures the publication list stays clean and scannable for visitors and reviewers.'
+          },
+          bibtex: `@inproceedings{yourname2026sample1,\n  title={Your Paper Title Here},\n  author={Your Name and Coauthor A and Coauthor B and Advisor Name},\n  booktitle={Proceedings of the International Conference},\n  year={2026}\n}`,
+          links: { paper: '', code: '', project: '' }
+        },
+        {
+          id: 'pub-2',
+          type: 'journal',
+          selected: true,
+          year: 2025,
+          venueShort: '期刊简称 2025',
+          venueFull: {
+            zh: '国际期刊全称（Journal Full Name）, Vol. XX, No. X, 2025',
+            en: 'Full Name of International Journal, Vol. XX, No. X, 2025'
+          },
+          title: {
+            zh: '代表作示例 2：期刊论文标题（请替换为真实论文题目）',
+            en: 'Sample Selected Paper 2: Your Journal Article Title Here'
+          },
+          authors: [
+            { name: '你的姓名', isMe: true },
+            { name: '合作者 C' },
+            { name: '导师姓名†' }
+          ],
+          abstract: {
+            zh: '这里填写期刊论文的研究背景、核心贡献与主要实验结论。支持按期刊、会议、预印本分类筛选，也支持关键词实时检索。',
+            en: 'Summarize the motivation, key contribution, and main results of your journal publication here. Visitors can filter by venue type or search by keywords.'
+          },
+          bibtex: `@article{yourname2025sample2,\n  title={Your Journal Article Title Here},\n  author={Your Name and Coauthor C and Advisor Name},\n  journal={Full Name of International Journal},\n  year={2025}\n}`,
+          links: { paper: '', code: '', project: '' }
+        },
+        {
+          id: 'pub-3',
+          type: 'preprint',
+          selected: false,
+          year: 2026,
+          venueShort: 'arXiv 2026',
+          venueFull: {
+            zh: 'arXiv 预印本（arXiv:2601.XXXXX）, 2026 · Under Review',
+            en: 'arXiv Preprint (arXiv:2601.XXXXX), 2026 · Under Review'
+          },
+          title: {
+            zh: '预印本示例 3：在投或预印本论文标题（请替换为真实题目）',
+            en: 'Sample Preprint 3: Your Preprint or Working Paper Title'
+          },
+          authors: [
+            { name: '合作者 D' },
+            { name: '你的姓名', isMe: true },
+            { name: '导师姓名†' }
+          ],
+          abstract: {
+            zh: '这里填写预印本或最新在投工作的简要介绍，方便学术同行了解你近期正在推进的研究方向。',
+            en: 'Brief summary of your latest preprint or work under review so peers can follow your ongoing research.'
+          },
+          bibtex: `@article{coauthor2026preprint,\n  title={Your Preprint or Working Paper Title},\n  author={Coauthor D and Your Name and Advisor Name},\n  journal={arXiv preprint arXiv:2601.XXXXX},\n  year={2026}\n}`,
+          links: { paper: '', code: '', project: '' }
+        }
+      ],
+      education: [
+        {
+          period: '2024.09 – 至今 / Present',
+          school: { zh: '你的大学名称（博士 / 硕士）', en: 'University Name (Ph.D. / M.S.)' },
+          degree: { zh: '博士研究生 / 硕士研究生 · 专业名称', en: 'Ph.D. / M.S. in [Your Major]' },
+          detail: {
+            zh: '导师：【导师姓名】教授 · 研究方向：【方向名称】',
+            en: 'Advisor: Prof. [Advisor Name] · Focus: [Research Area]'
+          }
+        },
+        {
+          period: '2020.09 – 2024.06',
+          school: { zh: '你的本科院校名称', en: 'Undergraduate University Name' },
+          degree: { zh: '工学 / 理学学士 · 专业名称', en: 'B.Eng. / B.S. in [Your Major]' },
+          detail: {
+            zh: 'GPA / 排名（选填） · 优秀毕业生 / 荣誉学位（选填）',
+            en: 'GPA / Rank (Optional) · Honors / Distinction (Optional)'
+          }
+        }
+      ],
+      experience: [
+        {
+          period: '2026.06 – 2026.09',
+          org: { zh: '公司 / 研究院 / 实验室名称（实习示例 1）', en: 'Company / Research Lab Name (Sample Internship 1)' },
+          role: { zh: '算法实习生 / 访问学生 · 所属部门或研究组', en: 'Research Intern / Visiting Student · Team or Group' },
+          mentor: { zh: '指导人：【Mentor 姓名】 · 地点：【城市】', en: 'Mentor: [Mentor Name] · Location: [City]' },
+          highlights: {
+            zh: [
+              '负责【核心项目或课题方向】的研究与实验验证，产出【模型/方法/系统】并形成技术报告或论文。',
+              '协助完成【数据集构建 / 工程落地 / 评测基准】相关工作（可按实际实习经历增删）。'
+            ],
+            en: [
+              'Conducted research and experiments on [core topic], delivering [method/system] toward a technical report or publication.',
+              'Contributed to [dataset / engineering / benchmarking] efforts (customize based on your internship).'
+            ]
+          }
+        },
+        {
+          period: '2025.07 – 2025.10',
+          org: { zh: '科研机构 / 企业名称（实习示例 2）', en: 'Institution / Organization Name (Sample Experience 2)' },
+          role: { zh: '科研助理 / 暑期实习生 · 所属部门', en: 'Research Assistant / Summer Intern · Department' },
+          mentor: { zh: '指导人：【导师或主管姓名】 · 地点：【城市】', en: 'Supervisor: [Name] · Location: [City]' },
+          highlights: {
+            zh: [
+              '参与【课题名称】的原型实现与对比实验，整理实验结果并支持团队项目推进。'
+            ],
+            en: [
+              'Built prototypes and ran comparative experiments for [project name] in collaboration with the research team.'
+            ]
+          }
+        }
+      ],
+      service: [
+        {
+          category: { zh: '期刊与会议审稿（Reviewing）', en: 'Journal & Conference Reviewing' },
+          items: [
+            {
+              title: { zh: '国际会议审稿人 / PC Member', en: 'Conference Reviewer / PC Member' },
+              period: '2025 – 2026',
+              detail: { zh: '填写会议简称与年份，例如：NeurIPS 2026, ICML 2026, CVPR 2025', en: 'List conferences and years, e.g., NeurIPS 2026, ICML 2026, CVPR 2025' }
+            },
+            {
+              title: { zh: '学术期刊审稿人', en: 'Journal Reviewer' },
+              period: '2025 – 2026',
+              detail: { zh: '填写期刊名称，例如：IEEE TPAMI, TMLR, Pattern Recognition', en: 'List journals, e.g., IEEE TPAMI, TMLR, Pattern Recognition' }
+            }
+          ]
+        },
+        {
+          category: { zh: '课程教学与助教（Teaching）', en: 'Teaching & Assistantship' },
+          items: [
+            {
+              title: { zh: '课程助教 (TA) · 《课程名称一》', en: 'Teaching Assistant · [Course Title 1]' },
+              period: '2025 秋 / Fall 2025',
+              detail: { zh: '负责习题课讲解、作业批改、实验指导与答疑（所在院系 / 授课教师）', en: 'Led recitations, graded assignments, and held office hours ([Department / Instructor])' }
+            },
+            {
+              title: { zh: '课程助教 (TA) · 《课程名称二》', en: 'Teaching Assistant · [Course Title 2]' },
+              period: '2025 春 / Spring 2025',
+              detail: { zh: '协助设计课程大作业与项目评审（可按实际教学经历修改）', en: 'Assisted with course project design and grading (customize as needed)' }
+            }
+          ]
+        },
+        {
+          category: { zh: '学术报告与社区服务（Talks & Community）', en: 'Talks & Community Service' },
+          items: [
+            {
+              title: { zh: '学术报告 / 组会分享', en: 'Invited Talks / Seminars' },
+              period: '2026',
+              detail: { zh: '报告主题与受邀单位/会议名称（如无此项可直接删去）', en: 'Talk title and host institution or workshop (optional)' }
+            },
+            {
+              title: { zh: '志愿与开源社区', en: 'Volunteering & Open Source' },
+              period: '2024 – 2026',
+              detail: { zh: '会议志愿者、研讨会组织或开源代码库维护等', en: 'Conference student volunteer, workshop organizer, or open-source maintainer' }
+            }
+          ]
+        }
+      ]
+    };
+
+    const I18N = {
+      zh: {
+        navAbout: '简介',
+        navNews: '动态',
+        navPubs: '科研文章',
+        navEdu: '教育经历',
+        navExp: '实习与经历',
+        navService: '学术服务与教学',
+        deployBtn: '部署指南',
+        interestsTitle: '研究方向',
+        avatarHint: '证件照 / 个人头像',
+        newsTitle: '近期动态',
+        newsExpand: '展开全部',
+        newsCollapse: '收起',
+        pubsTitle: '科研文章',
+        pubsSubtitle: '* 表示同等贡献，† 表示通讯作者',
+        selectedOnly: '仅看代表作',
+        searchPlaceholder: '搜索标题、会议或关键词...',
+        filterAll: '全部',
+        filterJournal: '期刊',
+        filterConference: '会议',
+        filterPreprint: '预印本',
+        btnAbstract: '摘要',
+        btnBibtex: 'BibTeX',
+        btnCopyBib: '复制 BibTeX',
+        btnPaper: '论文 PDF',
+        btnCode: '代码',
+        btnProject: '项目页',
+        noPubMatch: '没有找到匹配的论文，请尝试更换筛选条件。',
+        eduTitle: '教育经历',
+        expTitle: '实习与科研经历',
+        serviceTitle: '学术服务与教学',
+        emailCopied: '邮箱地址已复制到剪贴板',
+        bibCopied: 'BibTeX 引用已复制',
+        linkUnset: '该链接尚未配置，替换 SITE_DATA 中的对应 URL 即可直接跳转',
+        bannerText: '当前展示为学术主页标准模板，所有个人资料、教育经历与论文信息均已集中在代码里的 SITE_DATA 中，把你的真实资料发给我或直接替换即可上线。',
+        footerUpdated: '最后更新：2026 年 11 月'
+      },
+      en: {
+        navAbout: 'About',
+        navNews: 'News',
+        navPubs: 'Publications',
+        navEdu: 'Education',
+        navExp: 'Experience',
+        navService: 'Service & Teaching',
+        deployBtn: 'Deploy Guide',
+        interestsTitle: 'Research Interests',
+        avatarHint: 'Your Photo',
+        newsTitle: 'News',
+        newsExpand: 'Show all',
+        newsCollapse: 'Show less',
+        pubsTitle: 'Publications',
+        pubsSubtitle: '* Equal contribution, † Corresponding author',
+        selectedOnly: 'Selected only',
+        searchPlaceholder: 'Search title, venue, or keyword...',
+        filterAll: 'All',
+        filterJournal: 'Journal',
+        filterConference: 'Conference',
+        filterPreprint: 'Preprint',
+        btnAbstract: 'Abstract',
+        btnBibtex: 'BibTeX',
+        btnCopyBib: 'Copy BibTeX',
+        btnPaper: 'PDF',
+        btnCode: 'Code',
+        btnProject: 'Project',
+        noPubMatch: 'No publications match your current filter.',
+        eduTitle: 'Education',
+        expTitle: 'Experience & Internships',
+        serviceTitle: 'Academic Service & Teaching',
+        emailCopied: 'Email address copied to clipboard',
+        bibCopied: 'BibTeX citation copied',
+        linkUnset: 'Link not configured yet — add your URL in SITE_DATA to activate it',
+        bannerText: 'This is a ready-to-use academic homepage template. All personal details, education, and publications live in SITE_DATA at the top of the script—send me your info or edit it directly to publish.',
+        footerUpdated: 'Last updated: November 2026'
+      }
+    };
+
+    const state = {
+      lang: 'zh',
+      newsExpanded: false,
+      pubFilter: 'all',
+      selectedOnly: false,
+      searchQuery: '',
+      openAbstracts: new Set(),
+      openBibtex: new Set()
+    };
+
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const msg = document.getElementById('toast-msg');
+      msg.textContent = message;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2400);
+    }
+
+    function copyText(text, successMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg);
+      } catch (e) {
+        showToast(text);
+      }
+      document.body.removeChild(ta);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderProfile() {
+      const t = I18N[state.lang];
+      const p = SITE_DATA.profile;
+      document.getElementById('nav-brand').textContent = p.name[state.lang];
+      document.getElementById('profile-name').textContent = p.name[state.lang];
+      document.getElementById('profile-role').textContent = p.role[state.lang];
+      document.getElementById('profile-affiliation').textContent = p.affiliation[state.lang];
+      document.getElementById('profile-email-label').textContent = p.email;
+      document.getElementById('banner-text').textContent = t.bannerText;
+      document.getElementById('footer-copy').textContent = `© 2026 ${p.name[state.lang]} · Hosted on GitHub Pages`;
+      document.getElementById('footer-updated').textContent = t.footerUpdated;
+
+      const bioEl = document.getElementById('profile-bio');
+      bioEl.innerHTML = p.bio[state.lang].map(para => `<p>${escapeHtml(para)}</p>`).join('');
+
+      const interestsEl = document.getElementById('interests-list');
+      interestsEl.innerHTML = p.interests[state.lang]
+        .map(tag => `<span class="px-2.5 py-1 rounded-md text-xs font-medium bg-academic-50 dark:bg-slate-800/90 text-academic-700 dark:text-sky-300 border border-academic-100 dark:border-slate-700">${escapeHtml(tag)}</span>`)
+        .join('');
+    }
+
+    function renderNews() {
+      const t = I18N[state.lang];
+      const list = document.getElementById('news-list');
+      const toggleBtn = document.getElementById('btn-toggle-news');
+      const items = state.newsExpanded ? SITE_DATA.news : SITE_DATA.news.slice(0, 3);
+
+      toggleBtn.textContent = state.newsExpanded ? t.newsCollapse : `${t.newsExpand} (${SITE_DATA.news.length})`;
+      toggleBtn.style.display = SITE_DATA.news.length > 3 ? 'inline-block' : 'none';
+
+      list.innerHTML = items.map(item => `
+        <li class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4 py-1">
+          <span class="font-mono text-xs font-semibold text-academic-600 dark:text-sky-400 shrink-0 w-16">${escapeHtml(item.date)}</span>
+          <span class="text-slate-700 dark:text-slate-300 leading-relaxed">${escapeHtml(item[state.lang])}</span>
+        </li>
+      `).join('');
+    }
+
+    function renderPubTabs() {
+      const t = I18N[state.lang];
+      const counts = {
+        all: SITE_DATA.publications.length,
+        journal: SITE_DATA.publications.filter(p => p.type === 'journal').length,
+        conference: SITE_DATA.publications.filter(p => p.type === 'conference').length,
+        preprint: SITE_DATA.publications.filter(p => p.type === 'preprint').length
+      };
+      const labels = {
+        all: `${t.filterAll} (${counts.all})`,
+        journal: `${t.filterJournal} (${counts.journal})`,
+        conference: `${t.filterConference} (${counts.conference})`,
+        preprint: `${t.filterPreprint} (${counts.preprint})`
+      };
+
+      document.querySelectorAll('.pub-tab').forEach(btn => {
+        const filter = btn.dataset.filter;
+        btn.textContent = labels[filter];
+        const active = state.pubFilter === filter;
+        btn.className = active
+          ? 'pub-tab px-3 py-1 rounded-full text-xs font-medium bg-academic-600 text-white dark:bg-sky-600 transition-colors'
+          : 'pub-tab px-3 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 transition-colors';
+      });
+    }
+
+    function renderPublications() {
+      const t = I18N[state.lang];
+      const container = document.getElementById('pub-list');
+      const q = state.searchQuery.trim().toLowerCase();
+
+      const filtered = SITE_DATA.publications.filter(pub => {
+        if (state.pubFilter !== 'all' && pub.type !== state.pubFilter) return false;
+        if (state.selectedOnly && !pub.selected) return false;
+        if (q) {
+          const hay = [
+            pub.title.zh, pub.title.en,
+            pub.venueShort, pub.venueFull.zh, pub.venueFull.en,
+            pub.abstract.zh, pub.abstract.en,
+            ...pub.authors.map(a => a.name)
+          ].join(' ').toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="rounded-xl border border-dashed border-slate-200 dark:border-slate-800 p-8 text-center text-sm text-slate-500 dark:text-slate-400">${escapeHtml(t.noPubMatch)}</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(pub => {
+        const absOpen = state.openAbstracts.has(pub.id);
+        const bibOpen = state.openBibtex.has(pub.id);
+        const authorsHtml = pub.authors.map(a =>
+          a.isMe
+            ? `<span class="font-semibold text-slate-900 dark:text-white underline decoration-academic-300 dark:decoration-sky-700 underline-offset-2">${escapeHtml(a.name)}</span>`
+            : `<span>${escapeHtml(a.name)}</span>`
+        ).join(', ');
+
+        const badgeColor = pub.type === 'conference'
+          ? 'bg-academic-50 text-academic-700 border-academic-200 dark:bg-sky-950/60 dark:text-sky-300 dark:border-sky-800'
+          : pub.type === 'journal'
+            ? 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800'
+            : 'bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/50 dark:text-amber-300 dark:border-amber-800';
+
+        return `
+          <article class="rounded-xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900/60 p-4 sm:p-5 hover:border-academic-200 dark:hover:border-slate-700 transition-colors">
+            <div class="flex flex-wrap items-center gap-2 mb-1.5">
+              <span class="px-2 py-0.5 rounded text-[11px] font-semibold border ${badgeColor}">${escapeHtml(pub.venueShort)}</span>
+              ${pub.selected ? `<span class="px-2 py-0.5 rounded text-[11px] font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">★ Selected</span>` : ''}
+            </div>
+            <h3 class="text-base font-semibold text-slate-900 dark:text-white leading-snug">
+              ${escapeHtml(pub.title[state.lang])}
+            </h3>
+            <p class="mt-1.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300">${authorsHtml}</p>
+            <p class="mt-1 text-xs italic text-slate-500 dark:text-slate-400">${escapeHtml(pub.venueFull[state.lang])}</p>
+
+            <div class="mt-3 flex flex-wrap items-center gap-2">
+              <button type="button" data-action="toggle-abs" data-id="${pub.id}" class="px-2.5 py-1 rounded-md text-xs font-medium border ${absOpen ? 'border-academic-500 bg-academic-50 text-academic-700 dark:bg-sky-950 dark:text-sky-300' : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800'} transition-colors">
+                ${escapeHtml(t.btnAbstract)}
+              </button>
+              <button type="button" data-action="toggle-bib" data-id="${pub.id}" class="px-2.5 py-1 rounded-md text-xs font-medium border ${bibOpen ? 'border-academic-500 bg-academic-50 text-academic-700 dark:bg-sky-950 dark:text-sky-300' : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800'} transition-colors">
+                ${escapeHtml(t.btnBibtex)}
+              </button>
+              <button type="button" data-action="pub-link" data-id="${pub.id}" data-link="paper" class="px-2.5 py-1 rounded-md text-xs font-medium border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+                ${escapeHtml(t.btnPaper)}
+              </button>
+              <button type="button" data-action="pub-link" data-id="${pub.id}" data-link="code" class="px-2.5 py-1 rounded-md text-xs font-medium border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+                ${escapeHtml(t.btnCode)}
+              </button>
+            </div>
+
+            ${absOpen ? `
+              <div class="mt-3 p-3.5 rounded-lg bg-slate-50 dark:bg-slate-950/70 border border-slate-200/70 dark:border-slate-800 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed fade-in">
+                ${escapeHtml(pub.abstract[state.lang])}
+              </div>
+            ` : ''}
+
+            ${bibOpen ? `
+              <div class="mt-3 p-3.5 rounded-lg bg-slate-900 text-slate-100 border border-slate-800 fade-in">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-[11px] font-mono uppercase tracking-wider text-slate-400">BibTeX</span>
+                  <button type="button" data-action="copy-bib" data-id="${pub.id}" class="px-2 py-0.5 rounded text-[11px] font-medium bg-slate-800 hover:bg-slate-700 text-sky-300 transition-colors">
+                    ${escapeHtml(t.btnCopyBib)}
+                  </button>
+                </div>
+                <pre class="text-xs font-mono overflow-x-auto whitespace-pre-wrap leading-relaxed text-slate-200">${escapeHtml(pub.bibtex)}</pre>
+              </div>
+            ` : ''}
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderEducation() {
+      const el = document.getElementById('edu-list');
+      el.innerHTML = SITE_DATA.education.map(item => `
+        <div class="relative pl-5 border-l-2 border-academic-200 dark:border-slate-700">
+          <span class="w-2.5 h-2.5 rounded-full bg-academic-600 dark:bg-sky-400 absolute -left-[6px] top-1.5"></span>
+          <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+            <h3 class="font-semibold text-base text-slate-900 dark:text-white">${escapeHtml(item.school[state.lang])}</h3>
+            <span class="font-mono text-xs text-slate-500 dark:text-slate-400 shrink-0">${escapeHtml(item.period)}</span>
+          </div>
+          <p class="text-sm font-medium text-academic-600 dark:text-sky-400 mt-0.5">${escapeHtml(item.degree[state.lang])}</p>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1">${escapeHtml(item.detail[state.lang])}</p>
+        </div>
+      `).join('');
+    }
+
+    function renderExperience() {
+      const el = document.getElementById('exp-list');
+      el.innerHTML = SITE_DATA.experience.map(item => `
+        <div class="relative pl-5 border-l-2 border-academic-200 dark:border-slate-700">
+          <span class="w-2.5 h-2.5 rounded-full bg-academic-600 dark:bg-sky-400 absolute -left-[6px] top-1.5"></span>
+          <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+            <h3 class="font-semibold text-base text-slate-900 dark:text-white">${escapeHtml(item.org[state.lang])}</h3>
+            <span class="font-mono text-xs text-slate-500 dark:text-slate-400 shrink-0">${escapeHtml(item.period)}</span>
+          </div>
+          <p class="text-sm font-medium text-academic-600 dark:text-sky-400 mt-0.5">${escapeHtml(item.role[state.lang])}</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">${escapeHtml(item.mentor[state.lang])}</p>
+          <ul class="mt-2 space-y-1 text-xs sm:text-sm text-slate-600 dark:text-slate-300 list-disc list-inside leading-relaxed">
+            ${item.highlights[state.lang].map(h => `<li>${escapeHtml(h)}</li>`).join('')}
+          </ul>
+        </div>
+      `).join('');
+    }
+
+    function renderService() {
+      const el = document.getElementById('service-list');
+      el.innerHTML = SITE_DATA.service.map(group => `
+        <div class="rounded-xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900/60 p-4 sm:p-5">
+          <h3 class="text-sm font-semibold text-academic-700 dark:text-sky-400 mb-3">${escapeHtml(group.category[state.lang])}</h3>
+          <div class="divide-y divide-slate-100 dark:divide-slate-800/80">
+            ${group.items.map(item => `
+              <div class="py-2.5 first:pt-0 last:pb-0">
+                <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+                  <span class="font-medium text-sm text-slate-900 dark:text-white">${escapeHtml(item.title[state.lang])}</span>
+                  <span class="font-mono text-xs text-slate-500 dark:text-slate-400 shrink-0">${escapeHtml(item.period)}</span>
+                </div>
+                <p class="mt-1 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${escapeHtml(item.detail[state.lang])}</p>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function applyStaticI18n() {
+      const t = I18N[state.lang];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (t[key]) el.textContent = t[key];
+      });
+      document.getElementById('pub-search').placeholder = t.searchPlaceholder;
+      document.getElementById('btn-lang').textContent = state.lang === 'zh' ? 'EN' : '中文';
+      document.documentElement.lang = state.lang === 'zh' ? 'zh-CN' : 'en';
+    }
+
+    function renderAll() {
+      applyStaticI18n();
+      renderProfile();
+      renderNews();
+      renderPubTabs();
+      renderPublications();
+      renderEducation();
+      renderExperience();
+      renderService();
+    }
+
+    // Event Listeners
+    document.getElementById('btn-lang').addEventListener('click', () => {
+      state.lang = state.lang === 'zh' ? 'en' : 'zh';
+      renderAll();
+    });
+
+    document.getElementById('btn-theme').addEventListener('click', () => {
+      const isDark = document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem('academic_theme', isDark ? 'dark' : 'light'); } catch (e) {}
+    });
+
+    document.getElementById('btn-mobile-menu').addEventListener('click', () => {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    });
+
+    document.querySelectorAll('#mobile-menu a').forEach(link => {
+      link.addEventListener('click', () => {
+        document.getElementById('mobile-menu').classList.add('hidden');
+      });
+    });
+
+    document.getElementById('btn-dismiss-banner').addEventListener('click', () => {
+      document.getElementById('template-banner').classList.add('hidden');
+    });
+
+    document.getElementById('btn-copy-email').addEventListener('click', () => {
+      copyText(SITE_DATA.profile.email, I18N[state.lang].emailCopied);
+    });
+
+    document.querySelectorAll('.profile-ext-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.linkKey;
+        const url = SITE_DATA.profile.links[key];
+        if (url) {
+          window.open(url, '_blank', 'noopener,noreferrer');
+        } else {
+          showToast(I18N[state.lang].linkUnset);
+        }
+      });
+    });
+
+    document.getElementById('btn-toggle-news').addEventListener('click', () => {
+      state.newsExpanded = !state.newsExpanded;
+      renderNews();
+    });
+
+    document.getElementById('pub-filter-tabs').addEventListener('click', e => {
+      const btn = e.target.closest('.pub-tab');
+      if (!btn) return;
+      state.pubFilter = btn.dataset.filter;
+      renderPubTabs();
+      renderPublications();
+    });
+
+    document.getElementById('pub-selected-only').addEventListener('change', e => {
+      state.selectedOnly = e.target.checked;
+      renderPublications();
+    });
+
+    document.getElementById('pub-search').addEventListener('input', e => {
+      state.searchQuery = e.target.value;
+      renderPublications();
+    });
+
+    document.getElementById('pub-list').addEventListener('click', e => {
+      const btn = e.target.closest('button[data-action]');
+      if (!btn) return;
+      const action = btn.dataset.action;
+      const id = btn.dataset.id;
+      const pub = SITE_DATA.publications.find(p => p.id === id);
+      if (!pub) return;
+
+      if (action === 'toggle-abs') {
+        if (state.openAbstracts.has(id)) state.openAbstracts.delete(id);
+        else state.openAbstracts.add(id);
+        renderPublications();
+      } else if (action === 'toggle-bib') {
+        if (state.openBibtex.has(id)) state.openBibtex.delete(id);
+        else state.openBibtex.add(id);
+        renderPublications();
+      } else if (action === 'copy-bib') {
+        copyText(pub.bibtex, I18N[state.lang].bibCopied);
+      } else if (action === 'pub-link') {
+        const url = pub.links[btn.dataset.link];
+        if (url) window.open(url, '_blank', 'noopener,noreferrer');
+        else showToast(I18N[state.lang].linkUnset);
+      }
+    });
+
+    // Deploy guide modal
+    function openDeployModal() {
+      const modal = document.getElementById('deploy-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+    function closeDeployModal() {
+      const modal = document.getElementById('deploy-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+    document.getElementById('btn-deploy-guide').addEventListener('click', openDeployModal);
+    document.getElementById('btn-deploy-guide-mobile').addEventListener('click', () => {
+      document.getElementById('mobile-menu').classList.add('hidden');
+      openDeployModal();
+    });
+    document.getElementById('btn-close-modal').addEventListener('click', closeDeployModal);
+    document.getElementById('btn-close-modal-ok').addEventListener('click', closeDeployModal);
+    document.getElementById('deploy-modal').addEventListener('click', e => {
+      if (e.target === e.currentTarget) closeDeployModal();
+    });
+
+    // Init theme from storage if available
+    try {
+      const savedTheme = localStorage.getItem('academic_theme');
+      if (savedTheme === 'dark') document.documentElement.classList.add('dark');
+    } catch (e) {}
+
+    renderAll();
+  </script>
+</body>
+</html>
