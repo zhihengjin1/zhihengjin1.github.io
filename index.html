@@ -1493,7 +1493,7 @@
       let loaded = [];
       try {
         const res = await fetch(`https://api.github.com/repos/${GITHUB_REPO}/contents/${NEWS_FOLDER}`, {
-          headers: { Accept: 'application/vnd.github.v3+json' }
+          headers: { Accept: 'application/vnd.github.v3+json' }, cache: 'no-store'
         });
         if (res.ok) {
           const files = await res.json();
@@ -1501,8 +1501,8 @@
             const mdFiles = files.filter(f => f.type === 'file' && /\.md$/i.test(f.name) && f.name.toLowerCase() !== 'readme.md');
             const fetched = await Promise.all(mdFiles.map(async f => {
               try {
-                let mdRes = await fetch(`./${NEWS_FOLDER}/${encodeURIComponent(f.name)}`, { cache: 'no-cache' });
-                if (!mdRes.ok && f.download_url) mdRes = await fetch(f.download_url);
+                const v = encodeURIComponent(f.sha || Date.now()); const localUrl = `./${NEWS_FOLDER}/${encodeURIComponent(f.name)}?v=${v}`; const rawUrl = f.download_url ? `${f.download_url}${f.download_url.includes('?') ? '&' : '?'}v=${v}` : null; let mdRes = await fetch(rawUrl || localUrl, { cache: 'no-store' });
+                if (!mdRes.ok && rawUrl) mdRes = await fetch(localUrl, { cache: 'no-store' });
                 if (!mdRes.ok) return null;
                 return parseMarkdownPost(f.name, await mdRes.text());
               } catch (err) { return null; }
