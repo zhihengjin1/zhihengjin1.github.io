@@ -34,17 +34,20 @@
     {
       "period": "Sept 2024 – Present",
       "school": "Nanjing University of Aeronautics and Astronautics (NUAA)",
+      "location": "Nanjing, China",
       "degree": "Master of Engineering in Control Science and Engineering",
       "meta": [
         {
           "label": "Supervisor",
-          "value": "Lecturer Dan Yu"
+          "value": "Lecturer Dan Yu",
+          "url": ""
         }
       ]
     },
     {
       "period": "Sept 2019 – Jun 2023",
       "school": "Shenyang Aerospace University (SAU)",
+      "location": "Shenyang, China",
       "degree": "Bachelor of Engineering in Aircraft Design and Engineering",
       "meta": [
         {
@@ -53,7 +56,8 @@
         },
         {
           "label": "Thesis Supervisor",
-          "value": "Associate Prof. Yiming Du"
+          "value": "Associate Prof. Yiming Du",
+          "url": "https://yjs.sau.edu.cn/info/1030/1233.htm"
         }
       ]
     }
@@ -62,12 +66,14 @@
     {
       "period": "2025 – Present",
       "org": "Jiangsu Industrial Technology Research Institute",
+"location": "Jiangsu, China",
       "role": "Research Intern",
       "mentor": "",
       "highlights": [      ]
     },
     {
       "period": "2021",
+      "location": "Shenyang, China",
       "org": "Liaoning General Aviation Research Institute",
       "role": "Engineering Intern",
       "mentor": "",
