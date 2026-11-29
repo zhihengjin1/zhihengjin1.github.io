@@ -521,11 +521,12 @@
     }
     .pub-authors { margin: 6px 0 0; font-size: 13px; color: var(--text); }
     .pub-author-me {
-      font-weight: 600;
-      color: var(--text-strong);
+      font-weight: 700;
+      color: #000000;
       text-decoration: underline;
       text-underline-offset: 2px;
     }
+    html.dark .pub-author-me { color: #ffffff; }
     .pub-venue { margin: 4px 0 0; font-size: 12px; font-style: italic; color: var(--text-muted); }
     .pub-actions { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px; }
     .mini-btn {
@@ -901,7 +902,7 @@
         </div>
       </div>
 
-      <div id="pub-list" class="pub-list"></div><div id="papers-repo-list" style="margin-top:24px;"></div>
+      <div id="pub-list" class="pub-list"></div><div style="margin-top:14px;"><button id="btn-toggle-pubs" type="button" class="text-link-btn" style="display:none;">Show all publications</button></div><div id="papers-repo-list" style="margin-top:24px;"></div>
     </section>
 
     <!-- 4. Education -->
@@ -1083,7 +1084,7 @@
     let newsPosts = [];
 
     const state = {
-      newsExpanded: false,
+      newsExpanded: false, pubsExpanded: false,
       pubFilter: 'all',
       selectedOnly: false,
       searchQuery: '',
@@ -1258,15 +1259,15 @@
           else { img.classList.add('hidden'); fallback.classList.remove('hidden'); }
         };
         if (candidates.length > 0) img.src = candidates[0];
-      } const linkRow = document.getElementById('profile-link-row'); if (linkRow) { linkRow.querySelectorAll('.profile-ext-btn').forEach(el => el.remove()); const linkLabels = { github: 'GitHub', scholar: 'Google Scholar', zhihu: 'Zhihu', linkedin: 'LinkedIn', orcid: 'ORCID', cv: 'CV (PDF)', bilibili: 'Bilibili', researchgate: 'ResearchGate', youtube: 'YouTube' }; Object.entries(p.links || {}).forEach(([key, url]) => { const href = typeof url === 'string' ? url.trim() : ''; if (!href) return; const k = key.trim(); const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'pill-btn profile-ext-btn'; btn.dataset.linkKey = k; btn.textContent = linkLabels[k.toLowerCase()] || (k.charAt(0).toUpperCase() + k.slice(1)); btn.addEventListener('click', () => window.open(href, '_blank', 'noopener,noreferrer')); linkRow.appendChild(btn); }); }
+      } const linkRow = document.getElementById('profile-link-row'); if (linkRow) { linkRow.querySelectorAll('.profile-ext-btn').forEach(el => el.remove()); const linkLabels = { github: 'GitHub', scholar: 'Google Scholar', zhihu: 'Zhihu', linkedin: 'LinkedIn', orcid: 'ORCID', cv: 'CV (PDF)', bilibili: 'Bilibili', researchgate: 'ResearchGate', youtube: 'YouTube' }; Object.entries(p.links || {}).forEach(([key, url]) => { const href = typeof url === 'string' ? url.trim() : ''; if (!href) return; const k = key.trim(); const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'pill-btn profile-ext-btn'; btn.dataset.linkKey = k; btn.textContent = linkLabels[k.toLowerCase()] || (k.charAt(0).toUpperCase() + k.slice(1)); btn.addEventListener('click', () => window.open(/^www\./i.test(href)?'https://'+href:href, '_blank', 'noopener,noreferrer')); linkRow.appendChild(btn); }); }
     }
 
     function renderNews() {
       const list = document.getElementById('news-list');
       const toggleBtn = document.getElementById('btn-toggle-news');
-      const items = state.newsExpanded ? newsPosts : newsPosts.slice(0, 5);
+      const items = state.newsExpanded ? newsPosts : newsPosts.slice(0, 3);
       toggleBtn.textContent = state.newsExpanded ? 'Show less' : `Show all (${newsPosts.length})`;
-      toggleBtn.style.display = newsPosts.length > 5 ? 'inline-block' : 'none';
+      toggleBtn.style.display = newsPosts.length > 3 ? 'inline-block' : 'none';
 
       if (items.length === 0) {
         list.innerHTML = `<li style="padding:12px 0;color:var(--text-muted);font-size:13px;">No news articles yet.</li>`;
@@ -1339,13 +1340,13 @@
         if (state.pubFilter !== 'all' && pub.type !== state.pubFilter) return false;
         if (state.selectedOnly && !pub.selected) return false;
         if (q) {
-          const hay = [pub.title, pub.venueShort, pub.venueFull, pub.abstract, ...(pub.authors || []).map(a => a.name)].join(' ').toLowerCase();
+          const hay = [pub.title, pub.venueShort, pub.venueFull, pub.abstract, ...(Array.isArray(pub.authors) ? pub.authors : typeof pub.authors === 'string' ? pub.authors.split(',') : []).map(a => typeof a === 'string' ? a : (a && a.name) || '')].join(' ').toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
       });
 
-      if (filtered.length === 0) {
+      const pubToggleBtn = document.getElementById('btn-toggle-pubs'); if (pubToggleBtn) { pubToggleBtn.textContent = state.pubsExpanded ? 'Show less' : `Show all publications (${filtered.length})`; pubToggleBtn.style.display = (!q && filtered.length > 4) ? 'inline-block' : 'none'; } if (filtered.length === 0) {
         const msg = (siteData.publications || []).length === 0
           ? 'No publications listed yet.'
           : 'No publications match your current filter.';
@@ -1353,10 +1354,10 @@
         return;
       }
 
-      container.innerHTML = filtered.map(pub => {
+      const visiblePubs = (state.pubsExpanded || q) ? filtered : filtered.slice(0, 4); container.innerHTML = visiblePubs.map(pub => {
         const absOpen = state.openAbstracts.has(pub.id);
         const bibOpen = state.openBibtex.has(pub.id);
-        const authorsHtml = (pub.authors || []).map(a =>
+        const authorsHtml = (Array.isArray(pub.authors) ? pub.authors : typeof pub.authors === 'string' ? pub.authors.split(',') : []).map(a => ({ name: (typeof a === 'string' ? a : (a && a.name) || '').trim(), isMe: (typeof a === 'object' && a && a.isMe) || (typeof a === 'string' ? a : (a && a.name) || '').trim().toLowerCase() === 'zhiheng jin' })).filter(a => a.name).map(a =>
           a.isMe ? `<span class="pub-author-me">${escapeHtml(a.name)}</span>` : `<span>${escapeHtml(a.name)}</span>`
         ).join(', ');
         const statusText = `${pub.status || ''} ${pub.venueShort || ''} ${pub.venueFull || ''}`.toLowerCase(); const statusCls = (statusText.includes('under review') || statusText.includes('submitted')) ? ' status-review' : statusText.includes('accepted') ? ' status-accepted' : '';  
@@ -1544,7 +1545,7 @@
       copyText(siteData.profile.email, 'Email address copied to clipboard');
     });
 
-    document.getElementById('btn-toggle-news').addEventListener('click', () => {
+    document.getElementById('btn-toggle-pubs')?.addEventListener('click', () => { state.pubsExpanded = !state.pubsExpanded; renderPublications(); }); document.getElementById('btn-toggle-news').addEventListener('click', () => {
       state.newsExpanded = !state.newsExpanded;
       renderNews();
     });
@@ -1616,7 +1617,7 @@
     newsPosts = FALLBACK_NEWS.map(p => parseMarkdownPost(p.filename, p.raw));
     renderAll();
     loadExternalData();
-    async function loadPaperPdfs() { const container = document.getElementById('papers-repo-list'); if (!container) return; try { const res = await fetch(`https://api.github.com/repos/${GITHUB_REPO}/contents/papers`, { cache: 'no-store' }); if (!res.ok) return; const files = await res.json(); if (!Array.isArray(files)) return; const pdfs = files.filter(f => f && f.type === 'file' && /\.(pdf|pptx?)$/i.test(f.name)); if (!pdfs.length) return; container.innerHTML = `<div class="pub-card" style="padding:16px 20px;"><div style="font-weight:600;margin-bottom:10px;font-size:0.95rem;">Uploaded Papers & Slides (<code>papers/</code>)</div><div style="display:flex;flex-wrap:wrap;gap:8px;">${pdfs.map(f => { const kind = /slide|talk/i.test(f.name) ? 'Slides' : 'PDF'; return `<a href="papers/${encodeURIComponent(f.name)}" target="_blank" rel="noopener noreferrer" class="mini-btn" style="text-decoration:none">${kind}: ${escapeHtml(f.name)}</a>`; }).join('')}</div></div>`; } catch (e) {} } loadMarkdownNews(); loadPaperPdfs();
+    async function loadPaperPdfs() { const container = document.getElementById('papers-repo-list'); if (!container) return; try { const res = await fetch(`https://api.github.com/repos/${GITHUB_REPO}/contents/papers`, { cache: 'no-store' }); if (!res.ok) return; const files = await res.json(); if (!Array.isArray(files)) return; const pdfs = files.filter(f => f && f.type === 'file' && /\.(pdf|pptx?)$/i.test(f.name)); if (!pdfs.length) return; container.innerHTML = `<div class="pub-card" style="padding:16px 20px;"><div style="font-weight:600;margin-bottom:10px;font-size:0.95rem;">Uploaded Papers & Slides (<code>papers/</code>)</div><div style="display:flex;flex-wrap:wrap;gap:8px;">${pdfs.map(f => { const kind = /slide|talk|\.pptx?$/i.test(f.name) ? 'Slides' : 'PDF'; return `<a href="papers/${encodeURIComponent(f.name)}" target="_blank" rel="noopener noreferrer" class="mini-btn" style="text-decoration:none">${kind}: ${escapeHtml(f.name)}</a>`; }).join('')}</div></div>`; } catch (e) {} } loadMarkdownNews(); loadPaperPdfs();
   </script>
 </body>
 </html>
