@@ -29,9 +29,10 @@
       --header-bg: rgba(252, 252, 253, 0.92);
       --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
       --shadow-lg: 0 18px 40px rgba(15, 23, 42, 0.18);
-      #nav-brand { display: none; }
+      --badge-review-bg: #fef2f2; --badge-review-text: #dc2626; --badge-review-border: #fecaca; --badge-accepted-bg: #ecfdf5; --badge-accepted-text: #047857; --badge-accepted-border: #a7f3d0;
     }
-
+#nav-brand { display: none; }
+    
     html.dark {
       --bg: #0b1120;
       --surface: #111827;
@@ -55,7 +56,7 @@
       --code-text: #e2e8f0;
       --header-bg: rgba(11, 17, 32, 0.9);
       --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
-      --shadow-lg: 0 20px 45px rgba(0, 0, 0, 0.55);
+      --shadow-lg: 0 20px 45px rgba(0, 0, 0, 0.55); --badge-review-bg: rgba(239, 68, 68, 0.14); --badge-review-text: #fca5a5; --badge-review-border: rgba(239, 68, 68, 0.35); --badge-accepted-bg: rgba(16, 185, 129, 0.14); --badge-accepted-text: #6ee7b7; --badge-accepted-border: rgba(16, 185, 129, 0.3);
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -216,7 +217,7 @@
       justify-content: space-between;
       gap: 32px;
     }
-    .hero-main { flex: 1; min-width: 0; }
+    .hero-main { flex: 1; min-width: 0; } .hero-side { display: flex; flex-direction: column; align-items: center; gap: 14px; flex-shrink: 0; width: 220px; } .hero-side .link-row { margin-top: 0; justify-content: center; gap: 7px; } .hero-side .pill-btn { padding: 5px 10px; font-size: 12.5px; }
     .hero-name {
       margin: 0;
       font-family: Georgia, "Times New Roman", serif;
@@ -505,7 +506,7 @@
       background: var(--badge-preprint-bg);
       color: var(--badge-preprint-text);
       border-color: var(--badge-preprint-border);
-    }
+    } .badge.status-review { font-weight: 700; background: var(--badge-review-bg); color: var(--badge-review-text); border-color: var(--badge-review-border); } .badge.status-accepted { font-weight: 400; background: var(--badge-accepted-bg); color: var(--badge-accepted-text); border-color: var(--badge-accepted-border); }
     .badge.selected {
       background: var(--surface-subtle);
       color: var(--text-muted);
@@ -784,7 +785,7 @@
     @media (max-width: 768px) {
       .desktop-nav { display: none; }
       .mobile-only { display: inline-flex; }
-      .hero-grid { flex-direction: column-reverse; gap: 20px; }
+      .hero-grid { flex-direction: column-reverse; gap: 20px; } .hero-side { width: 100%; }
       .avatar-box { width: 124px; height: 124px; }
       .hero-name { font-size: 28px; }
       .news-item-left { flex-direction: column; gap: 2px; }
@@ -844,7 +845,16 @@
           <h2 class="label-caps">Research Interests</h2>
           <div id="interests-list" class="tag-list"></div>
 
-          <div class="link-row">
+          </div>
+      <div class="hero-side">
+        <div class="avatar-box">
+          <img id="avatar-img" alt="Zhiheng Jin" class="hidden" />
+          <div id="avatar-fallback" class="avatar-fallback">
+            <span class="avatar-monogram">ZJ</span>
+            <span class="avatar-sub">NUAA</span>
+          </div>
+        </div>
+        <div class="link-row">
             <button id="btn-copy-email" type="button" class="pill-btn primary">
               <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
               <span id="profile-email-label">zjin73@nuaa.edu.cn</span>
@@ -854,15 +864,7 @@
             <button type="button" data-link-key="orcid" class="pill-btn profile-ext-btn">ORCID</button>
             <button type="button" data-link-key="cv" class="pill-btn profile-ext-btn">CV (PDF)</button>
           </div>
-        </div>
-
-        <div class="avatar-box">
-          <img id="avatar-img" alt="Zhiheng Jin" class="hidden" />
-          <div id="avatar-fallback" class="avatar-fallback">
-            <span class="avatar-monogram">ZJ</span>
-            <span class="avatar-sub">NUAA</span>
-          </div>
-        </div>
+      </div>
       </div>
     </section>
 
@@ -903,7 +905,7 @@
         </div>
       </div>
 
-      <div id="pub-list" class="pub-list"></div>
+      <div id="pub-list" class="pub-list"></div><div id="papers-repo-list" style="margin-top:24px;"></div>
     </section>
 
     <!-- 4. Education -->
@@ -1361,14 +1363,14 @@
         const authorsHtml = (pub.authors || []).map(a =>
           a.isMe ? `<span class="pub-author-me">${escapeHtml(a.name)}</span>` : `<span>${escapeHtml(a.name)}</span>`
         ).join(', ');
-        const badgeCls = pub.type === 'journal' ? 'badge journal' : pub.type === 'preprint' ? 'badge preprint' : 'badge';
-        const hasPaper = pub.links && pub.links.paper;
+        const statusText = `${pub.status || ''} ${pub.venueShort || ''} ${pub.venueFull || ''}`.toLowerCase(); const statusCls = (statusText.includes('under review') || statusText.includes('submitted')) ? ' status-review' : statusText.includes('accepted') ? ' status-accepted' : '';  
+        const baseBadgeCls = pub.type === 'journal' ? 'badge journal' : pub.type === 'preprint' ? 'badge preprint' : 'badge'; const badgeCls = statusCls ? `${baseBadgeCls} ${statusCls}` : baseBadgeCls; const arxivUrl = (pub.links && pub.links.arxiv) || pub.arxiv || ''; const pdfUrl = (pub.links && (pub.links.pdf || pub.links.paper)) || pub.pdf || '';
         const hasCode = pub.links && pub.links.code;
 
         return `
           <article class="card">
             <div class="badge-row">
-              <span class="${badgeCls}">${escapeHtml(pub.venueShort)}</span>
+              <span class="${badgeCls}">${escapeHtml(pub.venueShort || pub.status || '')}</span>${pub.status && pub.venueShort && pub.status.toLowerCase() !== pub.venueShort.toLowerCase() ? `<span class="badge ${statusCls}">${escapeHtml(pub.status)}</span>` : ''}
               ${pub.selected ? `<span class="badge selected">★ Selected</span>` : ''}
             </div>
             <h3 class="pub-title">${escapeHtml(pub.title)}</h3>
@@ -1377,7 +1379,7 @@
             <div class="pub-actions">
               <button type="button" data-action="toggle-abs" data-id="${pub.id}" class="mini-btn ${absOpen ? 'active' : ''}">Abstract</button>
               <button type="button" data-action="toggle-bib" data-id="${pub.id}" class="mini-btn ${bibOpen ? 'active' : ''}">BibTeX</button>
-              ${hasPaper ? `<button type="button" data-action="pub-link" data-id="${pub.id}" data-link="paper" class="mini-btn">PDF</button>` : ''}
+              ${arxivUrl ? `<a href="${escapeHtml(arxivUrl)}" target="_blank" rel="noopener noreferrer" class="mini-btn" style="text-decoration:none">arXiv</a>` : ''}${pdfUrl ? `<a href="${escapeHtml(pdfUrl)}" target="_blank" rel="noopener noreferrer" class="mini-btn" style="text-decoration:none">PDF</a>` : ''}
               ${hasCode ? `<button type="button" data-action="pub-link" data-id="${pub.id}" data-link="code" class="mini-btn">Code</button>` : ''}
             </div>
             ${absOpen ? `<div class="abstract-box">${escapeHtml(pub.abstract)}</div>` : ''}
@@ -1626,7 +1628,7 @@
     newsPosts = FALLBACK_NEWS.map(p => parseMarkdownPost(p.filename, p.raw));
     renderAll();
     loadExternalData();
-    loadMarkdownNews();
+    async function loadPaperPdfs() { const container = document.getElementById('papers-repo-list'); if (!container) return; try { const res = await fetch(`https://api.github.com/repos/${GITHUB_REPO}/contents/papers`, { cache: 'no-store' }); if (!res.ok) return; const files = await res.json(); if (!Array.isArray(files)) return; const pdfs = files.filter(f => f && f.type === 'file' && /\.pdf$/i.test(f.name)); if (!pdfs.length) return; container.innerHTML = `<div class="pub-card" style="padding:16px 20px;"><div style="font-weight:600;margin-bottom:10px;font-size:0.95rem;">Uploaded Paper PDFs (<code>papers/</code>)</div><div style="display:flex;flex-wrap:wrap;gap:8px;">${pdfs.map(f => `<a href="papers/${encodeURIComponent(f.name)}" target="_blank" rel="noopener noreferrer" class="mini-btn" style="text-decoration:none">${escapeHtml(f.name)}</a>`).join('')}</div></div>`; } catch (e) {} } loadMarkdownNews(); loadPaperPdfs();
   </script>
 </body>
 </html>
