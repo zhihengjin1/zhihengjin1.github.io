@@ -896,6 +896,7 @@
           <button type="button" data-filter="journal" class="pub-tab"></button>
           <button type="button" data-filter="conference" class="pub-tab"></button>
           <button type="button" data-filter="preprint" class="pub-tab"></button>
+          <button type="button" data-filter="submitted" class="pub-tab"></button>
         </div>
         <div class="pub-controls">
           <input id="pub-search" type="search" class="search-input" placeholder="Search title, venue, or keyword..." />
@@ -1317,13 +1318,15 @@
         all: pubs.length,
         journal: pubs.filter(p => p.type === 'journal').length,
         conference: pubs.filter(p => p.type === 'conference').length,
-        preprint: pubs.filter(p => p.type === 'preprint').length
+        preprint: pubs.filter(p => p.type === 'preprint').length,
+        submitted: pubs.filter(p => String(p.status || '').trim().toLowerCase() === 'submitted').length
       };
       const labels = {
         all: `All (${counts.all})`,
         journal: `Journal (${counts.journal})`,
         conference: `Conference (${counts.conference})`,
-        preprint: `Preprint (${counts.preprint})`
+        preprint: `Preprint (${counts.preprint})`,
+        submitted: `Submitted (${counts.submitted})`
       };
       document.querySelectorAll('.pub-tab').forEach(btn => {
         const f = btn.dataset.filter;
@@ -1336,7 +1339,9 @@
       const container = document.getElementById('pub-list');
       const q = state.searchQuery.trim().toLowerCase();
       const filtered = (siteData.publications || []).filter(pub => {
-        if (state.pubFilter !== 'all' && pub.type !== state.pubFilter) return false;
+        if (state.pubFilter === 'submitted') {
+          if (String(pub.status || '').trim().toLowerCase() !== 'submitted') return false;
+        } else if (state.pubFilter !== 'all' && pub.type !== state.pubFilter) return false;
         if (state.selectedOnly && !pub.selected) return false;
         if (q) {
           const hay = [pub.title, pub.venueShort, pub.venueFull, pub.abstract, ...(Array.isArray(pub.authors) ? pub.authors : typeof pub.authors === 'string' ? pub.authors.split(',') : []).map(a => typeof a === 'string' ? a : (a && a.name) || '')].join(' ').toLowerCase();

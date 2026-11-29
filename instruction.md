@@ -17,6 +17,8 @@
 | CV 和通用下载 | `files/` | 当前 CV 链接预留为 `files/cv.pdf` |
 | 页面布局与功能 | `index.html` | 只有需要修改样式或功能时才编辑 |
 
+Publications 筛选栏中的 **Submitted** 只统计 `status` 严格填写为 `Submitted` 的条目。`Under Review` 是独立状态，不会计入 Submitted 数量。
+
 ## 2. 修改主页资料
 
 在 GitHub 中打开 `data.json`，点击铅笔图标编辑。它必须保持为合法 JSON：
@@ -89,6 +91,14 @@ https://zhihengjin1.github.io/#news/文件名.md
   "code": "https://github.com/your-account/your-repository"
 }
 ```
+
+论文状态通过该条目的 `status` 字段填写，例如：
+
+```json
+"status": "Submitted"
+```
+
+如果仍处于审稿阶段，应填写 `"status": "Under Review"`；它不会出现在 Submitted 分类中。
 
 没有的链接保留空字符串即可。`papers/` 可以建立子文件夹，自动索引会递归识别其中的论文和演示文稿。
 
