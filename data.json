@@ -7,10 +7,12 @@
     "avatar": "assets/avatar.JPG",
     "links": {
       "github": "https://github.com/zjin73",
-      "LinkedIn":"https://www.linkedin.com/in/zjin73",
+      "LinkedIn": "https://www.linkedin.com/in/zjin73",
       "YouTube": "https://www.youtube.com/@zjin73",
+      "X": "https://x.com/zjin73",
+      "Substack": "https://substack.com/@zjin73",
       "Zhihu": "https://www.zhihu.com/people/r2ngi",
-      "bilibili":"https://space.bilibili.com/352777465",
+      "bilibili": "https://space.bilibili.com/352777465",
       "cv": "files/cv.pdf"
     },
     "bio": [
