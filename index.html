@@ -1312,25 +1312,33 @@
       } catch (e) {}
     }
 
-    function getPublicationCategory(pub) {
+    function hasArxivPreprint(pub) {
       const arxivUrl = (pub.links && pub.links.arxiv) || pub.arxiv || '';
-      if (String(arxivUrl).trim()) return 'preprint';
+      return Boolean(String(arxivUrl).trim());
+    }
 
+    function isAcceptedPublication(pub) {
       const status = String(pub.status || '').trim().toLowerCase();
-      const isAccepted = ['accepted', 'published', 'in press'].includes(status);
-      if (isAccepted && pub.type === 'journal') return 'journal';
-      if (isAccepted && pub.type === 'conference') return 'conference';
-      return 'submitted';
+      return ['accepted', 'published', 'in press'].includes(status);
+    }
+
+    function matchesPublicationFilter(pub, filter) {
+      if (filter === 'all') return true;
+      if (filter === 'preprint') return hasArxivPreprint(pub);
+      if (filter === 'submitted') return !isAcceptedPublication(pub);
+      if (filter === 'journal') return isAcceptedPublication(pub) && pub.type === 'journal';
+      if (filter === 'conference') return isAcceptedPublication(pub) && pub.type === 'conference';
+      return false;
     }
 
     function renderPubTabs() {
       const pubs = siteData.publications || [];
       const counts = {
         all: pubs.length,
-        journal: pubs.filter(p => getPublicationCategory(p) === 'journal').length,
-        conference: pubs.filter(p => getPublicationCategory(p) === 'conference').length,
-        preprint: pubs.filter(p => getPublicationCategory(p) === 'preprint').length,
-        submitted: pubs.filter(p => getPublicationCategory(p) === 'submitted').length
+        journal: pubs.filter(p => matchesPublicationFilter(p, 'journal')).length,
+        conference: pubs.filter(p => matchesPublicationFilter(p, 'conference')).length,
+        preprint: pubs.filter(p => matchesPublicationFilter(p, 'preprint')).length,
+        submitted: pubs.filter(p => matchesPublicationFilter(p, 'submitted')).length
       };
       const labels = {
         all: `All (${counts.all})`,
@@ -1350,7 +1358,7 @@
       const container = document.getElementById('pub-list');
       const q = state.searchQuery.trim().toLowerCase();
       const filtered = (siteData.publications || []).filter(pub => {
-        if (state.pubFilter !== 'all' && getPublicationCategory(pub) !== state.pubFilter) return false;
+        if (!matchesPublicationFilter(pub, state.pubFilter)) return false;
         if (state.selectedOnly && !pub.selected) return false;
         if (q) {
           const hay = [pub.title, pub.venueShort, pub.venueFull, pub.abstract, ...(Array.isArray(pub.authors) ? pub.authors : typeof pub.authors === 'string' ? pub.authors.split(',') : []).map(a => typeof a === 'string' ? a : (a && a.name) || '')].join(' ').toLowerCase();

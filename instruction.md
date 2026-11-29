@@ -17,13 +17,12 @@
 | CV 和通用下载 | `files/` | 当前 CV 链接预留为 `files/cv.pdf` |
 | 页面布局与功能 | `index.html` | 只有需要修改样式或功能时才编辑 |
 
-Publications 顶部的四个筛选分类互斥，每篇论文只进入一个分类，判断顺序如下：
+Publications 顶部筛选分为“录用状态”和“预印本状态”两层：
 
-1. 填写了 arXiv 链接的条目进入 **Preprint**；
-2. 状态为 `Accepted`、`Published` 或 `In Press` 的条目，根据 `type` 进入 **Journal** 或 **Conference**；
-3. 其余尚未接受的条目，包括 `Submitted` 和 `Under Review`，进入 **Submitted**。
+1. **Journal / Conference / Submitted** 三者互斥：状态为 `Accepted`、`Published` 或 `In Press` 的条目，根据 `type` 进入 Journal 或 Conference；其余尚未接受的条目进入 Submitted。
+2. **Preprint** 是独立附加分类：只要填写了 arXiv 链接就会进入 Preprint，因此它可以和 Journal、Conference 或 Submitted 共存。
 
-顶部分类不会改写论文卡片中的真实 `status`。例如，处于审稿阶段的论文仍显示 `Under Review`，但只在 Submitted 筛选中出现。
+顶部分类不会改写论文卡片中的真实 `status`。例如，处于审稿阶段且已经上传 arXiv 的论文，卡片仍显示 `Under Review`，并且会同时出现在 Submitted 和 Preprint 筛选中。
 
 当前页面正文、导航、标签、论文与时间线等文字已统一提高一级字号；首页姓名标题 `Zhiheng Jin / 靳志衡` 的桌面端和移动端字号保持不变。后续调整样式时请继续保留这一例外。
 
