@@ -638,6 +638,10 @@
       color: var(--text-strong);
       margin-right: 4px;
     }
+    .timeline-aside { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+    .timeline-location { font-size: 12.5px; font-weight: 500; color: var(--text-muted); }
+    .timeline-meta-link { color: var(--accent); text-decoration: none; font-weight: 500; }
+    .timeline-meta-link:hover { text-decoration: underline; }
     .timeline-detail {
       margin: 6px 0 0;
       font-size: 13.5px;
@@ -1073,12 +1077,7 @@
       ]
     };
 
-    const FALLBACK_NEWS = [
-      {
-        filename: '2026-11-29-welcome.md',
-        raw: `---\ntitle: "Academic Homepage Launched with Markdown News Support"\ndate: "2026-11-29"\nsummary: "My personal academic website is now live on GitHub Pages."\n---\n\n# Academic Homepage Launched with Markdown News Support\n\nWelcome to my personal academic homepage! Here I share updates on my research in **system identification**, **real-time optimization**, **multi-agent systems**, and **control theory** at Nanjing University of Aeronautics and Astronautics (NUAA).\n\n## How News Posts Work\n\nEach news item is stored as a standalone Markdown (\`.md\`) file inside the \`news/\` directory. Uploading any new \`.md\` file automatically updates this News list.\n\nFeel free to reach out at [zjin73@nuaa.edu.cn](mailto:zjin73@nuaa.edu.cn).`
-      }
-    ];
+    
 
     let siteData = JSON.parse(JSON.stringify(DEFAULT_DATA));
     let newsPosts = [];
@@ -1399,7 +1398,7 @@
         return `<div class="timeline-meta">${meta.map(m => `
           <p class="timeline-meta-row">
             ${m.label ? `<span class="timeline-meta-label">${escapeHtml(m.label)}:</span>` : ''}
-            <span>${escapeHtml(m.value)}</span>
+            <span>${m.url && String(m.url).trim() ? `<a href="${escapeHtml(String(m.url).trim())}" target="_blank" rel="noopener noreferrer" class="timeline-meta-link">${escapeHtml(m.value)}</a>` : escapeHtml(m.value)}</span>
           </p>
         `).join('')}</div>`;
       }
@@ -1422,7 +1421,7 @@
           <span class="timeline-dot"></span>
           <div class="timeline-head">
             <h3 class="timeline-org">${escapeHtml(item.school)}</h3>
-            <span class="timeline-period">${escapeHtml(item.period)}</span>
+            <div class="timeline-aside">${item.location ? `<span class="timeline-location">${escapeHtml(item.location)}</span>` : ''}<span class="timeline-period">${escapeHtml(item.period)}</span></div>
           </div>
           <p class="timeline-role">${escapeHtml(item.degree)}</p>
           ${renderMetaRows(item.meta, item.detail)}
@@ -1436,7 +1435,7 @@
           <span class="timeline-dot"></span>
           <div class="timeline-head">
             <h3 class="timeline-org">${escapeHtml(item.org)}</h3>
-            <span class="timeline-period">${escapeHtml(item.period)}</span>
+            <div class="timeline-aside">${item.location ? `<span class="timeline-location">${escapeHtml(item.location)}</span>` : ''}<span class="timeline-period">${escapeHtml(item.period)}</span></div>
           </div>
           <p class="timeline-role">${escapeHtml(item.role)}</p>
           ${renderMetaRows(item.meta, item.mentor)}
@@ -1490,34 +1489,55 @@
     }
 
     async function loadMarkdownNews() {
-      let loaded = [];
-      try {
-        const res = await fetch(`https://api.github.com/repos/${GITHUB_REPO}/contents/${NEWS_FOLDER}`, {
-          headers: { Accept: 'application/vnd.github.v3+json' }, cache: 'no-store'
-        });
-        if (res.ok) {
-          const files = await res.json();
+          const fileMap = new Map();
+      const [apiRes, indexRes] = await Promise.allSettled([
+        fetch(`https://api.github.com/repos/${GITHUB_REPO}/contents/${NEWS_FOLDER}`, {
+          headers: { Accept: 'application/vnd.github.v3+json' },
+          cache: 'no-store'
+        }),
+        fetch(`./${NEWS_FOLDER}/index.json?t=${Date.now()}`, { cache: 'no-store' })
+      ]);
+      if (apiRes.status === 'fulfilled' && apiRes.value.ok) {
+        try {
+          const files = await apiRes.value.json();
           if (Array.isArray(files)) {
-            const mdFiles = files.filter(f => f.type === 'file' && /\.md$/i.test(f.name) && f.name.toLowerCase() !== 'readme.md');
-            const fetched = await Promise.all(mdFiles.map(async f => {
-              try {
-                const v = encodeURIComponent(f.sha || Date.now()); const localUrl = `./${NEWS_FOLDER}/${encodeURIComponent(f.name)}?v=${v}`; const rawUrl = f.download_url ? `${f.download_url}${f.download_url.includes('?') ? '&' : '?'}v=${v}` : null; let mdRes = await fetch(rawUrl || localUrl, { cache: 'no-store' });
-                if (!mdRes.ok && rawUrl) mdRes = await fetch(localUrl, { cache: 'no-store' });
-                if (!mdRes.ok) return null;
-                return parseMarkdownPost(f.name, await mdRes.text());
-              } catch (err) { return null; }
-            }));
-            loaded = fetched.filter(Boolean);
+            files.forEach(f => {
+              if (f && f.type === 'file' && /\.md$/i.test(f.name) && f.name.toLowerCase() !== 'readme.md') {
+                fileMap.set(f.name, { name: f.name, sha: f.sha || '', download_url: f.download_url || '' });
+              }
+            });
           }
-        }
-      } catch (e) {}
-
-      if (loaded.length > 0) {
-        loaded.sort((a, b) => (b.date || '').localeCompare(a.date || '') || b.filename.localeCompare(a.filename));
-        newsPosts = loaded;
-      } else {
-        newsPosts = FALLBACK_NEWS.map(p => parseMarkdownPost(p.filename, p.raw));
+        } catch (e) {}
       }
+      if (indexRes.status === 'fulfilled' && indexRes.value.ok) {
+        try {
+          const names = await indexRes.value.json();
+          if (Array.isArray(names)) {
+            names.forEach(name => {
+              if (typeof name === 'string' && /\.md$/i.test(name) && name.toLowerCase() !== 'readme.md') {
+                if (!fileMap.has(name)) fileMap.set(name, { name, sha: '', download_url: '' });
+              }
+            });
+          }
+        } catch (e) {}
+      }
+      const mdFiles = Array.from(fileMap.values());
+      const fetched = await Promise.all(mdFiles.map(async f => {
+        try {
+          const v = encodeURIComponent(f.sha || Date.now());
+          const localUrl = `./${NEWS_FOLDER}/${encodeURIComponent(f.name)}?v=${v}`;
+          let mdRes = null;
+          try { mdRes = await fetch(localUrl, { cache: 'no-store' }); } catch (e) {}
+          if ((!mdRes || !mdRes.ok) && f.download_url) {
+            mdRes = await fetch(f.download_url, { cache: 'no-store' });
+          }
+          if (!mdRes || !mdRes.ok) return null;
+          return parseMarkdownPost(f.name, await mdRes.text());
+        } catch (err) { return null; }
+      }));
+      const loaded = fetched.filter(Boolean);
+      loaded.sort((a, b) => (b.date || '').localeCompare(a.date || '') || b.filename.localeCompare(a.filename));
+      newsPosts = loaded;
       renderNews();
 
       const hash = window.location.hash || '';
@@ -1614,7 +1634,7 @@
     } catch (e) {}
     syncThemeIcons();
 
-    newsPosts = FALLBACK_NEWS.map(p => parseMarkdownPost(p.filename, p.raw));
+    newsPosts = [];
     renderAll();
     loadExternalData();
     async function loadPaperPdfs() { const container = document.getElementById('papers-repo-list'); if (!container) return; try { const res = await fetch(`https://api.github.com/repos/${GITHUB_REPO}/contents/papers`, { cache: 'no-store' }); if (!res.ok) return; const files = await res.json(); if (!Array.isArray(files)) return; const pdfs = files.filter(f => f && f.type === 'file' && /\.(pdf|pptx?)$/i.test(f.name)); if (!pdfs.length) return; container.innerHTML = `<div class="pub-card" style="padding:16px 20px;"><div style="font-weight:600;margin-bottom:10px;font-size:0.95rem;">Uploaded Papers & Slides (<code>papers/</code>)</div><div style="display:flex;flex-wrap:wrap;gap:8px;">${pdfs.map(f => { const kind = /slide|talk|\.pptx?$/i.test(f.name) ? 'Slides' : 'PDF'; return `<a href="papers/${encodeURIComponent(f.name)}" target="_blank" rel="noopener noreferrer" class="mini-btn" style="text-decoration:none">${kind}: ${escapeHtml(f.name)}</a>`; }).join('')}</div></div>`; } catch (e) {} } loadMarkdownNews(); loadPaperPdfs();
