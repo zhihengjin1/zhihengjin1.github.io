@@ -9,3 +9,5 @@ Live site: https://zhihengjin1.github.io/
 - `news/` — Standalone Markdown (`.md`) news posts. Upload any new `.md` file here and it will appear automatically under **News**.
 - `assets/` — Profile photo (`avatar.jpg` or `avatar.JPG`) and images.
 - `files/` — Downloadable files such as `cv.pdf` and paper PDFs.
+- `papers/` — Paper PDFs and preprint files. Upload `.pdf` files here to automatically display a clickable PDF list below **Publications** on the homepage.
+  
