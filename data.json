@@ -1,161 +1,97 @@
 {
   "profile": {
     "name": "Zhiheng Jin",
-    "role": "Ph.D. Student / Researcher",
-    "affiliation": "School of Computer Science, Example University",
+    "role": "Master of Research in Control Science and Engineering",
+    "affiliation": "Nanjing University of Aeronautics and Astronautics (NUAA), Nanjing, China",
+    "email": "zjin73@nuaa.edu.cn",
     "avatar": "assets/avatar.JPG",
-    "email": "zhihengjin1@example.com",
+    "links": {
+      "github": "https://github.com/zhihengjin1",
+      "scholar": "",
+      "orcid": "",
+      "cv": "files/cv.pdf"
+    },
     "bio": [
-      "Bio paragraph 1: Please replace this with your academic background and research interests."
+      "I am a Master of Research candidate in Control Science and Engineering at Nanjing University of Aeronautics and Astronautics (NUAA), supervised by Lecturer Dan Yu. Previously, I earned my B.Eng. in Aircraft Design and Engineering from Shenyang Aerospace University (SAU) in 2023.",
+      "My research interests lie in system identification, real-time optimization of autonomous systems, multi-agent systems, machine learning, and control theory. Feel free to contact me via email for academic discussions or collaborations."
     ],
     "interests": [
-      "Artificial Intelligence",
-      "Machine Learning"
+      "System Identification",
+      "Real-Time Optimization of Autonomous Systems",
+      "Multi-Agent Systems",
+      "Machine Learning",
+      "Control Theory"
     ]
   },
   "publications": [],
   "education": [
     {
-      "degree": "Ph.D. in Computer Science",
-      "institution": "Example University",
-      "period": "2023 – Present",
-      "detail": "Advisor: Prof. Example; Research focus on Machine Learning."
+      "period": "Sept 2024 – Present",
+      "school": "Nanjing University of Aeronautics and Astronautics (NUAA)",
+      "degree": "Master of Research in Control Science and Engineering",
+      "detail": "Supervisor: Lecturer Dan Yu"
     },
     {
-      "degree": "B.S. in Computer Science",
-      "institution": "Example University",
-      "period": "2019 – 2023",
-      "detail": "Outstanding Graduate"
+      "period": "Feb 2021 – Jun 2023",
+      "school": "Shenyang Aerospace University (SAU)",
+      "degree": "Bachelor of Engineering in Aircraft Design and Engineering",
+      "detail": "Undergraduate Thesis: \"Comparative Study of Population-Based Metaheuristic Algorithms\" (Supervised by Associate Prof. Yiming Du)."
+    },
+    {
+      "period": "Sept 2019 – Feb 2021",
+      "school": "Shenyang Aerospace University (SAU)",
+      "degree": "Major in Mechanical Engineering (transferred to Aircraft Design and Engineering)",
+      "detail": "Foundational coursework in mechanical engineering before transferring to Aircraft Design and Engineering."
     }
   ],
   "experience": [
     {
-      "title": "Research Intern",
-      "org": "Example Research Lab",
-      "period": "2024.06 – 2024.09",
-      "detail": "Worked on core algorithm design and experimental evaluation."
-    }
-  ],
-  "service": [
-    {
-      "type": "Reviewer",
-      "venue": "NeurIPS, ICML, ICLR",
-      "year": "2024 – 2026"
-    }
-  ]
-}
-    },
-    "role": {
-      "zh": "博士研究生 / 研究员",
-      "en": "Ph.D. Student / Researcher"
-    },
-    "affiliation": {
-      "zh": "示例大学计算机学院",
-      "en": "School of Computer Science, Example University"
-    },
-    "email": "zhihengjin1@example.com",
-    "bio": {
-      "zh": [
-        "个人简介第一段：请在此替换为您的学术背景与研究方向介绍。"
-      ],
-      "en": [
-        "Bio paragraph 1: Please replace this with your academic background and research interests."
+      "period": "2025 – Present",
+      "org": "Jiangsu Industrial Technology Research Institute",
+      "role": "Research Intern",
+      "mentor": "",
+      "highlights": [
+        "Built control models based on experimental test data for ceramic heating plate temperature-control systems.",
+        "Conducted finite element simulations to analyze thermal behavior and support controller design.",
+        "Optimized the microchannel cooling design of ceramic plates to improve heat dissipation performance.",
+        "Tuned PID parameters and evaluated temperature-control performance under experimental conditions."
       ]
     },
-    "interests": {
-      "zh": ["人工智能", "机器学习"],
-      "en": ["Artificial Intelligence", "Machine Learning"]
-    }
-  },
-  "news": [
     {
-      "date": "2026-11",
-      "zh": "个人学术主页正式上线，欢迎交流！",
-      "en": "Launched my personal academic homepage!"
-    }
-  ],
-  "publications": [
-    {
-      "id": "pub-2026-example",
-      "type": "conference",
-      "venueShort": "Conf 2026",
-      "selected": true,
-      "title": {
-        "zh": "示例论文标题",
-        "en": "Example Paper Title"
-      },
-      "authors": [
-        { "name": "Zhiheng Jin", "isMe": true },
-        { "name": "Co-Author", "isMe": false }
-      ],
-      "venueFull": {
-        "zh": "国际会议论文集，2026",
-        "en": "Proceedings of Example Conference, 2026"
-      },
-      "abstract": {
-        "zh": "此处填写论文摘要内容。",
-        "en": "Example abstract of the paper."
-      },
-      "paperUrl": "files/example-paper.pdf",
-      "codeUrl": "https://github.com/zhihengjin1",
-      "bibtex": "@inproceedings{jin2026example,\n  title={Example Paper Title},\n  author={Jin, Zhiheng and Co-Author},\n  booktitle={Example Conference},\n  year={2026}\n}"
-    }
-  ],
-  "education": [
-    {
-      "school": {
-        "zh": "示例大学",
-        "en": "Example University"
-      },
-      "period": "2022 - 2026",
-      "degree": {
-        "zh": "计算机科学博士",
-        "en": "Ph.D. in Computer Science"
-      },
-      "detail": {
-        "zh": "研究方向：人工智能与机器学习。",
-        "en": "Research focus: Artificial Intelligence and Machine Learning."
-      }
-    }
-  ],
-  "experience": [
-    {
-      "org": {
-        "zh": "示例研究院",
-        "en": "Example Research Lab"
-      },
-      "period": "2025.06 - 2025.09",
-      "role": {
-        "zh": "研究实习生",
-        "en": "Research Intern"
-      },
-      "mentor": {
-        "zh": "导师姓名",
-        "en": "Mentor Name"
-      },
-      "highlights": {
-        "zh": ["参与核心算法设计与实验评估。"],
-        "en": ["Worked on core algorithm design and experimental evaluation."]
-      }
+      "period": "2021",
+      "org": "Liaoning General Aviation Research Institute",
+      "role": "Engineering Intern",
+      "mentor": "",
+      "highlights": [
+        "Conducted model preprocessing, lightweight optimization, and drawing verification using SolidWorks and UG NX.",
+        "Detected and corrected multiple model-drawing inconsistencies, reducing potential manufacturing risks.",
+        "Participated in the \"Composite Manufacturing Process of Irregular Aircraft Components\" project, engaging in prepreg and liquid molding of carbon-fiber wing models and gaining full-cycle process experience."
+      ]
     }
   ],
   "service": [
     {
-      "category": {
-        "zh": "学术审稿",
-        "en": "Academic Reviewing"
-      },
+      "category": "Teaching Experience",
       "items": [
         {
-          "title": {
-            "zh": "会议审稿人",
-            "en": "Conference Reviewer"
-          },
-          "period": "2025 - 2026",
-          "detail": {
-            "zh": "NeurIPS, ICML, ICLR 审稿人。",
-            "en": "Reviewer for NeurIPS, ICML, ICLR."
-          }
+          "title": "Teaching Assistant · Automatic Control Theory",
+          "period": "NUAA",
+          "detail": "Covered Introduction to Control Theory, Transfer Functions, Time-Domain Analysis, Root Locus Method, Frequency-Domain Analysis and Compensation, Discrete Control Systems, Nonlinear System Analysis, and Introductory Modern Control."
+        },
+        {
+          "title": "Peer Tutor · Academic Style Development Center",
+          "period": "2020",
+          "detail": "Tutored Linear Algebra and Theoretical Mechanics, helping 20+ students pass exams."
+        }
+      ]
+    },
+    {
+      "category": "Academic Service",
+      "items": [
+        {
+          "title": "Reviewing & Community Service",
+          "period": "Ongoing",
+          "detail": "Add journal/conference reviewing or academic service entries in data.json as they are added."
         }
       ]
     }
