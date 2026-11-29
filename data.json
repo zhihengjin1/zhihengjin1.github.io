@@ -95,15 +95,10 @@
       "role": "Research Intern",
       "meta": [
         {
-          "label": "Supervisor",
+          "label": "",
           "value": "",
           "url": ""
         },
-        {
-          "label": "Group",
-          "value": "",
-          "url": ""
-        }
       ],
       "highlights": [      ]
     },
@@ -114,12 +109,12 @@
       "role": "Engineering Intern",
       "meta": [
         {
-          "label": "Supervisor",
+          "label": "r",
           "value": "",
           "url": ""
         },
         {
-          "label": "Group",
+          "label": "",
           "value": "",
           "url": ""
         }
