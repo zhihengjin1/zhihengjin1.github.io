@@ -4,10 +4,15 @@ Live site: https://zhihengjin1.github.io/
 
 ## Directory Structure
 
-- `index.html` — Main homepage (English-only, automatically reads `data.json`, `news/*.md`, and your avatar photo).
+- `index.html` — Main homepage and display code. It automatically reads the structured content below.
 - `data.json` — Profile, research interests, publications, education, internship experience, and teaching/service entries.
-- `news/` — Standalone Markdown (`.md`) news posts. Upload any new `.md` file here and it will appear automatically under **News**.
-- `assets/` — Profile photo (`avatar.jpg` or `avatar.JPG`) and images.
-- `files/` — Downloadable files such as `cv.pdf` and paper PDFs.
-- `papers/` — Paper PDFs and preprint files. Upload `.pdf` files here to automatically display a clickable PDF list below **Publications** on the homepage.
+- `news/` — Standalone Markdown (`.md`) news posts. Add a new file here to publish it under **News**.
+- `assets/` — Profile photo (`avatar.JPG`) and images used by the site or Markdown posts.
+- `files/` — General downloadable files such as `cv.pdf`.
+- `papers/` — Paper PDFs and slides. Supported files appear below **Publications** automatically.
+- `scripts/update-content-index.mjs` — Validates `data.json` and regenerates the News/Papers file indexes.
+- `.github/workflows/content-index.yml` — Runs the index update automatically after relevant files are changed on GitHub.
+- `instruction.md` — 中文维护说明，包含新增 News、分享文章、上传论文和修改主页资料的具体步骤。
+
+The generated `news/index.json` and `papers/index.json` files provide a reliable fallback when the public GitHub API is delayed or rate-limited. Do not edit these two index files manually.
   

@@ -1,0 +1,109 @@
+# 网站维护说明
+
+本站是 `zhihengjin1/zhihengjin1.github.io` 仓库对应的 GitHub Pages 个人主页。本文件说明各类内容应该修改或上传到哪里。通常不需要修改 `index.html`。
+
+## 1. 文件与页面的对应关系
+
+| 内容 | 修改位置 | 说明 |
+| --- | --- | --- |
+| 姓名、简介、邮箱、研究兴趣、社交链接 | `data.json` → `profile` | 保存后首页自动读取 |
+| 论文条目 | `data.json` → `publications` | 标题、作者、状态、摘要、BibTeX 和链接均在这里维护 |
+| 教育经历 | `data.json` → `education` | 按数组顺序显示 |
+| 实习/研究经历 | `data.json` → `experience` | 按数组顺序显示 |
+| 教学与学术服务 | `data.json` → `service` | 按分组显示 |
+| News 文章 | `news/*.md` | 每篇文章一个 Markdown 文件 |
+| 论文 PDF、Slides | `papers/` | 上传后自动列在 Publications 下方 |
+| 头像和文章图片 | `assets/` | 当前头像文件为 `assets/avatar.JPG` |
+| CV 和通用下载 | `files/` | 当前 CV 链接预留为 `files/cv.pdf` |
+| 页面布局与功能 | `index.html` | 只有需要修改样式或功能时才编辑 |
+
+## 2. 修改主页资料
+
+在 GitHub 中打开 `data.json`，点击铅笔图标编辑。它必须保持为合法 JSON：
+
+- 字符串使用英文双引号；
+- 同一组中的项目用逗号分隔；
+- 最后一个项目后面不能有逗号；
+- 不要删除外层的 `{}` 或数组的 `[]`。
+
+提交后，仓库中的 **Actions → Update content indexes** 会检查 `data.json`。绿色对勾表示格式正确；红色叉号通常表示 JSON 标点有误，点进运行记录即可查看行号。
+
+## 3. 新增 News
+
+在网页端进入 `news/`，选择 **Add file → Create new file**，文件名建议使用：
+
+```text
+YYYY-MM-DD-short-title.md
+```
+
+复制以下模板：
+
+```markdown
+---
+title: "Article title"
+date: "YYYY-MM-DD"
+summary: "A short summary shown in the News list."
+---
+
+Write the full article here. Standard Markdown headings, lists, links, images,
+blockquotes, inline code and fenced code blocks are supported.
+```
+
+提交后，自动流程会更新 `news/index.json`，GitHub Pages 随后重新发布。一般不需要手动修改索引文件。News 按 frontmatter 中的 `date` 倒序显示；同一天的文章再按文件名排序。
+
+### 分享单篇 News
+
+部署完成后，在首页打开该 News，点击弹窗中的 **Copy link**。得到的链接形式为：
+
+```text
+https://zhihengjin1.github.io/#news/文件名.md
+```
+
+访问者打开该链接时，页面会自动打开对应文章。
+
+## 4. 在 Markdown 中插入本地图片
+
+先把图片上传到 `assets/`，文件名尽量使用英文、数字和短横线，例如 `control-diagram.png`。然后在 News 中写：
+
+```markdown
+![Control diagram](/assets/control-diagram.png)
+```
+
+图片与文章一起存放在仓库中，GitHub Pages 发布后即可显示。不要使用电脑上的本地路径。
+
+## 5. 新增论文条目、PDF 或 Slides
+
+### 只上传文件并自动列出
+
+把 `.pdf`、`.ppt` 或 `.pptx` 上传到 `papers/`。自动流程会更新 `papers/index.json`，文件随后显示在首页 Publications 下方。
+
+### 把文件关联到某一篇论文
+
+同时在 `data.json` 的对应 publication 中填写：
+
+```json
+"links": {
+  "arxiv": "https://arxiv.org/abs/xxxx.xxxxx",
+  "pdf": "papers/paper-name.pdf",
+  "slides": "papers/slides-name.pdf",
+  "code": "https://github.com/your-account/your-repository"
+}
+```
+
+没有的链接保留空字符串即可。`papers/` 可以建立子文件夹，自动索引会递归识别其中的论文和演示文稿。
+
+## 6. 上传 CV 或其他下载文件
+
+把 CV 上传为 `files/cv.pdf`，现有主页中的 CV 链接即可生效。其他通用下载文件也可以放在 `files/`，再从 `data.json` 或 Markdown 中添加相对链接。
+
+## 7. 自动更新与发布检查
+
+每次修改后依次检查：
+
+1. 仓库 **Actions → Update content indexes** 是否为绿色；
+2. 仓库 **Actions** 中 GitHub Pages 的部署是否成功；
+3. 打开 `https://zhihengjin1.github.io/` 并强制刷新；
+4. 新增 News 时，打开文章并测试 **Copy link**；
+5. 新增图片、PDF 或 Slides 时，点击对应链接确认可以访问。
+
+如果网页仍显示旧内容，通常是 Pages 部署或浏览器缓存尚未更新。等待一两分钟后强制刷新即可。不要手动编辑 `news/index.json` 或 `papers/index.json`；它们由自动流程根据文件夹实际内容生成。

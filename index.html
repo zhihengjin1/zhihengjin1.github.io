@@ -1638,7 +1638,38 @@
     newsPosts = [];
     renderAll();
     loadExternalData();
-    async function loadPaperPdfs() { const container = document.getElementById('papers-repo-list'); if (!container) return; try { const res = await fetch(`https://api.github.com/repos/${GITHUB_REPO}/contents/papers`, { cache: 'no-store' }); if (!res.ok) return; const files = await res.json(); if (!Array.isArray(files)) return; const pdfs = files.filter(f => f && f.type === 'file' && /\.(pdf|pptx?)$/i.test(f.name)); if (!pdfs.length) return; container.innerHTML = `<div class="pub-card" style="padding:16px 20px;"><div style="font-weight:600;margin-bottom:10px;font-size:0.95rem;">Uploaded Papers & Slides (<code>papers/</code>)</div><div style="display:flex;flex-wrap:wrap;gap:8px;">${pdfs.map(f => { const kind = /slide|talk|\.pptx?$/i.test(f.name) ? 'Slides' : 'PDF'; return `<a href="papers/${encodeURIComponent(f.name)}" target="_blank" rel="noopener noreferrer" class="mini-btn" style="text-decoration:none">${kind}: ${escapeHtml(f.name)}</a>`; }).join('')}</div></div>`; } catch (e) {} } loadMarkdownNews(); loadPaperPdfs();
+    async function loadPaperPdfs() {
+      const container = document.getElementById('papers-repo-list');
+      if (!container) return;
+      const fileMap = new Map();
+      try {
+        const [apiRes, indexRes] = await Promise.allSettled([
+          fetch(`https://api.github.com/repos/${GITHUB_REPO}/contents/papers`, { cache: 'no-store' }),
+          fetch(`./papers/index.json?t=${Date.now()}`, { cache: 'no-store' })
+        ]);
+        if (apiRes.status === 'fulfilled' && apiRes.value.ok) {
+          const files = await apiRes.value.json();
+          if (Array.isArray(files)) {
+            files.forEach(f => {
+              if (f && f.type === 'file' && /\.(pdf|pptx?)$/i.test(f.name)) fileMap.set(f.name, f.name);
+            });
+          }
+        }
+        if (indexRes.status === 'fulfilled' && indexRes.value.ok) {
+          const names = await indexRes.value.json();
+          if (Array.isArray(names)) {
+            names.forEach(name => {
+              if (typeof name === 'string' && /\.(pdf|pptx?)$/i.test(name)) fileMap.set(name, name);
+            });
+          }
+        }
+        const files = Array.from(fileMap.values()).sort((a, b) => a.localeCompare(b));
+        if (!files.length) return;
+        container.innerHTML = `<div class="pub-card" style="padding:16px 20px;"><div style="font-weight:600;margin-bottom:10px;font-size:0.95rem;">Uploaded Papers & Slides (<code>papers/</code>)</div><div style="display:flex;flex-wrap:wrap;gap:8px;">${files.map(name => { const kind = /slide|talk|\.pptx?$/i.test(name) ? 'Slides' : 'PDF'; const href = name.split('/').map(encodeURIComponent).join('/'); return `<a href="papers/${href}" target="_blank" rel="noopener noreferrer" class="mini-btn" style="text-decoration:none">${kind}: ${escapeHtml(name)}</a>`; }).join('')}</div></div>`;
+      } catch (e) {}
+    }
+    loadMarkdownNews();
+    loadPaperPdfs();
   </script>
 </body>
 </html>

@@ -1,0 +1,39 @@
+name: Update content indexes
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - data.json
+      - news/**
+      - '!news/index.json'
+      - papers/**
+      - '!papers/index.json'
+      - scripts/update-content-index.mjs
+      - .github/workflows/content-index.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-indexes:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Validate data and rebuild indexes
+        run: node scripts/update-content-index.mjs
+
+      - name: Commit generated indexes when needed
+        run: |
+          if git diff --quiet -- news/index.json papers/index.json; then
+            echo "Content indexes are already current."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add news/index.json papers/index.json
+          git commit -m "Update content indexes"
+          git push
