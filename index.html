@@ -217,8 +217,8 @@
       justify-content: space-between;
       gap: 32px;
     }
-    .hero-main { flex: 1; min-width: 0; } .hero-side { display: flex; flex-direction: column; align-items: center; gap: 14px; flex-shrink: 0; width: 220px; } .hero-side .link-row { margin-top: 0; justify-content: center; gap: 7px; } .hero-side .pill-btn { padding: 5px 10px; font-size: 12.5px; }
-    .hero-name {
+    .hero-main { flex: 1; min-width: 0; } .hero-side { display: flex; flex-direction: column; align-items: center; gap: 14px; flex-shrink: 0; width: 240px; } .hero-side .link-row { margin-top: 0; justify-content: center; gap: 7px; } .hero-side .pill-btn { padding: 5px 10px; font-size: 12.5px; }
+    .hero-name-zh { font-family: "Kaiti SC", "STKaiti", "KaiTi", "BiauKai", serif; font-size: 0.618em; font-weight: 400; margin-left: 0.35em; vertical-align: baseline; } .hero-name {
       margin: 0;
       font-family: Georgia, "Times New Roman", serif;
       font-size: 34px;
@@ -304,8 +304,8 @@
 
     .avatar-box {
       flex-shrink: 0;
-      width: 156px;
-      height: 156px;
+      width: 200px;
+      height: 200px;
       border-radius: 16px;
       border: 1px solid var(--border);
       background: linear-gradient(135deg, var(--surface-subtle), var(--border-soft));
@@ -786,7 +786,7 @@
       .desktop-nav { display: none; }
       .mobile-only { display: inline-flex; }
       .hero-grid { flex-direction: column-reverse; gap: 20px; } .hero-side { width: 100%; }
-      .avatar-box { width: 124px; height: 124px; }
+      .avatar-box { width: 160px; height: 160px; }
       .hero-name { font-size: 28px; }
       .news-item-left { flex-direction: column; gap: 2px; }
       .news-read { display: none; }
@@ -836,7 +836,7 @@
     <section id="about">
       <div class="hero-grid">
         <div class="hero-main">
-          <h1 id="profile-name" class="hero-name">Zhiheng Jin</h1>
+          <h1 id="profile-name" class="hero-name">Zhiheng Jin<span class="hero-name-zh" lang="zh-Hans">靳志衡</span></h1>
           <p id="profile-role" class="hero-role">Master of Research in Control Science and Engineering</p>
           <p id="profile-affiliation" class="hero-affiliation">Nanjing University of Aeronautics and Astronautics (NUAA), Nanjing, China</p>
 
@@ -854,15 +854,11 @@
             <span class="avatar-sub">NUAA</span>
           </div>
         </div>
-        <div class="link-row">
+        <div id="profile-link-row" class="link-row">
             <button id="btn-copy-email" type="button" class="pill-btn primary">
               <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
               <span id="profile-email-label">zjin73@nuaa.edu.cn</span>
             </button>
-            <button type="button" data-link-key="github" class="pill-btn profile-ext-btn">GitHub</button>
-            <button type="button" data-link-key="scholar" class="pill-btn profile-ext-btn">Google Scholar</button>
-            <button type="button" data-link-key="orcid" class="pill-btn profile-ext-btn">ORCID</button>
-            <button type="button" data-link-key="cv" class="pill-btn profile-ext-btn">CV (PDF)</button>
           </div>
       </div>
       </div>
@@ -1237,7 +1233,7 @@
       const p = siteData.profile;
       document.title = p.name || 'Zhiheng Jin';
       document.getElementById('nav-brand').textContent = p.name || 'Zhiheng Jin';
-      document.getElementById('profile-name').textContent = p.name || 'Zhiheng Jin';
+      document.getElementById('profile-name').innerHTML = `${escapeHtml(p.name || 'Zhiheng Jin')}<span class="hero-name-zh" lang="zh-Hans">${escapeHtml(p.nameZh || '靳志衡')}</span>`;
       document.getElementById('profile-role').textContent = p.role || '';
       document.getElementById('profile-affiliation').textContent = p.affiliation || '';
       document.getElementById('profile-email-label').textContent = p.email || '';
@@ -1262,7 +1258,7 @@
           else { img.classList.add('hidden'); fallback.classList.remove('hidden'); }
         };
         if (candidates.length > 0) img.src = candidates[0];
-      }
+      } const linkRow = document.getElementById('profile-link-row'); if (linkRow) { linkRow.querySelectorAll('.profile-ext-btn').forEach(el => el.remove()); const linkLabels = { github: 'GitHub', scholar: 'Google Scholar', zhihu: 'Zhihu', linkedin: 'LinkedIn', orcid: 'ORCID', cv: 'CV (PDF)', bilibili: 'Bilibili', researchgate: 'ResearchGate', youtube: 'YouTube' }; Object.entries(p.links || {}).forEach(([key, url]) => { const href = typeof url === 'string' ? url.trim() : ''; if (!href) return; const k = key.trim(); const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'pill-btn profile-ext-btn'; btn.dataset.linkKey = k; btn.textContent = linkLabels[k.toLowerCase()] || (k.charAt(0).toUpperCase() + k.slice(1)); btn.addEventListener('click', () => window.open(href, '_blank', 'noopener,noreferrer')); linkRow.appendChild(btn); }); }
     }
 
     function renderNews() {
@@ -1364,13 +1360,13 @@
           a.isMe ? `<span class="pub-author-me">${escapeHtml(a.name)}</span>` : `<span>${escapeHtml(a.name)}</span>`
         ).join(', ');
         const statusText = `${pub.status || ''} ${pub.venueShort || ''} ${pub.venueFull || ''}`.toLowerCase(); const statusCls = (statusText.includes('under review') || statusText.includes('submitted')) ? ' status-review' : statusText.includes('accepted') ? ' status-accepted' : '';  
-        const baseBadgeCls = pub.type === 'journal' ? 'badge journal' : pub.type === 'preprint' ? 'badge preprint' : 'badge'; const badgeCls = statusCls ? `${baseBadgeCls} ${statusCls}` : baseBadgeCls; const arxivUrl = (pub.links && pub.links.arxiv) || pub.arxiv || ''; const pdfUrl = (pub.links && (pub.links.pdf || pub.links.paper)) || pub.pdf || '';
+        const baseBadgeCls = pub.type === 'journal' ? 'badge journal' : pub.type === 'preprint' ? 'badge preprint' : 'badge'; const badgeCls = statusCls ? `${baseBadgeCls} ${statusCls}` : baseBadgeCls; const typeLabel = pub.type === 'journal' ? 'Journal' : pub.type === 'conference' ? 'Conference' : pub.type === 'preprint' ? 'Preprint' : ''; const arxivUrl = (pub.links && pub.links.arxiv) || pub.arxiv || ''; const slidesUrl = (pub.links && pub.links.slides) || pub.slides || ''; const codeUrl = (pub.links && pub.links.code) || pub.code || ''; const pdfUrl = (pub.links && (pub.links.pdf || pub.links.paper)) || pub.pdf || '';
         const hasCode = pub.links && pub.links.code;
 
         return `
           <article class="card">
             <div class="badge-row">
-              <span class="${badgeCls}">${escapeHtml(pub.venueShort || pub.status || '')}</span>${pub.status && pub.venueShort && pub.status.toLowerCase() !== pub.venueShort.toLowerCase() ? `<span class="badge ${statusCls}">${escapeHtml(pub.status)}</span>` : ''}
+              ${typeLabel ? `<span class="${baseBadgeCls}">${typeLabel}</span>` : ''}${pub.venueShort ? `<span class="${baseBadgeCls}">${escapeHtml(pub.venueShort)}</span>` : ''}${pub.status ? `<span class="badge ${statusCls}">${escapeHtml(pub.status)}</span>` : ''}
               ${pub.selected ? `<span class="badge selected">★ Selected</span>` : ''}
             </div>
             <h3 class="pub-title">${escapeHtml(pub.title)}</h3>
@@ -1379,8 +1375,8 @@
             <div class="pub-actions">
               <button type="button" data-action="toggle-abs" data-id="${pub.id}" class="mini-btn ${absOpen ? 'active' : ''}">Abstract</button>
               <button type="button" data-action="toggle-bib" data-id="${pub.id}" class="mini-btn ${bibOpen ? 'active' : ''}">BibTeX</button>
-              ${arxivUrl ? `<a href="${escapeHtml(arxivUrl)}" target="_blank" rel="noopener noreferrer" class="mini-btn" style="text-decoration:none">arXiv</a>` : ''}${pdfUrl ? `<a href="${escapeHtml(pdfUrl)}" target="_blank" rel="noopener noreferrer" class="mini-btn" style="text-decoration:none">PDF</a>` : ''}
-              ${hasCode ? `<button type="button" data-action="pub-link" data-id="${pub.id}" data-link="code" class="mini-btn">Code</button>` : ''}
+              ${arxivUrl ? `<a href="${escapeHtml(arxivUrl)}" target="_blank" rel="noopener noreferrer" class="mini-btn" style="text-decoration:none">arXiv</a>` : ''}${pdfUrl ? `<a href="${escapeHtml(pdfUrl)}" target="_blank" rel="noopener noreferrer" class="mini-btn" style="text-decoration:none">PDF</a>` : ''}${slidesUrl ? `<a href="${escapeHtml(slidesUrl)}" target="_blank" rel="noopener noreferrer" class="mini-btn" style="text-decoration:none">Slides</a>` : ''}
+              ${codeUrl ? `<a href="${escapeHtml(codeUrl)}" target="_blank" rel="noopener noreferrer" class="mini-btn" style="text-decoration:none">Code</a>` : ''}
             </div>
             ${absOpen ? `<div class="abstract-box">${escapeHtml(pub.abstract)}</div>` : ''}
             ${bibOpen ? `
@@ -1548,14 +1544,6 @@
       copyText(siteData.profile.email, 'Email address copied to clipboard');
     });
 
-    document.querySelectorAll('.profile-ext-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const url = siteData.profile.links && siteData.profile.links[btn.dataset.linkKey];
-        if (url) window.open(url, '_blank', 'noopener,noreferrer');
-        else showToast('Link not configured yet — add it in data.json');
-      });
-    });
-
     document.getElementById('btn-toggle-news').addEventListener('click', () => {
       state.newsExpanded = !state.newsExpanded;
       renderNews();
@@ -1628,7 +1616,7 @@
     newsPosts = FALLBACK_NEWS.map(p => parseMarkdownPost(p.filename, p.raw));
     renderAll();
     loadExternalData();
-    async function loadPaperPdfs() { const container = document.getElementById('papers-repo-list'); if (!container) return; try { const res = await fetch(`https://api.github.com/repos/${GITHUB_REPO}/contents/papers`, { cache: 'no-store' }); if (!res.ok) return; const files = await res.json(); if (!Array.isArray(files)) return; const pdfs = files.filter(f => f && f.type === 'file' && /\.pdf$/i.test(f.name)); if (!pdfs.length) return; container.innerHTML = `<div class="pub-card" style="padding:16px 20px;"><div style="font-weight:600;margin-bottom:10px;font-size:0.95rem;">Uploaded Paper PDFs (<code>papers/</code>)</div><div style="display:flex;flex-wrap:wrap;gap:8px;">${pdfs.map(f => `<a href="papers/${encodeURIComponent(f.name)}" target="_blank" rel="noopener noreferrer" class="mini-btn" style="text-decoration:none">${escapeHtml(f.name)}</a>`).join('')}</div></div>`; } catch (e) {} } loadMarkdownNews(); loadPaperPdfs();
+    async function loadPaperPdfs() { const container = document.getElementById('papers-repo-list'); if (!container) return; try { const res = await fetch(`https://api.github.com/repos/${GITHUB_REPO}/contents/papers`, { cache: 'no-store' }); if (!res.ok) return; const files = await res.json(); if (!Array.isArray(files)) return; const pdfs = files.filter(f => f && f.type === 'file' && /\.(pdf|pptx?)$/i.test(f.name)); if (!pdfs.length) return; container.innerHTML = `<div class="pub-card" style="padding:16px 20px;"><div style="font-weight:600;margin-bottom:10px;font-size:0.95rem;">Uploaded Papers & Slides (<code>papers/</code>)</div><div style="display:flex;flex-wrap:wrap;gap:8px;">${pdfs.map(f => { const kind = /slide|talk/i.test(f.name) ? 'Slides' : 'PDF'; return `<a href="papers/${encodeURIComponent(f.name)}" target="_blank" rel="noopener noreferrer" class="mini-btn" style="text-decoration:none">${kind}: ${escapeHtml(f.name)}</a>`; }).join('')}</div></div>`; } catch (e) {} } loadMarkdownNews(); loadPaperPdfs();
   </script>
 </body>
 </html>
