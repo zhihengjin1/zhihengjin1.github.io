@@ -12,11 +12,12 @@
       "cv": "files/cv.pdf"
     },
     "bio": [
-      "I am a Master student in Control Science and Engineering at Nanjing University of Aeronautics and Astronautics (NUAA), supervised by Lecturer Dan Yu. Previously, I earned my B.Eng. in Aircraft Design and Engineering from Shenyang Aerospace University (SAU) in 2023.",
+      "I am a Master of Research candidate in Control Science and Engineering at Nanjing University of Aeronautics and Astronautics (NUAA), supervised by Lecturer Dan Yu. Previously, I earned my B.Eng. in Aircraft Design and Engineering from Shenyang Aerospace University (SAU) in 2023.",
       "My research interests lie in system identification, real-time optimization of autonomous systems, multi-agent systems, machine learning, and control theory. Feel free to contact me via email for academic discussions or collaborations."
     ],
     "interests": [
       "System Identification",
+      "Real-Time Optimization of Autonomous Systems",
       "Multi-Agent Systems",
       "Machine Learning",
       "Control Theory"
@@ -28,19 +29,38 @@
       "period": "Sept 2024 – Present",
       "school": "Nanjing University of Aeronautics and Astronautics (NUAA)",
       "degree": "Master of Research in Control Science and Engineering",
-      "detail": "Supervisor: Lecturer Dan Yu"
+      "meta": [
+        {
+          "label": "Supervisor",
+          "value": "Lecturer Dan Yu"
+        }
+      ]
     },
     {
       "period": "Feb 2021 – Jun 2023",
       "school": "Shenyang Aerospace University (SAU)",
       "degree": "Bachelor of Engineering in Aircraft Design and Engineering",
-      "detail": "Undergraduate Thesis: \"Comparative Study of Population-Based Metaheuristic Algorithms\" (Supervised by Associate Prof. Yiming Du)."
+      "meta": [
+        {
+          "label": "Undergraduate Thesis",
+          "value": "Comparative Study of Population-Based Metaheuristic Algorithms"
+        },
+        {
+          "label": "Thesis Supervisor",
+          "value": "Associate Prof. Yiming Du"
+        }
+      ]
     },
     {
       "period": "Sept 2019 – Feb 2021",
       "school": "Shenyang Aerospace University (SAU)",
       "degree": "Major in Mechanical Engineering (transferred to Aircraft Design and Engineering)",
-      "detail": "Foundational coursework in mechanical engineering before transferring to Aircraft Design and Engineering."
+      "meta": [
+        {
+          "label": "Track",
+          "value": "Foundational coursework in Mechanical Engineering before transferring to Aircraft Design and Engineering"
+        }
+      ]
     }
   ],
   "experience": [

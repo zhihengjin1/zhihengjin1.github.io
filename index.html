@@ -576,16 +576,16 @@
     }
 
     /* Timeline (Education & Experience) */
-    .timeline { display: flex; flex-direction: column; gap: 20px; }
+    .timeline { display: flex; flex-direction: column; gap: 24px; }
     .timeline-item {
       position: relative;
-      padding-left: 20px;
+      padding-left: 22px;
       border-left: 2px solid var(--accent-border);
     }
     .timeline-dot {
       position: absolute;
       left: -6px;
-      top: 6px;
+      top: 7px;
       width: 10px;
       height: 10px;
       border-radius: 50%;
@@ -600,33 +600,54 @@
     }
     .timeline-org {
       margin: 0;
-      font-size: 16px;
-      font-weight: 600;
+      font-size: 17.5px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
       color: var(--text-strong);
+      line-height: 1.35;
     }
     .timeline-period {
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       font-size: 12px;
+      font-weight: 500;
       color: var(--text-muted);
     }
     .timeline-role {
-      margin: 3px 0 0;
-      font-size: 14px;
-      font-weight: 500;
+      margin: 4px 0 0;
+      font-size: 14.5px;
+      font-weight: 600;
       color: var(--accent);
     }
+    .timeline-meta {
+      margin-top: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .timeline-meta-row {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--text);
+    }
+    .timeline-meta-label {
+      font-weight: 600;
+      color: var(--text-strong);
+      margin-right: 4px;
+    }
     .timeline-detail {
-      margin: 5px 0 0;
+      margin: 6px 0 0;
       font-size: 13.5px;
       color: var(--text-muted);
     }
     .timeline-bullets {
-      margin: 8px 0 0;
+      margin: 10px 0 0;
       padding-left: 18px;
       font-size: 13.5px;
       color: var(--text);
+      line-height: 1.65;
     }
-    .timeline-bullets li { margin: 4px 0; }
+    .timeline-bullets li { margin: 5px 0; }
 
     /* Service & Teaching Cards */
     .service-stack { display: flex; flex-direction: column; gap: 16px; }
@@ -976,19 +997,26 @@
           period: 'Sept 2024 – Present',
           school: 'Nanjing University of Aeronautics and Astronautics (NUAA)',
           degree: 'Master of Research in Control Science and Engineering',
-          detail: 'Supervisor: Lecturer Dan Yu'
+          meta: [
+            { label: 'Supervisor', value: 'Lecturer Dan Yu' }
+          ]
         },
         {
           period: 'Feb 2021 – Jun 2023',
           school: 'Shenyang Aerospace University (SAU)',
           degree: 'Bachelor of Engineering in Aircraft Design and Engineering',
-          detail: 'Undergraduate Thesis: "Comparative Study of Population-Based Metaheuristic Algorithms" (Supervised by Associate Prof. Yiming Du).'
+          meta: [
+            { label: 'Undergraduate Thesis', value: 'Comparative Study of Population-Based Metaheuristic Algorithms' },
+            { label: 'Thesis Supervisor', value: 'Associate Prof. Yiming Du' }
+          ]
         },
         {
           period: 'Sept 2019 – Feb 2021',
           school: 'Shenyang Aerospace University (SAU)',
           degree: 'Major in Mechanical Engineering (transferred to Aircraft Design and Engineering)',
-          detail: 'Foundational coursework in mechanical engineering before transferring to Aircraft Design and Engineering.'
+          meta: [
+            { label: 'Track', value: 'Foundational coursework in Mechanical Engineering before transferring to Aircraft Design and Engineering' }
+          ]
         }
       ],
       experience: [
@@ -1366,6 +1394,28 @@
       }).join('');
     }
 
+    function renderMetaRows(meta, fallbackDetail) {
+      if (Array.isArray(meta) && meta.length > 0) {
+        return `<div class="timeline-meta">${meta.map(m => `
+          <p class="timeline-meta-row">
+            ${m.label ? `<span class="timeline-meta-label">${escapeHtml(m.label)}:</span>` : ''}
+            <span>${escapeHtml(m.value)}</span>
+          </p>
+        `).join('')}</div>`;
+      }
+      if (fallbackDetail) {
+        const parts = String(fallbackDetail).split(/\s*[·|]\s*|\n+/).filter(Boolean);
+        return `<div class="timeline-meta">${parts.map(part => {
+          const idx = part.indexOf(':');
+          if (idx > 0 && idx < 28) {
+            return `<p class="timeline-meta-row"><span class="timeline-meta-label">${escapeHtml(part.slice(0, idx).trim())}:</span><span>${escapeHtml(part.slice(idx + 1).trim())}</span></p>`;
+          }
+          return `<p class="timeline-meta-row">${escapeHtml(part)}</p>`;
+        }).join('')}</div>`;
+      }
+      return '';
+    }
+
     function renderEducation() {
       document.getElementById('edu-list').innerHTML = (siteData.education || []).map(item => `
         <div class="timeline-item">
@@ -1375,7 +1425,7 @@
             <span class="timeline-period">${escapeHtml(item.period)}</span>
           </div>
           <p class="timeline-role">${escapeHtml(item.degree)}</p>
-          ${item.detail ? `<p class="timeline-detail">${escapeHtml(item.detail)}</p>` : ''}
+          ${renderMetaRows(item.meta, item.detail)}
         </div>
       `).join('');
     }
@@ -1389,7 +1439,7 @@
             <span class="timeline-period">${escapeHtml(item.period)}</span>
           </div>
           <p class="timeline-role">${escapeHtml(item.role)}</p>
-          ${item.mentor ? `<p class="timeline-detail">${escapeHtml(item.mentor)}</p>` : ''}
+          ${renderMetaRows(item.meta, item.mentor)}
           ${(item.highlights && item.highlights.length) ? `
             <ul class="timeline-bullets">
               ${item.highlights.map(h => `<li>${escapeHtml(h)}</li>`).join('')}
