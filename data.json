@@ -16,11 +16,13 @@
       "My research interests lie in system identification, autonomous systems, multi-agent systems, machine learning, and control theory. Feel free to contact me via email for academic discussions or collaborations."
     ],
     "interests": [
+      "Control Theory",
       "System Identification",
       "Autonomous Systems",
       "Multi-Agent Systems",
       "Machine Learning",
-      "Control Theory"
+      "Agent & LLM"
+      "Process Control"
     ]
   },
   "publications": [],
