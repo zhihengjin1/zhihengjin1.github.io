@@ -19,6 +19,8 @@
 
 Publications 筛选栏中的 **Submitted** 是投稿阶段的整体分类，会同时统计 `status` 为 `Submitted` 或 `Under Review` 的条目。论文卡片仍显示各自的真实状态，不会把 `Under Review` 改写成 `Submitted`。
 
+当前页面正文、导航、标签、论文与时间线等文字已统一提高一级字号；首页姓名标题 `Zhiheng Jin / 靳志衡` 的桌面端和移动端字号保持不变。后续调整样式时请继续保留这一例外。
+
 ## 2. 修改主页资料
 
 在 GitHub 中打开 `data.json`，点击铅笔图标编辑。它必须保持为合法 JSON：
