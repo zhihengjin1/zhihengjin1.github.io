@@ -1314,12 +1314,13 @@
 
     function renderPubTabs() {
       const pubs = siteData.publications || [];
+      const isSubmittedPublication = pub => ['submitted', 'under review'].includes(String(pub.status || '').trim().toLowerCase());
       const counts = {
         all: pubs.length,
         journal: pubs.filter(p => p.type === 'journal').length,
         conference: pubs.filter(p => p.type === 'conference').length,
         preprint: pubs.filter(p => p.type === 'preprint').length,
-        submitted: pubs.filter(p => String(p.status || '').trim().toLowerCase() === 'submitted').length
+        submitted: pubs.filter(isSubmittedPublication).length
       };
       const labels = {
         all: `All (${counts.all})`,
@@ -1340,7 +1341,7 @@
       const q = state.searchQuery.trim().toLowerCase();
       const filtered = (siteData.publications || []).filter(pub => {
         if (state.pubFilter === 'submitted') {
-          if (String(pub.status || '').trim().toLowerCase() !== 'submitted') return false;
+          if (!['submitted', 'under review'].includes(String(pub.status || '').trim().toLowerCase())) return false;
         } else if (state.pubFilter !== 'all' && pub.type !== state.pubFilter) return false;
         if (state.selectedOnly && !pub.selected) return false;
         if (q) {

@@ -17,7 +17,7 @@
 | CV 和通用下载 | `files/` | 当前 CV 链接预留为 `files/cv.pdf` |
 | 页面布局与功能 | `index.html` | 只有需要修改样式或功能时才编辑 |
 
-Publications 筛选栏中的 **Submitted** 只统计 `status` 严格填写为 `Submitted` 的条目。`Under Review` 是独立状态，不会计入 Submitted 数量。
+Publications 筛选栏中的 **Submitted** 是投稿阶段的整体分类，会同时统计 `status` 为 `Submitted` 或 `Under Review` 的条目。论文卡片仍显示各自的真实状态，不会把 `Under Review` 改写成 `Submitted`。
 
 ## 2. 修改主页资料
 
@@ -98,7 +98,7 @@ https://zhihengjin1.github.io/#news/文件名.md
 "status": "Submitted"
 ```
 
-如果仍处于审稿阶段，应填写 `"status": "Under Review"`；它不会出现在 Submitted 分类中。
+如果已经进入审稿阶段，应填写 `"status": "Under Review"`。它会归入顶部的 Submitted 整体筛选，但论文卡片仍显示 Under Review。
 
 没有的链接保留空字符串即可。`papers/` 可以建立子文件夹，自动索引会递归识别其中的论文和演示文稿。
 
