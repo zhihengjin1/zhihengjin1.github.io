@@ -1,8 +1,49 @@
 {
   "profile": {
-    "name": {
-      "zh": "金志恒",
-      "en": "Zhiheng Jin"
+    "name": "Zhiheng Jin",
+    "role": "Ph.D. Student / Researcher",
+    "affiliation": "School of Computer Science, Example University",
+    "avatar": "assets/avatar.JPG",
+    "email": "zhihengjin1@example.com",
+    "bio": [
+      "Bio paragraph 1: Please replace this with your academic background and research interests."
+    ],
+    "interests": [
+      "Artificial Intelligence",
+      "Machine Learning"
+    ]
+  },
+  "publications": [],
+  "education": [
+    {
+      "degree": "Ph.D. in Computer Science",
+      "institution": "Example University",
+      "period": "2023 – Present",
+      "detail": "Advisor: Prof. Example; Research focus on Machine Learning."
+    },
+    {
+      "degree": "B.S. in Computer Science",
+      "institution": "Example University",
+      "period": "2019 – 2023",
+      "detail": "Outstanding Graduate"
+    }
+  ],
+  "experience": [
+    {
+      "title": "Research Intern",
+      "org": "Example Research Lab",
+      "period": "2024.06 – 2024.09",
+      "detail": "Worked on core algorithm design and experimental evaluation."
+    }
+  ],
+  "service": [
+    {
+      "type": "Reviewer",
+      "venue": "NeurIPS, ICML, ICLR",
+      "year": "2024 – 2026"
+    }
+  ]
+}
     },
     "role": {
       "zh": "博士研究生 / 研究员",
