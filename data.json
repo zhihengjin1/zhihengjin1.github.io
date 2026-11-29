@@ -1,7 +1,7 @@
 {
   "profile": {
     "name": "Zhiheng Jin",
-    "role": "Master student in Control Science and Engineering",
+    "role": "Master student",
     "affiliation": "Nanjing University of Aeronautics and Astronautics (NUAA), Nanjing, China",
     "email": "zjin73@nuaa.edu.cn",
     "avatar": "assets/avatar.JPG",
@@ -13,7 +13,7 @@
     },
     "bio": [
       "I am a Master student in Control Science and Engineering at Nanjing University of Aeronautics and Astronautics (NUAA), supervised by Lecturer Dan Yu. Previously, I earned my B.Eng. in Aircraft Design and Engineering from Shenyang Aerospace University (SAU) in 2023.",
-      "My research interests lie in system identification, autonomous systems, multi-agent systems, machine learning, and control theory. Feel free to contact me via email for academic discussions or collaborations."
+      "My research interests lie in Automation and Agent. Feel free to contact me via email for academic discussions or collaborations."
     ],
     "interests": [
       "Control Theory",
