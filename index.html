@@ -1373,7 +1373,7 @@
             <p class="pub-authors">${authorsHtml}</p>
             <p class="pub-venue">${escapeHtml(pub.venueFull)}</p>
             <div class="pub-actions">
-              <button type="button" data-action="toggle-abs" data-id="${pub.id}" class="mini-btn ${absOpen ? 'active' : ''}">Abstract</button>
+            ${pub.abstract && String(pub.abstract).trim() ? `<button type="button" data-action="toggle-abs" data-id="${pub.id}" class="mini-btn ${absOpen ? 'active' : ''}">Abstract</button>` : ''}
               <button type="button" data-action="toggle-bib" data-id="${pub.id}" class="mini-btn ${bibOpen ? 'active' : ''}">BibTeX</button>
               ${arxivUrl ? `<a href="${escapeHtml(arxivUrl)}" target="_blank" rel="noopener noreferrer" class="mini-btn" style="text-decoration:none">arXiv</a>` : ''}${pdfUrl ? `<a href="${escapeHtml(pdfUrl)}" target="_blank" rel="noopener noreferrer" class="mini-btn" style="text-decoration:none">PDF</a>` : ''}${slidesUrl ? `<a href="${escapeHtml(slidesUrl)}" target="_blank" rel="noopener noreferrer" class="mini-btn" style="text-decoration:none">Slides</a>` : ''}
               ${codeUrl ? `<a href="${escapeHtml(codeUrl)}" target="_blank" rel="noopener noreferrer" class="mini-btn" style="text-decoration:none">Code</a>` : ''}
@@ -1394,8 +1394,9 @@
     }
 
     function renderMetaRows(meta, fallbackDetail) {
-      if (Array.isArray(meta) && meta.length > 0) {
-        return `<div class="timeline-meta">${meta.map(m => `
+      const validMeta = Array.isArray(meta) ? meta.filter(m => m && m.value && String(m.value).trim()) : [];
+      if (validMeta.length > 0) {
+        return `<div class="timeline-meta">${validMeta.map(m => `
           <p class="timeline-meta-row">
             ${m.label ? `<span class="timeline-meta-label">${escapeHtml(m.label)}:</span>` : ''}
             <span>${m.url && String(m.url).trim() ? `<a href="${escapeHtml(String(m.url).trim())}" target="_blank" rel="noopener noreferrer" class="timeline-meta-link">${escapeHtml(m.value)}</a>` : escapeHtml(m.value)}</span>
