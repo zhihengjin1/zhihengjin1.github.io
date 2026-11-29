@@ -27,13 +27,7 @@
       "Process Control"
     ]
   },
-  "publications": [{"id": "jin2026scalable", "type": "journal", "status": "Under Review", "selected": true, "year": 2026, "venueShort": "PIMechE Part I", "venueFull": "Submitted to PIMechE Part I: Journal of Systems and Control Engineering", "title": "Scalable Multi-Arm Trajectory Planning via Lightweight Diffusion and Reactive Flow Matching", "authors": ["Zhiheng Jin", "Dan Yu"], "abstract": "", "bibtex": "@article{jin2026scalable,
-  title={Scalable Multi-Arm Trajectory Planning via Lightweight Diffusion and Reactive Flow Matching},
-  author={Jin, Zhiheng and Yu, Dan},
-  journal={Proceedings of the Institution of Mechanical Engineers, Part I: Journal of Systems and Control Engineering},
-  year={2026},
-  note={Under Review}
-}", "links": {"arxiv": "", "pdf": "", "slides": "", "code": ""}}],
+  "publications": [{"id": "jin2026scalable", "type": "journal", "status": "Under Review", "selected": true, "year": 2026, "venueShort": "PIMechE Part I", "venueFull": "Submitted to PIMechE Part I: Journal of Systems and Control Engineering", "title": "Scalable Multi-Arm Trajectory Planning via Lightweight Diffusion and Reactive Flow Matching", "authors": ["Zhiheng Jin", "Dan Yu"], "abstract": "", "bibtex": "@article{jin2026scalable,\n  title={Scalable Multi-Arm Trajectory Planning via Lightweight Diffusion and Reactive Flow Matching},\n  author={Jin, Zhiheng and Yu, Dan},\n  journal={Proceedings of the Institution of Mechanical Engineers, Part I: Journal of Systems and Control Engineering},\n  year={2026},\n  note={Under Review}\n}", "links": {"arxiv": "", "pdf": "", "slides": "", "code": ""}}],
   "education": [
     {
       "period": "Sept 2024 – Present",
