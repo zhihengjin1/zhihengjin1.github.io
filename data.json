@@ -71,23 +71,14 @@
       "org": "Jiangsu Industrial Technology Research Institute",
       "role": "Research Intern",
       "mentor": "",
-      "highlights": [
-        "Built control models based on experimental test data for ceramic heating plate temperature-control systems.",
-        "Conducted finite element simulations to analyze thermal behavior and support controller design.",
-        "Optimized the microchannel cooling design of ceramic plates to improve heat dissipation performance.",
-        "Tuned PID parameters and evaluated temperature-control performance under experimental conditions."
-      ]
+      "highlights": [      ]
     },
     {
       "period": "2021",
       "org": "Liaoning General Aviation Research Institute",
       "role": "Engineering Intern",
       "mentor": "",
-      "highlights": [
-        "Conducted model preprocessing, lightweight optimization, and drawing verification using SolidWorks and UG NX.",
-        "Detected and corrected multiple model-drawing inconsistencies, reducing potential manufacturing risks.",
-        "Participated in the \"Composite Manufacturing Process of Irregular Aircraft Components\" project, engaging in prepreg and liquid molding of carbon-fiber wing models and gaining full-cycle process experience."
-      ]
+      "highlights": [ ]
     }
   ],
   "service": [
