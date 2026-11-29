@@ -12,12 +12,11 @@
       "cv": "files/cv.pdf"
     },
     "bio": [
-      "I am a Master of Research candidate in Control Science and Engineering at Nanjing University of Aeronautics and Astronautics (NUAA), supervised by Lecturer Dan Yu. Previously, I earned my B.Eng. in Aircraft Design and Engineering from Shenyang Aerospace University (SAU) in 2023.",
+      "I am a Master student in Control Science and Engineering at Nanjing University of Aeronautics and Astronautics (NUAA), supervised by Lecturer Dan Yu. Previously, I earned my B.Eng. in Aircraft Design and Engineering from Shenyang Aerospace University (SAU) in 2023.",
       "My research interests lie in system identification, real-time optimization of autonomous systems, multi-agent systems, machine learning, and control theory. Feel free to contact me via email for academic discussions or collaborations."
     ],
     "interests": [
       "System Identification",
-      "Real-Time Optimization of Autonomous Systems",
       "Multi-Agent Systems",
       "Machine Learning",
       "Control Theory"
