@@ -547,16 +547,20 @@
     .pub-footer {
       margin-top: 12px;
       display: flex;
-      align-items: center;
+      align-items: flex-end;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 10px 16px;
     }
-    .pub-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pub-actions { display: flex; flex: 0 0 auto; flex-wrap: wrap; gap: 8px; }
     .pub-keywords {
+      margin-left: auto;
       display: flex;
-      flex-wrap: wrap;
+      flex: 0 1 46%;
+      flex-wrap: wrap-reverse;
       justify-content: flex-end;
+      align-content: flex-end;
+      align-self: flex-end;
       gap: 7px;
     }
     .keyword-pill {
@@ -925,6 +929,7 @@
       .news-item-left { flex-direction: column; gap: 2px; }
       .news-read { display: none; }
       .keyword-select { width: 100%; }
+      .pub-keywords { flex-basis: 100%; }
     }
   </style>
 </head>
