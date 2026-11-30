@@ -29,6 +29,8 @@
       --header-bg: rgba(252, 252, 253, 0.92);
       --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
       --shadow-lg: 0 18px 40px rgba(15, 23, 42, 0.18);
+      --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
       --badge-review-bg: #fef2f2; --badge-review-text: #dc2626; --badge-review-border: #fecaca; --badge-accepted-bg: #ecfdf5; --badge-accepted-text: #047857; --badge-accepted-border: #a7f3d0;
     }
 #nav-brand { display: none; }
@@ -65,20 +67,20 @@
       margin: 0;
       background: var(--bg);
       color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
-      font-size: 16px;
-      line-height: 1.65;
+      font-family: var(--font-serif);
+      font-size: 17px;
+      line-height: 1.7;
       -webkit-font-smoothing: antialiased;
       transition: background-color 0.2s ease, color 0.2s ease;
     }
 
     a { color: inherit; text-decoration: none; }
-    button, input { font-family: inherit; }
+    button, input { font-family: var(--font-sans); }
 
     .container {
-      max-width: 896px;
+      max-width: 1040px;
       margin: 0 auto;
-      padding: 0 20px;
+      padding: 0 28px;
     }
 
     /* Header */
@@ -98,7 +100,7 @@
       gap: 16px;
     }
     .brand {
-      font-family: Georgia, "Times New Roman", serif;
+      font-family: var(--font-serif);
       font-weight: 700;
       font-size: 19px;
       letter-spacing: -0.01em;
@@ -111,6 +113,7 @@
       gap: 22px;
       font-size: 15px;
       color: var(--text-muted);
+      font-family: var(--font-sans);
     }
     .desktop-nav a {
       position: relative;
@@ -158,6 +161,7 @@
       border-top: 1px solid var(--border);
       background: var(--bg);
       padding: 12px 20px 16px;
+      font-family: var(--font-sans);
     }
     .mobile-drawer.open { display: block; }
     .mobile-drawer a {
@@ -189,13 +193,14 @@
     }
     .section-title {
       margin: 0;
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 23px;
+      font-family: var(--font-serif);
+      font-size: 25px;
       font-weight: 700;
       color: var(--text-strong);
     }
     .section-sub {
-      font-size: 13px;
+      font-family: var(--font-sans);
+      font-size: 14px;
       color: var(--text-muted);
       margin: 2px 0 0;
     }
@@ -203,7 +208,8 @@
       background: none;
       border: none;
       padding: 0;
-      font-size: 13px;
+      font-family: var(--font-sans);
+      font-size: 14px;
       font-weight: 600;
       color: var(--accent);
       cursor: pointer;
@@ -217,10 +223,10 @@
       justify-content: space-between;
       gap: 32px;
     }
-    .hero-main { flex: 1; min-width: 0; } .hero-side { display: flex; flex-direction: column; align-items: center; gap: 14px; flex-shrink: 0; width: 240px; } .hero-side .link-row { margin-top: 0; justify-content: center; gap: 7px; } .hero-side .pill-btn { padding: 5px 10px; font-size: 13.5px; }
+    .hero-main { flex: 1; min-width: 0; } .hero-side { display: flex; flex-direction: column; align-items: center; gap: 14px; flex-shrink: 0; width: 260px; } .hero-side .link-row { margin-top: 0; justify-content: center; gap: 7px; } .hero-side .pill-btn { padding: 5px 10px; font-size: 14px; }
     .hero-name-zh { font-family: "Kaiti SC", "STKaiti", "KaiTi", "BiauKai", serif; font-size: 0.618em; font-weight: 400; margin-left: 0.35em; vertical-align: baseline; } .hero-name {
       margin: 0;
-      font-family: Georgia, "Times New Roman", serif;
+      font-family: var(--font-serif);
       font-size: 34px;
       line-height: 1.2;
       font-weight: 700;
@@ -231,10 +237,12 @@
       font-size: 18px;
       font-weight: 500;
       color: var(--accent);
+      font-family: var(--font-sans);
     }
     .hero-affiliation {
       margin: 4px 0 0;
-      font-size: 15px;
+      font-family: var(--font-sans);
+      font-size: 16px;
       color: var(--text-muted);
     }
     .hero-bio {
@@ -242,14 +250,15 @@
     }
     .hero-bio p {
       margin: 0 0 12px;
-      font-size: 16px;
+      font-size: 17px;
       color: var(--text);
     }
     .hero-bio p:last-child { margin-bottom: 0; }
 
     .label-caps {
       margin: 18px 0 8px;
-      font-size: 12px;
+      font-family: var(--font-sans);
+      font-size: 13px;
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -264,7 +273,8 @@
       display: inline-block;
       padding: 4px 10px;
       border-radius: 6px;
-      font-size: 13px;
+      font-family: var(--font-sans);
+      font-size: 14px;
       font-weight: 500;
       background: var(--accent-soft);
       color: var(--accent);
@@ -283,7 +293,8 @@
       gap: 6px;
       padding: 7px 12px;
       border-radius: 8px;
-      font-size: 14px;
+      font-family: var(--font-sans);
+      font-size: 15px;
       font-weight: 500;
       border: 1px solid var(--border);
       background: var(--surface);
@@ -378,25 +389,26 @@
       min-width: 0;
     }
     .news-date {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 13px;
+      font-family: var(--font-sans);
+      font-size: 14px;
       font-weight: 600;
       color: var(--accent);
       flex-shrink: 0;
       width: 88px;
     }
     .news-title {
-      font-size: 15px;
+      font-size: 17px;
       font-weight: 600;
       color: var(--text-strong);
     }
     .news-summary {
       margin: 3px 0 0;
-      font-size: 13px;
+      font-size: 15px;
       color: var(--text-muted);
     }
     .news-read {
-      font-size: 13px;
+      font-family: var(--font-sans);
+      font-size: 14px;
       font-weight: 500;
       color: var(--accent);
       flex-shrink: 0;
@@ -422,7 +434,7 @@
     }
     .search-input {
       padding: 6px 12px;
-      font-size: 13px;
+      font-size: 14px;
       border-radius: 8px;
       border: 1px solid var(--border);
       background: var(--surface);
@@ -439,7 +451,8 @@
       border-radius: 8px;
       border: 1px solid var(--border);
       background: var(--surface);
-      font-size: 13px;
+      font-family: var(--font-sans);
+      font-size: 14px;
       color: var(--text);
       cursor: pointer;
       user-select: none;
@@ -453,7 +466,8 @@
       padding: 5px 12px;
       border-radius: 999px;
       border: none;
-      font-size: 13px;
+      font-family: var(--font-sans);
+      font-size: 14px;
       font-weight: 500;
       cursor: pointer;
       background: var(--surface-subtle);
@@ -491,7 +505,8 @@
     .badge {
       padding: 2px 8px;
       border-radius: 5px;
-      font-size: 12px;
+      font-family: var(--font-sans);
+      font-size: 13px;
       font-weight: 600;
       border: 1px solid var(--accent-border);
       background: var(--accent-soft);
@@ -514,12 +529,12 @@
     }
     .pub-title {
       margin: 0;
-      font-size: 17px;
+      font-size: 18px;
       font-weight: 600;
       color: var(--text-strong);
       line-height: 1.4;
     }
-    .pub-authors { margin: 6px 0 0; font-size: 14px; color: var(--text); }
+    .pub-authors { margin: 6px 0 0; font-size: 15px; color: var(--text); }
     .pub-author-me {
       font-weight: 700;
       color: #000000;
@@ -527,12 +542,13 @@
       text-underline-offset: 2px;
     }
     html.dark .pub-author-me { color: #ffffff; }
-    .pub-venue { margin: 4px 0 0; font-size: 13px; font-style: italic; color: var(--text-muted); }
+    .pub-venue { margin: 4px 0 0; font-size: 15px; font-style: italic; color: var(--text-muted); }
     .pub-actions { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px; }
     .mini-btn {
       padding: 4px 10px;
       border-radius: 6px;
-      font-size: 13px;
+      font-family: var(--font-sans);
+      font-size: 14px;
       font-weight: 500;
       border: 1px solid var(--border);
       background: transparent;
@@ -550,7 +566,7 @@
       border-radius: 8px;
       background: var(--surface-subtle);
       border: 1px solid var(--border);
-      font-size: 14px;
+      font-size: 16px;
       line-height: 1.65;
     }
     .bibtex-box {
@@ -582,20 +598,21 @@
     .talks-list { display: flex; flex-direction: column; gap: 14px; }
     .talk-title {
       margin: 0;
-      font-size: 17px;
+      font-size: 18px;
       font-weight: 650;
       color: var(--text-strong);
       line-height: 1.4;
     }
     .talk-meta {
       margin: 6px 0 0;
-      font-size: 14px;
+      font-family: var(--font-sans);
+      font-size: 15px;
       color: var(--accent);
       font-weight: 550;
     }
     .talk-detail {
       margin: 6px 0 0;
-      font-size: 14px;
+      font-size: 16px;
       color: var(--text-muted);
       line-height: 1.6;
     }
@@ -633,14 +650,15 @@
       line-height: 1.35;
     }
     .timeline-period {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 13px;
+      font-family: var(--font-sans);
+      font-size: 14px;
       font-weight: 500;
       color: var(--text-muted);
     }
     .timeline-role {
       margin: 4px 0 0;
-      font-size: 15.5px;
+      font-family: var(--font-sans);
+      font-size: 16px;
       font-weight: 600;
       color: var(--accent);
     }
@@ -652,7 +670,7 @@
     }
     .timeline-meta-row {
       margin: 0;
-      font-size: 14.5px;
+      font-size: 15.5px;
       line-height: 1.55;
       color: var(--text);
     }
@@ -662,18 +680,18 @@
       margin-right: 4px;
     }
     .timeline-aside { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
-    .timeline-location { font-size: 13.5px; font-weight: 500; color: var(--text-muted); }
+    .timeline-location { font-family: var(--font-sans); font-size: 14.5px; font-weight: 500; color: var(--text-muted); }
     .timeline-meta-link { color: var(--accent); text-decoration: none; font-weight: 500; }
     .timeline-meta-link:hover { text-decoration: underline; }
     .timeline-detail {
       margin: 6px 0 0;
-      font-size: 14.5px;
+      font-size: 15.5px;
       color: var(--text-muted);
     }
     .timeline-bullets {
       margin: 10px 0 0;
       padding-left: 18px;
-      font-size: 14.5px;
+      font-size: 15.5px;
       color: var(--text);
       line-height: 1.65;
     }
@@ -683,7 +701,8 @@
     .service-stack { display: flex; flex-direction: column; gap: 16px; }
     .service-cat {
       margin: 0 0 12px;
-      font-size: 15px;
+      font-family: var(--font-sans);
+      font-size: 16px;
       font-weight: 700;
       color: var(--accent);
     }
@@ -694,13 +713,13 @@
     .service-item:first-of-type { border-top: none; padding-top: 0; }
     .service-item:last-of-type { padding-bottom: 0; }
     .service-title {
-      font-size: 15px;
+      font-size: 16px;
       font-weight: 600;
       color: var(--text-strong);
     }
     .service-desc {
       margin: 4px 0 0;
-      font-size: 14.5px;
+      font-size: 15.5px;
       color: var(--text-muted);
     }
 
@@ -708,7 +727,8 @@
     .site-footer {
       border-top: 1px solid var(--border);
       padding: 28px 0;
-      font-size: 13px;
+      font-family: var(--font-sans);
+      font-size: 14px;
       color: var(--text-muted);
     }
     .footer-inner {
@@ -759,7 +779,7 @@
     }
     .modal-title {
       margin: 0;
-      font-family: Georgia, "Times New Roman", serif;
+      font-family: var(--font-serif);
       font-size: 21px;
       font-weight: 700;
       color: var(--text-strong);
@@ -781,9 +801,9 @@
     }
 
     /* Markdown typography */
-    .md-content h1 { font-family: Georgia, serif; font-size: 23px; color: var(--text-strong); margin: 0 0 12px; }
-    .md-content h2 { font-family: Georgia, serif; font-size: 19px; color: var(--text-strong); margin: 22px 0 8px; padding-bottom: 4px; border-bottom: 1px solid var(--border); }
-    .md-content h3 { font-size: 16.5px; color: var(--text-strong); margin: 18px 0 6px; }
+    .md-content h1 { font-family: var(--font-serif); font-size: 25px; color: var(--text-strong); margin: 0 0 12px; }
+    .md-content h2 { font-family: var(--font-serif); font-size: 21px; color: var(--text-strong); margin: 22px 0 8px; padding-bottom: 4px; border-bottom: 1px solid var(--border); }
+    .md-content h3 { font-size: 18px; color: var(--text-strong); margin: 18px 0 6px; }
     .md-content p { margin: 10px 0; line-height: 1.75; }
     .md-content ul, .md-content ol { padding-left: 22px; margin: 10px 0; }
     .md-content li { margin: 4px 0; }
@@ -811,6 +831,7 @@
     }
 
     @media (max-width: 768px) {
+      .container { padding: 0 20px; }
       .desktop-nav { display: none; }
       .mobile-only { display: inline-flex; }
       .hero-grid { flex-direction: column-reverse; gap: 20px; } .hero-side { width: 100%; }
@@ -915,7 +936,7 @@
         </div>
       </div>
 
-      <div class="pub-toolbar">
+      <div id="pub-toolbar" class="pub-toolbar">
         <div id="pub-filter-tabs" class="tab-row">
           <button type="button" data-filter="all" class="pub-tab active"></button>
           <button type="button" data-filter="journal" class="pub-tab"></button>
@@ -1307,7 +1328,7 @@
       toggleBtn.style.display = newsPosts.length > 3 ? 'inline-block' : 'none';
 
       if (items.length === 0) {
-        list.innerHTML = `<li style="padding:12px 0;color:var(--text-muted);font-size:14px;">No news articles yet.</li>`;
+        list.innerHTML = '';
         return;
       }
 
@@ -1393,8 +1414,11 @@
 
     function renderPublications() {
       const container = document.getElementById('pub-list');
+      const publications = siteData.publications || [];
+      const toolbar = document.getElementById('pub-toolbar');
+      if (toolbar) toolbar.style.display = publications.length ? 'flex' : 'none';
       const q = state.searchQuery.trim().toLowerCase();
-      const filtered = (siteData.publications || []).filter(pub => {
+      const filtered = publications.filter(pub => {
         if (!matchesPublicationFilter(pub, state.pubFilter)) return false;
         if (state.selectedOnly && !pub.selected) return false;
         if (q) {
@@ -1405,10 +1429,9 @@
       });
 
       const pubToggleBtn = document.getElementById('btn-toggle-pubs'); if (pubToggleBtn) { pubToggleBtn.textContent = state.pubsExpanded ? 'Show less' : `Show all publications (${filtered.length})`; pubToggleBtn.style.display = (!q && filtered.length > 4) ? 'inline-block' : 'none'; } if (filtered.length === 0) {
-        const msg = (siteData.publications || []).length === 0
-          ? 'No publications listed yet.'
-          : 'No publications match your current filter.';
-        container.innerHTML = `<div class="empty-box">${msg}</div>`;
+        container.innerHTML = publications.length
+          ? '<div class="empty-box">No publications match your current filter.</div>'
+          : '';
         return;
       }
 

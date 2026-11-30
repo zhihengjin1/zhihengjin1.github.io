@@ -17,6 +17,18 @@
 | 头像和文章图片 | `assets/` | 当前头像文件为 `assets/avatar.JPG` |
 | CV 和通用下载 | `files/` | 当前 CV 链接预留为 `files/cv.pdf` |
 | 页面布局与功能 | `index.html` | 只有需要修改样式或功能时才编辑 |
+| 各区域填写样例 | `examples/` | 样例不会被网页读取，可复制后再替换内容 |
+
+## 2. 先从模板复制，不要直接猜字段
+
+仓库中的 `examples/` 是统一维护模板：
+
+- `examples/data-sections.example.json`：包含主页资料、论文、Talks、教育、经历和学术服务的完整字段样例；
+- `examples/news-post.example.md`：News 文章模板。
+
+这些文件位于正式数据目录之外，不会被首页加载，也不会成为正式内容。需要新增记录时，只复制对应的一个对象到 `data.json` 的同名数组；某一部分暂时没有真实内容时，保持空数组，例如 `"talks": []`。空数组不会显示占位卡片或虚构内容。
+
+数组中有两项以上时，只在相邻对象之间加入英文逗号；最后一项后面不能有逗号。修改完成后由 Actions 自动检查 JSON 格式。
 
 Publications 顶部筛选分为“录用状态”和“预印本状态”两层：
 
@@ -29,7 +41,7 @@ Publications 顶部筛选分为“录用状态”和“预印本状态”两层�
 
 当前页面正文、导航、标签、论文与时间线等文字已统一提高一级字号；首页姓名标题 `Zhiheng Jin / 靳志衡` 的桌面端和移动端字号保持不变。后续调整样式时请继续保留这一例外。
 
-## 2. 修改主页资料
+## 3. 修改主页资料
 
 在 GitHub 中打开 `data.json`，点击铅笔图标编辑。它必须保持为合法 JSON：
 
@@ -40,7 +52,9 @@ Publications 顶部筛选分为“录用状态”和“预印本状态”两层�
 
 提交后，仓库中的 **Actions → Update content indexes** 会检查 `data.json`。绿色对勾表示格式正确；红色叉号通常表示 JSON 标点有误，点进运行记录即可查看行号。
 
-## 3. 新增 News
+主页、论文、Talks、教育、经历和服务的字段写法都可以从 `examples/data-sections.example.json` 复制。不要把整个样例文件替换成正式 `data.json`，只复制需要的对象，避免覆盖现有内容。
+
+## 4. 新增 News
 
 在网页端进入 `news/`，选择 **Add file → Create new file**，文件名建议使用：
 
@@ -48,7 +62,7 @@ Publications 顶部筛选分为“录用状态”和“预印本状态”两层�
 YYYY-MM-DD-short-title.md
 ```
 
-复制以下模板：
+复制 `examples/news-post.example.md` 的内容，或使用以下模板：
 
 ```markdown
 ---
@@ -73,7 +87,7 @@ https://zhihengjin1.github.io/#news/文件名.md
 
 访问者打开该链接时，页面会自动打开对应文章。
 
-## 4. 在 Markdown 中插入本地图片
+## 5. 在 Markdown 中插入本地图片
 
 先把图片上传到 `assets/`，文件名尽量使用英文、数字和短横线，例如 `control-diagram.png`。然后在 News 中写：
 
@@ -83,7 +97,7 @@ https://zhihengjin1.github.io/#news/文件名.md
 
 图片与文章一起存放在仓库中，GitHub Pages 发布后即可显示。不要使用电脑上的本地路径。
 
-## 5. 新增论文条目、PDF 或 Slides
+## 6. 新增论文条目、PDF 或 Slides
 
 ### 只上传文件并自动列出
 
@@ -112,7 +126,9 @@ https://zhihengjin1.github.io/#news/文件名.md
 
 没有的链接保留空字符串即可。`papers/` 可以建立子文件夹，自动索引会递归识别其中的论文和演示文稿。
 
-## 6. 新增 Talks
+新增论文前可直接复制 `examples/data-sections.example.json` 中 `publications` 数组里的单个对象。没有正式论文时保持 `"publications": []`，筛选栏和占位卡片会自动隐藏。
+
+## 7. 新增 Talks
 
 Talks 用于记录会议报告、受邀讲座、研讨会、Workshop 和其他技术分享。先把 Slides、讲稿、海报等文件上传到 `talks/`，建议使用日期开头的文件名，例如：
 
@@ -162,11 +178,27 @@ talks/2026-11-30-control-seminar-slides.pdf
 
 页面会显示时间、地点、活动名称，并按 `date` 倒序排列。只有年份时可以使用 `"year": 2026`。`type` 可填写 `Conference Talk`、`Invited Talk`、`Seminar`、`Workshop` 或 `Technical Sharing`。没有的链接保留空字符串即可；填写后会分别出现 **Slides**、**Replay** 和 **Event** 按钮。
 
-## 7. 上传 CV 或其他下载文件
+## 8. 教育、经历和学术服务
+
+这三个区域都在 `data.json` 中维护：
+
+- `education`：每项填写时间、学校、地点、学位；导师、论文等放入 `meta`；
+- `experience`：每项填写时间、机构、地点、角色；补充链接可放入 `meta`，工作内容放入 `highlights`；
+- `service`：先按 `category` 分组，再在 `items` 中添加教学或学术服务记录。
+
+可以从 `examples/data-sections.example.json` 分别复制完整对象。尚无内容的数组保持 `[]`；某个可选字段没有内容时优先使用空数组或空字符串，不要为了保持版式填写无意义的字母或占位经历。
+
+## 9. 上传 CV 或其他下载文件
 
 把 CV 上传为 `files/cv.pdf`，现有主页中的 CV 链接即可生效。其他通用下载文件也可以放在 `files/`，再从 `data.json` 或 Markdown 中添加相对链接。
 
-## 8. 自动更新与发布检查
+## 10. 样式与版式维护原则
+
+当前页面保持原有模块顺序和相对布局：顶部导航、About 左文右图、News、Publications、Talks、Education、Experience、Service & Teaching。样式采用较宽正文和“正文衬线字体 + 导航/标签无衬线字体”的组合；首页姓名标题的桌面端 `34px` 和移动端 `28px` 不变。
+
+后续若只调整视觉效果，应优先修改 `index.html` 顶部 CSS 中的 `.container`、字体变量和各文字字号，不要移动 HTML 中的 section 顺序，也不要改变 `.hero-grid` 的左右结构。移动端仍由 `@media (max-width: 768px)` 自动改为上下排列。
+
+## 11. 自动更新与发布检查
 
 每次修改后依次检查：
 
