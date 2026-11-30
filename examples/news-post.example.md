@@ -1,6 +1,6 @@
 ---
 title: "Article title"
-date: "YYYY-MM-DD"
+date: "2000-01-01"
 summary: "A short summary shown in the News list."
 ---
 
