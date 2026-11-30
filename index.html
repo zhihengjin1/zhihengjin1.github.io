@@ -1390,6 +1390,7 @@
             <div class="badge-row">
               ${typeLabel ? `<span class="${baseBadgeCls}">${typeLabel}</span>` : ''}${pub.venueShort ? `<span class="${baseBadgeCls}">${escapeHtml(pub.venueShort)}</span>` : ''}${pub.status ? `<span class="badge ${statusCls}">${escapeHtml(pub.status)}</span>` : ''}
               ${pub.selected ? `<span class="badge selected">★ Selected</span>` : ''}
+              ${pub.year ? `<span class="badge selected">${escapeHtml(pub.year)}</span>` : ''}
             </div>
             <h3 class="pub-title">${escapeHtml(pub.title)}</h3>
             <p class="pub-authors">${authorsHtml}</p>
