@@ -454,7 +454,7 @@
     .keyword-filter-trigger.active .keyword-filter-chevron { transform: rotate(180deg); }
     .keyword-filter-island {
       position: absolute;
-      top: calc(100% + 8px);
+      top: 50%;
       right: 0;
       z-index: 30;
       display: flex;
@@ -468,7 +468,7 @@
       border-radius: 22px;
       background: #05070a;
       box-shadow: 0 16px 36px rgba(15, 23, 42, 0.26);
-      transform-origin: top right;
+      transform-origin: center right;
       animation: keyword-island-open 180ms ease-out both;
     }
     .keyword-option {
@@ -486,8 +486,8 @@
     .keyword-option:hover { background: rgba(255, 255, 255, 0.2); }
     .keyword-option.active { border-color: #60a5fa; background: #1d4ed8; }
     @keyframes keyword-island-open {
-      from { opacity: 0; transform: scale(0.82) translateY(-5px); }
-      to { opacity: 1; transform: scale(1) translateY(0); }
+      from { opacity: 0; transform: translateY(-50%) scale(0.82); }
+      to { opacity: 1; transform: translateY(-50%) scale(1); }
     }
     .check-pill {
       display: inline-flex;
@@ -699,9 +699,12 @@
       line-height: 1.6;
     }
     .talk-actions { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px; }
-    .replay-control { position: relative; display: inline-flex; flex-direction: column; align-items: flex-start; }
+    .replay-control { position: relative; display: inline-flex; align-items: center; }
     .replay-island {
-      margin-top: 8px;
+      position: absolute;
+      top: 50%;
+      left: 0;
+      z-index: 20;
       display: flex;
       align-items: center;
       gap: 7px;
@@ -711,17 +714,8 @@
       background: #05070a;
       color: #ffffff;
       box-shadow: 0 12px 30px rgba(15, 23, 42, 0.24);
-      transform-origin: top left;
+      transform-origin: center left;
       animation: replay-island-open 180ms ease-out both;
-    }
-    .replay-island::before {
-      content: "";
-      width: 8px;
-      height: 8px;
-      flex: 0 0 auto;
-      border-radius: 50%;
-      background: #34d399;
-      box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.16);
     }
     .replay-choice {
       display: inline-flex;
@@ -739,13 +733,10 @@
       transition: background-color 0.15s ease, transform 0.15s ease;
     }
     .replay-choice:hover { background: rgba(255, 255, 255, 0.2); transform: translateY(-1px); }
-    .replay-platform-dot { width: 7px; height: 7px; border-radius: 50%; flex: 0 0 auto; }
-    .replay-platform-dot.youtube { background: #ff3b30; }
-    .replay-platform-dot.bilibili { background: #23ade5; }
-    .replay-platform-dot.generic { background: #a78bfa; }
+    .replay-platform-icon { width: 18px; height: 18px; flex: 0 0 auto; display: block; }
     @keyframes replay-island-open {
-      from { opacity: 0; transform: scale(0.86) translateY(-5px); }
-      to { opacity: 1; transform: scale(1) translateY(0); }
+      from { opacity: 0; transform: translateY(-50%) scale(0.86); }
+      to { opacity: 1; transform: translateY(-50%) scale(1); }
     }
     @media (prefers-reduced-motion: reduce) {
       .replay-island { animation: none; }
@@ -1713,7 +1704,7 @@
             ${talk.description ? `<p class="talk-detail">${escapeHtml(talk.description)}</p>` : ''}
             <div class="talk-actions">
               ${links.slides ? `<a href="${escapeHtml(links.slides)}" target="_blank" rel="noopener noreferrer" class="mini-btn" style="text-decoration:none">Slides</a>` : ''}
-              ${replayOptions.length ? `<div class="replay-control"><button type="button" class="mini-btn ${replayOpen ? 'active' : ''}" data-action="toggle-replay" data-talk-key="${escapeHtml(talkKey)}" aria-expanded="${replayOpen}">Replay</button>${replayOpen ? `<div class="replay-island" role="menu" aria-label="Choose replay platform">${replayOptions.map(([platform, url]) => `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" class="replay-choice" data-replay-choice role="menuitem"><span class="replay-platform-dot ${platform}"></span>${platform === 'youtube' ? 'YouTube' : platform === 'bilibili' ? 'Bilibili' : 'Watch replay'}</a>`).join('')}</div>` : ''}</div>` : ''}
+              ${replayOptions.length ? `<div class="replay-control"><button type="button" class="mini-btn ${replayOpen ? 'active' : ''}" data-action="toggle-replay" data-talk-key="${escapeHtml(talkKey)}" aria-expanded="${replayOpen}">Replay</button>${replayOpen ? `<div class="replay-island" role="menu" aria-label="Choose replay platform">${replayOptions.map(([platform, url]) => `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" class="replay-choice" data-replay-choice role="menuitem">${platform === 'youtube' ? '<svg class="replay-platform-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="4.5" width="22" height="15" rx="4.5" fill="#FF0000"/><path d="M10 8.5 16 12l-6 3.5z" fill="#fff"/></svg>' : platform === 'bilibili' ? '<svg class="replay-platform-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 3 4 3 4-3" fill="none" stroke="#00AEEC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="2.5" y="6" width="19" height="14" rx="4" fill="#00AEEC"/><rect x="5" y="8.5" width="14" height="8.5" rx="2.2" fill="#fff"/><circle cx="9" cy="12.5" r="1" fill="#00AEEC"/><circle cx="15" cy="12.5" r="1" fill="#00AEEC"/><path d="M9.5 15h5" stroke="#00AEEC" stroke-width="1.4" stroke-linecap="round"/></svg>' : '<svg class="replay-platform-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#8B5CF6"/><path d="m10 8 6 4-6 4z" fill="#fff"/></svg>'}${platform === 'youtube' ? 'YouTube' : platform === 'bilibili' ? 'Bilibili' : 'Watch replay'}</a>`).join('')}</div>` : ''}</div>` : ''}
               ${links.event ? `<a href="${escapeHtml(links.event)}" target="_blank" rel="noopener noreferrer" class="mini-btn" style="text-decoration:none">Event</a>` : ''}
             </div>
           </article>
