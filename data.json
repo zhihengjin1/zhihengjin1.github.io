@@ -10,11 +10,11 @@
       "github": "https://github.com/zjin73",
       "LinkedIn": "https://www.linkedin.com/in/zjin73",
       "YouTube": "https://www.youtube.com/@zjin73",
-      "X": "https://x.com/zjin73",
+      "X": "",
       "Website": "https://zjin73.github.io",
-      "Substack": "https://substack.com/@zjin73",
-      "Zhihu": "https://www.zhihu.com/people/r2ngi",
-      "bilibili": "https://space.bilibili.com/352777465",
+      "Substack": "",
+      "Zhihu": "",
+      "bilibili": "",
       "cv": "files/cv.pdf"
     },
     "bio": [
@@ -23,11 +23,7 @@
     ],
     "interests": [
       "Control Theory",
-      "",
-      "",
       "Multi-Agent Systems",
-      "",
-      "",
       "Process Control"
     ]
   },
