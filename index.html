@@ -432,18 +432,63 @@
       align-items: center;
       gap: 8px;
     }
-    .keyword-select {
+    .keyword-filter { position: relative; display: inline-flex; justify-content: flex-end; }
+    .keyword-filter-trigger {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-width: 156px;
       padding: 6px 12px;
+      border: 1px solid var(--accent-border);
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-family: var(--font-sans);
       font-size: 14px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text-strong);
-      width: 220px;
-      outline: none;
+      font-weight: 600;
       cursor: pointer;
     }
-    .keyword-select:focus { border-color: var(--accent); }
+    .keyword-filter-trigger:hover, .keyword-filter-trigger.active { border-color: var(--accent); }
+    .keyword-filter-chevron { font-size: 11px; transition: transform 0.18s ease; }
+    .keyword-filter-trigger.active .keyword-filter-chevron { transform: rotate(180deg); }
+    .keyword-filter-island {
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      z-index: 30;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 7px;
+      width: max-content;
+      max-width: min(420px, calc(100vw - 40px));
+      padding: 9px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 22px;
+      background: #05070a;
+      box-shadow: 0 16px 36px rgba(15, 23, 42, 0.26);
+      transform-origin: top right;
+      animation: keyword-island-open 180ms ease-out both;
+    }
+    .keyword-option {
+      padding: 6px 11px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .keyword-option:hover { background: rgba(255, 255, 255, 0.2); }
+    .keyword-option.active { border-color: #60a5fa; background: #1d4ed8; }
+    @keyframes keyword-island-open {
+      from { opacity: 0; transform: scale(0.82) translateY(-5px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
     .check-pill {
       display: inline-flex;
       align-items: center;
@@ -705,6 +750,8 @@
     @media (prefers-reduced-motion: reduce) {
       .replay-island { animation: none; }
       .replay-choice { transition: none; }
+      .keyword-filter-island { animation: none; }
+      .keyword-filter-chevron { transition: none; }
     }
 
     /* Timeline (Education & Experience) */
@@ -928,7 +975,8 @@
       .hero-name { font-size: 28px; }
       .news-item-left { flex-direction: column; gap: 2px; }
       .news-read { display: none; }
-      .keyword-select { width: 100%; }
+      .keyword-filter { width: 100%; }
+      .keyword-filter-trigger { width: 100%; }
       .pub-keywords { flex-basis: 100%; }
     }
   </style>
@@ -1035,9 +1083,13 @@
           <button type="button" data-filter="submitted" class="pub-tab"></button>
         </div>
         <div class="pub-controls">
-          <select id="pub-keyword-filter" class="keyword-select" aria-label="Filter publications by keyword">
-            <option value="">All keywords</option>
-          </select>
+          <div id="pub-keyword-filter" class="keyword-filter">
+            <button id="pub-keyword-trigger" type="button" class="keyword-filter-trigger" aria-haspopup="menu" aria-expanded="false">
+              <span id="pub-keyword-label">All keywords</span>
+              <span class="keyword-filter-chevron" aria-hidden="true">▾</span>
+            </button>
+            <div id="pub-keyword-menu" class="keyword-filter-island hidden" role="menu" aria-label="Filter publications by keyword"></div>
+          </div>
           <label class="check-pill">
             <input id="pub-selected-only" type="checkbox" />
             <span>Selected only</span>
@@ -1238,6 +1290,7 @@
       pubFilter: 'all',
       selectedOnly: false,
       keywordFilter: '',
+      keywordMenuOpen: false,
       openAbstracts: new Set(),
       openBibtex: new Set(),
       openReplayTalk: null,
@@ -1506,22 +1559,25 @@
     }
 
     function renderKeywordOptions() {
-      const select = document.getElementById('pub-keyword-filter');
-      if (!select) return;
+      const trigger = document.getElementById('pub-keyword-trigger');
+      const label = document.getElementById('pub-keyword-label');
+      const menu = document.getElementById('pub-keyword-menu');
+      if (!trigger || !label || !menu) return;
       const keywords = [...new Set((siteData.publications || []).flatMap(pub =>
         Array.isArray(pub.keywords) ? pub.keywords.map(keyword => String(keyword).trim()).filter(Boolean) : []
       ))].sort((a, b) => a.localeCompare(b));
       const current = state.keywordFilter;
-      select.innerHTML = '<option value="">All keywords</option>' + keywords.map(keyword =>
-        `<option value="${escapeHtml(keyword)}">${escapeHtml(keyword)}</option>`
-      ).join('');
       const matchingKeyword = keywords.find(keyword => keyword.toLowerCase() === current.toLowerCase());
       if (matchingKeyword) {
-        select.value = matchingKeyword;
+        state.keywordFilter = matchingKeyword;
       } else {
         state.keywordFilter = '';
-        select.value = '';
       }
+      label.textContent = state.keywordFilter || 'All keywords';
+      trigger.classList.toggle('active', state.keywordMenuOpen);
+      trigger.setAttribute('aria-expanded', String(state.keywordMenuOpen));
+      menu.classList.toggle('hidden', !state.keywordMenuOpen);
+      menu.innerHTML = ['', ...keywords].map(keyword => `<button type="button" class="keyword-option ${state.keywordFilter === keyword ? 'active' : ''}" data-keyword="${escapeHtml(keyword)}" role="menuitem">${escapeHtml(keyword || 'All keywords')}</button>`).join('');
     }
 
     function renderPublications() {
@@ -1820,6 +1876,11 @@
     });
     document.addEventListener('keydown', e => {
       if (e.key === 'Escape' && state.activeNewsFile) closeNewsArticle();
+      if (e.key === 'Escape' && state.keywordMenuOpen) {
+        state.keywordMenuOpen = false;
+        renderKeywordOptions();
+        document.getElementById('pub-keyword-trigger')?.focus();
+      }
     });
     document.getElementById('btn-copy-news-link').addEventListener('click', () => {
       if (!state.activeNewsFile) return;
@@ -1840,9 +1901,25 @@
       renderPublications();
     });
 
-    document.getElementById('pub-keyword-filter').addEventListener('change', e => {
-      state.keywordFilter = e.target.value;
-      renderPublications();
+    document.getElementById('pub-keyword-filter').addEventListener('click', e => {
+      const option = e.target.closest('button[data-keyword]');
+      if (option) {
+        state.keywordFilter = option.dataset.keyword || '';
+        state.keywordMenuOpen = false;
+        renderKeywordOptions();
+        renderPublications();
+        return;
+      }
+      if (e.target.closest('#pub-keyword-trigger')) {
+        state.keywordMenuOpen = !state.keywordMenuOpen;
+        renderKeywordOptions();
+      }
+    });
+
+    document.addEventListener('click', e => {
+      if (!state.keywordMenuOpen || e.target.closest('#pub-keyword-filter')) return;
+      state.keywordMenuOpen = false;
+      renderKeywordOptions();
     });
 
     document.getElementById('pub-list').addEventListener('click', e => {
