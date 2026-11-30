@@ -544,9 +544,16 @@
     }
     html.dark .pub-author-me { color: #ffffff; }
     .pub-venue { margin: 4px 0 0; font-size: 15px; font-style: italic; color: var(--text-muted); }
-    .pub-actions { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px; }
+    .pub-footer {
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px 16px;
+    }
+    .pub-actions { display: flex; flex-wrap: wrap; gap: 8px; }
     .pub-keywords {
-      margin-top: 14px;
       display: flex;
       flex-wrap: wrap;
       justify-content: flex-end;
@@ -1552,11 +1559,14 @@
             <h3 class="pub-title">${escapeHtml(pub.title)}</h3>
             <p class="pub-authors">${authorsHtml}</p>
             <p class="pub-venue">${escapeHtml(pub.venueFull)}</p>
-            <div class="pub-actions">
-            ${pub.abstract && String(pub.abstract).trim() ? `<button type="button" data-action="toggle-abs" data-id="${pub.id}" class="mini-btn ${absOpen ? 'active' : ''}">Abstract</button>` : ''}
-              <button type="button" data-action="toggle-bib" data-id="${pub.id}" class="mini-btn ${bibOpen ? 'active' : ''}">BibTeX</button>
-              ${arxivUrl ? `<a href="${escapeHtml(arxivUrl)}" target="_blank" rel="noopener noreferrer" class="mini-btn" style="text-decoration:none">arXiv</a>` : ''}${pdfUrl ? `<a href="${escapeHtml(pdfUrl)}" target="_blank" rel="noopener noreferrer" class="mini-btn" style="text-decoration:none">PDF</a>` : ''}${slidesUrl ? `<a href="${escapeHtml(slidesUrl)}" target="_blank" rel="noopener noreferrer" class="mini-btn" style="text-decoration:none">Slides</a>` : ''}
-              ${codeUrl ? `<a href="${escapeHtml(codeUrl)}" target="_blank" rel="noopener noreferrer" class="mini-btn" style="text-decoration:none">Code</a>` : ''}
+            <div class="pub-footer">
+              <div class="pub-actions">
+                ${pub.abstract && String(pub.abstract).trim() ? `<button type="button" data-action="toggle-abs" data-id="${pub.id}" class="mini-btn ${absOpen ? 'active' : ''}">Abstract</button>` : ''}
+                <button type="button" data-action="toggle-bib" data-id="${pub.id}" class="mini-btn ${bibOpen ? 'active' : ''}">BibTeX</button>
+                ${arxivUrl ? `<a href="${escapeHtml(arxivUrl)}" target="_blank" rel="noopener noreferrer" class="mini-btn" style="text-decoration:none">arXiv</a>` : ''}${pdfUrl ? `<a href="${escapeHtml(pdfUrl)}" target="_blank" rel="noopener noreferrer" class="mini-btn" style="text-decoration:none">PDF</a>` : ''}${slidesUrl ? `<a href="${escapeHtml(slidesUrl)}" target="_blank" rel="noopener noreferrer" class="mini-btn" style="text-decoration:none">Slides</a>` : ''}
+                ${codeUrl ? `<a href="${escapeHtml(codeUrl)}" target="_blank" rel="noopener noreferrer" class="mini-btn" style="text-decoration:none">Code</a>` : ''}
+              </div>
+              ${Array.isArray(pub.keywords) && pub.keywords.length ? `<div class="pub-keywords">${pub.keywords.map(keyword => `<span class="keyword-pill">${escapeHtml(keyword)}</span>`).join('')}</div>` : ''}
             </div>
             ${absOpen ? `<div class="abstract-box">${escapeHtml(pub.abstract)}</div>` : ''}
             ${bibOpen ? `
@@ -1568,7 +1578,6 @@
                 <pre>${escapeHtml(pub.bibtex)}</pre>
               </div>
             ` : ''}
-            ${Array.isArray(pub.keywords) && pub.keywords.length ? `<div class="pub-keywords">${pub.keywords.map(keyword => `<span class="keyword-pill">${escapeHtml(keyword)}</span>`).join('')}</div>` : ''}
           </article>
         `;
       }).join('');

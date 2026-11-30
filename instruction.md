@@ -133,7 +133,7 @@ https://zhihengjin1.github.io/#news/文件名.md
 
 论文摘要写入对应条目的 `abstract` 字段，例如 `"abstract": "Official abstract text."`。字段非空时，论文卡片自动出现 **Abstract** 按钮；保持 `"abstract": ""` 时不显示按钮。摘要必须使用正式版本，不要用占位文本发布。
 
-每篇论文的关键词写在 `keywords` 数组中，例如 `"keywords": ["System Identification", "Multi-Agent Systems"]`。关键词会以蓝色胶囊显示在论文卡片右下角，并自动成为 Publications 顶部下拉选择框的选项。相同关键词必须保持完全一致的拼写，才能合并为同一个筛选项。
+每篇论文的关键词写在 `keywords` 数组中，例如 `"keywords": ["Robot", "Motion Planning"]`。每篇论文只保留少量核心关键词。关键词会以蓝色胶囊显示在卡片底部操作行的右侧，Abstract、BibTeX、PDF 等按钮位于左侧；它们也会自动成为 Publications 顶部下拉选择框的选项。相同关键词必须保持完全一致的拼写，才能合并为同一个筛选项。
 
 ## 7. 新增 Talks
 
