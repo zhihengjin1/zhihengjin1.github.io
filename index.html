@@ -1496,7 +1496,7 @@
         String(b.date || b.year || '').localeCompare(String(a.date || a.year || ''))
       );
       if (!talks.length) {
-        container.innerHTML = '<div class="empty-box">Talks and presentations will be added here.</div>';
+        container.innerHTML = '';
         return;
       }
       container.innerHTML = talks.map(talk => {

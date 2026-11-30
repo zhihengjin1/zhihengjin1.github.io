@@ -138,6 +138,28 @@ talks/2026-11-30-control-seminar-slides.pdf
 }
 ```
 
+仓库内也提供了可直接复制的 `talks/example.json`。该文件不会被网页读取，因此不会作为正式内容显示。新增第一条记录时，把样例中的对象复制到数组中：
+
+```json
+"talks": [
+  {
+    "date": "2026-11-30",
+    "type": "Conference Talk",
+    "title": "Title of the Talk",
+    "event": "Conference or Seminar Name",
+    "location": "Nanjing, China",
+    "description": "A short description of the presentation.",
+    "links": {
+      "slides": "talks/2026-11-30-control-seminar-slides.pdf",
+      "replay": "",
+      "event": ""
+    }
+  }
+]
+```
+
+有多条记录时，在相邻的两个对象之间加英文逗号。没有正式内容时保持 `"talks": []`，页面不会显示占位文字。
+
 页面会显示时间、地点、活动名称，并按 `date` 倒序排列。只有年份时可以使用 `"year": 2026`。`type` 可填写 `Conference Talk`、`Invited Talk`、`Seminar`、`Workshop` 或 `Technical Sharing`。没有的链接保留空字符串即可；填写后会分别出现 **Slides**、**Replay** 和 **Event** 按钮。
 
 ## 7. 上传 CV 或其他下载文件

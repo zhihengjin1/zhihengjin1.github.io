@@ -13,3 +13,5 @@
 ```json
 "slides": "talks/2026-11-30-control-seminar-slides.pdf"
 ```
+
+完整填写样例见 [`example.json`](example.json)。它只是模板，不会显示在网站上。需要新增 Talk 时，把其中 `{ ... }` 的一整项复制到根目录 `data.json` 的 `"talks": []` 中。

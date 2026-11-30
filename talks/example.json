@@ -1,0 +1,15 @@
+[
+  {
+    "date": "YYYY-MM-DD",
+    "type": "Conference Talk",
+    "title": "Title of the Talk",
+    "event": "Conference or Seminar Name",
+    "location": "City, Country or Online",
+    "description": "A short description of the presentation.",
+    "links": {
+      "slides": "talks/YYYY-MM-DD-talk-title-slides.pdf",
+      "replay": "",
+      "event": ""
+    }
+  }
+]
