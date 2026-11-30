@@ -7,3 +7,5 @@ This directory contains copy-ready examples for maintaining the homepage. Files 
 
 Copy only the object you need into the matching section of `data.json`. Keep an unused list as `[]`, place a comma between adjacent objects, and do not leave a comma after the final object.
 
+For step-by-step Chinese instructions, start with `docs/README.md`.
+

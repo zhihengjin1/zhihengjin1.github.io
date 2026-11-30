@@ -1292,7 +1292,7 @@
       const p = siteData.profile;
       document.title = p.name || 'Zhiheng Jin';
       document.getElementById('nav-brand').textContent = p.name || 'Zhiheng Jin';
-      document.getElementById('profile-name').innerHTML = `${escapeHtml(p.name || 'Zhiheng Jin')}<span class="hero-name-zh" lang="zh-Hans">${escapeHtml(p.nameZh || '靳志衡')}</span>`;
+      document.getElementById('profile-name').innerHTML = `${escapeHtml(p.name || 'Zhiheng Jin')}<span class="hero-name-zh" lang="zh-Hans">${escapeHtml(p.nameZh || p.chineseName || '靳志衡')}</span>`;
       document.getElementById('profile-role').textContent = p.role || '';
       document.getElementById('profile-affiliation').textContent = p.affiliation || '';
       document.getElementById('profile-email-label').textContent = p.email || '';

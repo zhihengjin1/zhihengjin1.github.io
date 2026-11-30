@@ -12,6 +12,7 @@ Live site: https://zhihengjin1.github.io/
 - `papers/` — Paper PDFs and slides. Supported files appear below **Publications** automatically.
 - `talks/` — Slides, notes, posters, and other files linked from the **Talks** section.
 - `examples/` — Copy-ready maintenance examples that are not loaded as live website content.
+- `docs/` — 中文分模块维护教程及发布检查清单。
 - `scripts/update-content-index.mjs` — Validates `data.json` and regenerates the News/Papers file indexes.
 - `.github/workflows/content-index.yml` — Runs the index update automatically after relevant files are changed on GitHub.
 - `instruction.md` — 中文维护说明，包含新增 News、分享文章、上传论文和修改主页资料的具体步骤。

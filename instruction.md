@@ -2,6 +2,8 @@
 
 本站是 `zhihengjin1/zhihengjin1.github.io` 仓库对应的 GitHub Pages 个人主页。本文件说明各类内容应该修改或上传到哪里。通常不需要修改 `index.html`。
 
+更完整的分模块教程位于 `docs/README.md`。它分别说明 Profile、Publications、Talks、News、Education、Experience、Service、图片与文件上传、`data.json` 语法以及发布检查。本文件保留为日常维护总说明。
+
 ## 1. 文件与页面的对应关系
 
 | 内容 | 修改位置 | 说明 |
@@ -18,6 +20,7 @@
 | CV 和通用下载 | `files/` | 当前 CV 链接预留为 `files/cv.pdf` |
 | 页面布局与功能 | `index.html` | 只有需要修改样式或功能时才编辑 |
 | 各区域填写样例 | `examples/` | 样例不会被网页读取，可复制后再替换内容 |
+| 分模块 Markdown 教程 | `docs/` | 从 `docs/README.md` 进入各部分教程 |
 
 ## 2. 先从模板复制，不要直接猜字段
 
@@ -127,6 +130,8 @@ https://zhihengjin1.github.io/#news/文件名.md
 没有的链接保留空字符串即可。`papers/` 可以建立子文件夹，自动索引会递归识别其中的论文和演示文稿。
 
 新增论文前可直接复制 `examples/data-sections.example.json` 中 `publications` 数组里的单个对象。没有正式论文时保持 `"publications": []`，筛选栏和占位卡片会自动隐藏。
+
+论文摘要写入对应条目的 `abstract` 字段，例如 `"abstract": "Official abstract text."`。字段非空时，论文卡片自动出现 **Abstract** 按钮；保持 `"abstract": ""` 时不显示按钮。摘要必须使用正式版本，不要用占位文本发布。
 
 ## 7. 新增 Talks
 

@@ -1,13 +1,18 @@
 {
   "profile": {
     "name": "Your English Name",
-    "chineseName": "中文姓名",
+    "nameZh": "中文姓名",
     "role": "Your current role",
     "affiliation": "Institution, City, Country",
     "email": "name@example.com",
     "avatar": "assets/avatar.JPG",
     "links": {
       "github": "https://github.com/your-account",
+      "linkedin": "",
+      "youtube": "",
+      "x": "",
+      "zhihu": "",
+      "bilibili": "",
       "cv": "files/cv.pdf"
     },
     "bio": [
@@ -33,7 +38,7 @@
         "Your Name",
         "Coauthor Name"
       ],
-      "abstract": "",
+      "abstract": "Paste the official abstract here as one JSON string.",
       "bibtex": "@article{surname2026shorttitle,\n  title={Title of the Publication},\n  author={Surname, Given and Coauthor, Given},\n  year={2026}\n}",
       "links": {
         "arxiv": "",
