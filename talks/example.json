@@ -8,7 +8,10 @@
     "description": "A short description of the presentation.",
     "links": {
       "slides": "talks/YYYY-MM-DD-talk-title-slides.pdf",
-      "replay": "",
+      "replay": {
+        "youtube": "",
+        "bilibili": ""
+      },
       "event": ""
     }
   }

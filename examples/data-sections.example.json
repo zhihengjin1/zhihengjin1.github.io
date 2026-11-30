@@ -62,7 +62,10 @@
       "description": "A short description of the presentation.",
       "links": {
         "slides": "talks/2026-11-30-talk-title-slides.pdf",
-        "replay": "",
+        "replay": {
+          "youtube": "",
+          "bilibili": ""
+        },
         "event": ""
       }
     }

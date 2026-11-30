@@ -155,7 +155,10 @@ talks/2026-11-30-control-seminar-slides.pdf
   "description": "A short description of the presentation.",
   "links": {
     "slides": "talks/2026-11-30-control-seminar-slides.pdf",
-    "replay": "https://example.com/replay",
+      "replay": {
+        "youtube": "https://www.youtube.com/watch?v=...",
+        "bilibili": "https://www.bilibili.com/video/..."
+      },
     "event": "https://example.com/event"
   }
 }
@@ -174,7 +177,10 @@ talks/2026-11-30-control-seminar-slides.pdf
     "description": "A short description of the presentation.",
     "links": {
       "slides": "talks/2026-11-30-control-seminar-slides.pdf",
-      "replay": "",
+      "replay": {
+        "youtube": "",
+        "bilibili": ""
+      },
       "event": ""
     }
   }
@@ -183,7 +189,7 @@ talks/2026-11-30-control-seminar-slides.pdf
 
 有多条记录时，在相邻的两个对象之间加英文逗号。没有正式内容时保持 `"talks": []`，页面不会显示占位文字。
 
-页面会显示时间、地点、活动名称，并按 `date` 倒序排列。只有年份时可以使用 `"year": 2026`。`type` 可填写 `Conference Talk`、`Invited Talk`、`Seminar`、`Workshop` 或 `Technical Sharing`。没有的链接保留空字符串即可；填写后会分别出现 **Slides**、**Replay** 和 **Event** 按钮。
+页面会显示时间、地点、活动名称，并按 `date` 倒序排列。只有年份时可以使用 `"year": 2026`。`type` 可填写 `Conference Talk`、`Invited Talk`、`Seminar`、`Workshop` 或 `Technical Sharing`。Replay 支持 `youtube` 和 `bilibili` 两个平台；点击 **Replay** 后会展开胶囊式平台选择器。没有的链接保留空字符串即可；填写后会分别出现 **Slides**、**Replay** 和 **Event** 按钮。
 
 ## 8. 教育、经历和学术服务
 
