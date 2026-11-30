@@ -23,6 +23,7 @@
 | `venueFull` | 完整投稿或出版信息 | 卡片正文 |
 | `title` | 论文题目 | 论文标题 |
 | `authors` | 作者数组 | 本人姓名会自动加粗并加下划线 |
+| `keywords` | 关键词数组 | 右下角显示蓝色胶囊标签，并生成顶部关键词下拉筛选 |
 | `abstract` | 摘要；可为空 | 非空时出现 Abstract 按钮 |
 | `bibtex` | BibTeX 字符串 | BibTeX 按钮内容 |
 | `links` | arXiv、PDF、Slides、Code | 非空时出现对应按钮 |
@@ -36,6 +37,20 @@
 ```
 
 只要该字段不是空字符串，论文卡片就会自动出现 **Abstract** 按钮，点击后在当前卡片下方展开。请使用论文的正式摘要，不要根据题目临时编写。摘要中如有英文双引号，需要写成 `\"`；普通逗号、句号和括号可以直接使用。
+
+## 添加 Keywords
+
+每篇论文使用数组维护关键词：
+
+```json
+"keywords": [
+  "System Identification",
+  "Multi-Agent Systems",
+  "Diffusion Models"
+]
+```
+
+关键词会显示在论文卡片右下角，并自动汇总到 Publications 顶部的下拉选择框。选择一个关键词后，只显示包含该关键词的论文。不同论文涉及同一方向时应统一拼写和大小写，避免出现两个近似选项，例如不要同时使用 `Multi-Agent System` 和 `Multi-Agent Systems`。
 
 ## 筛选规则
 

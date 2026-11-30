@@ -432,17 +432,18 @@
       align-items: center;
       gap: 8px;
     }
-    .search-input {
+    .keyword-select {
       padding: 6px 12px;
       font-size: 14px;
       border-radius: 8px;
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text-strong);
-      width: 210px;
+      width: 220px;
       outline: none;
+      cursor: pointer;
     }
-    .search-input:focus { border-color: var(--accent); }
+    .keyword-select:focus { border-color: var(--accent); }
     .check-pill {
       display: inline-flex;
       align-items: center;
@@ -544,6 +545,31 @@
     html.dark .pub-author-me { color: #ffffff; }
     .pub-venue { margin: 4px 0 0; font-size: 15px; font-style: italic; color: var(--text-muted); }
     .pub-actions { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px; }
+    .pub-keywords {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 7px;
+    }
+    .keyword-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid #93c5fd;
+      background: #dbeafe;
+      color: #1d4ed8;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.2;
+    }
+    html.dark .keyword-pill {
+      border-color: rgba(96, 165, 250, 0.45);
+      background: rgba(37, 99, 235, 0.22);
+      color: #bfdbfe;
+    }
     .mini-btn {
       padding: 4px 10px;
       border-radius: 6px;
@@ -839,7 +865,7 @@
       .hero-name { font-size: 28px; }
       .news-item-left { flex-direction: column; gap: 2px; }
       .news-read { display: none; }
-      .search-input { width: 100%; }
+      .keyword-select { width: 100%; }
     }
   </style>
 </head>
@@ -945,7 +971,9 @@
           <button type="button" data-filter="submitted" class="pub-tab"></button>
         </div>
         <div class="pub-controls">
-          <input id="pub-search" type="search" class="search-input" placeholder="Search title, venue, or keyword..." />
+          <select id="pub-keyword-filter" class="keyword-select" aria-label="Filter publications by keyword">
+            <option value="">All keywords</option>
+          </select>
           <label class="check-pill">
             <input id="pub-selected-only" type="checkbox" />
             <span>Selected only</span>
@@ -1145,7 +1173,7 @@
       newsExpanded: false, pubsExpanded: false,
       pubFilter: 'all',
       selectedOnly: false,
-      searchQuery: '',
+      keywordFilter: '',
       openAbstracts: new Set(),
       openBibtex: new Set(),
       activeNewsFile: null
@@ -1412,30 +1440,46 @@
       });
     }
 
+    function renderKeywordOptions() {
+      const select = document.getElementById('pub-keyword-filter');
+      if (!select) return;
+      const keywords = [...new Set((siteData.publications || []).flatMap(pub =>
+        Array.isArray(pub.keywords) ? pub.keywords.map(keyword => String(keyword).trim()).filter(Boolean) : []
+      ))].sort((a, b) => a.localeCompare(b));
+      const current = state.keywordFilter;
+      select.innerHTML = '<option value="">All keywords</option>' + keywords.map(keyword =>
+        `<option value="${escapeHtml(keyword)}">${escapeHtml(keyword)}</option>`
+      ).join('');
+      const matchingKeyword = keywords.find(keyword => keyword.toLowerCase() === current.toLowerCase());
+      if (matchingKeyword) {
+        select.value = matchingKeyword;
+      } else {
+        state.keywordFilter = '';
+        select.value = '';
+      }
+    }
+
     function renderPublications() {
       const container = document.getElementById('pub-list');
       const publications = siteData.publications || [];
       const toolbar = document.getElementById('pub-toolbar');
       if (toolbar) toolbar.style.display = publications.length ? 'flex' : 'none';
-      const q = state.searchQuery.trim().toLowerCase();
+      const keywordFilter = state.keywordFilter.trim().toLowerCase();
       const filtered = publications.filter(pub => {
         if (!matchesPublicationFilter(pub, state.pubFilter)) return false;
         if (state.selectedOnly && !pub.selected) return false;
-        if (q) {
-          const hay = [pub.title, pub.venueShort, pub.venueFull, pub.abstract, ...(Array.isArray(pub.authors) ? pub.authors : typeof pub.authors === 'string' ? pub.authors.split(',') : []).map(a => typeof a === 'string' ? a : (a && a.name) || '')].join(' ').toLowerCase();
-          if (!hay.includes(q)) return false;
-        }
+        if (keywordFilter && !(Array.isArray(pub.keywords) && pub.keywords.some(keyword => String(keyword).trim().toLowerCase() === keywordFilter))) return false;
         return true;
       });
 
-      const pubToggleBtn = document.getElementById('btn-toggle-pubs'); if (pubToggleBtn) { pubToggleBtn.textContent = state.pubsExpanded ? 'Show less' : `Show all publications (${filtered.length})`; pubToggleBtn.style.display = (!q && filtered.length > 4) ? 'inline-block' : 'none'; } if (filtered.length === 0) {
+      const pubToggleBtn = document.getElementById('btn-toggle-pubs'); if (pubToggleBtn) { pubToggleBtn.textContent = state.pubsExpanded ? 'Show less' : `Show all publications (${filtered.length})`; pubToggleBtn.style.display = (!keywordFilter && filtered.length > 4) ? 'inline-block' : 'none'; } if (filtered.length === 0) {
         container.innerHTML = publications.length
           ? '<div class="empty-box">No publications match your current filter.</div>'
           : '';
         return;
       }
 
-      const visiblePubs = (state.pubsExpanded || q) ? filtered : filtered.slice(0, 4); container.innerHTML = visiblePubs.map(pub => {
+      const visiblePubs = (state.pubsExpanded || keywordFilter) ? filtered : filtered.slice(0, 4); container.innerHTML = visiblePubs.map(pub => {
         const absOpen = state.openAbstracts.has(pub.id);
         const bibOpen = state.openBibtex.has(pub.id);
         const authorsHtml = (Array.isArray(pub.authors) ? pub.authors : typeof pub.authors === 'string' ? pub.authors.split(',') : []).map(a => ({ name: (typeof a === 'string' ? a : (a && a.name) || '').trim(), isMe: (typeof a === 'object' && a && a.isMe) || (typeof a === 'string' ? a : (a && a.name) || '').trim().toLowerCase() === 'zhiheng jin' })).filter(a => a.name).map(a =>
@@ -1471,6 +1515,7 @@
                 <pre>${escapeHtml(pub.bibtex)}</pre>
               </div>
             ` : ''}
+            ${Array.isArray(pub.keywords) && pub.keywords.length ? `<div class="pub-keywords">${pub.keywords.map(keyword => `<span class="keyword-pill">${escapeHtml(keyword)}</span>`).join('')}</div>` : ''}
           </article>
         `;
       }).join('');
@@ -1583,6 +1628,7 @@
       renderProfile();
       renderNews();
       renderPubTabs();
+      renderKeywordOptions();
       renderPublications();
       renderTalks();
       renderEducation();
@@ -1717,8 +1763,8 @@
       renderPublications();
     });
 
-    document.getElementById('pub-search').addEventListener('input', e => {
-      state.searchQuery = e.target.value;
+    document.getElementById('pub-keyword-filter').addEventListener('change', e => {
+      state.keywordFilter = e.target.value;
       renderPublications();
     });
 

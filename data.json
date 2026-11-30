@@ -44,6 +44,12 @@
         "Zhiheng Jin",
         "Dan Yu"
       ],
+      "keywords": [
+        "Multi-Arm Systems",
+        "Trajectory Planning",
+        "Diffusion Models",
+        "Flow Matching"
+      ],
       "abstract": "",
       "bibtex": "@article{jin2026scalable,\n  title={Scalable Multi-Arm Trajectory Planning via Lightweight Diffusion and Reactive Flow Matching},\n  author={Jin, Zhiheng and Yu, Dan},\n  journal={Proceedings of the Institution of Mechanical Engineers, Part I: Journal of Systems and Control Engineering},\n  year={2026},\n  note={Under Review}\n}",
       "links": {
