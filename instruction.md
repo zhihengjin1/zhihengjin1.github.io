@@ -8,6 +8,7 @@
 | --- | --- | --- |
 | 姓名、简介、邮箱、研究兴趣、社交链接 | `data.json` → `profile` | 保存后首页自动读取 |
 | 论文条目 | `data.json` → `publications` | 标题、作者、状态、摘要、BibTeX 和链接均在这里维护 |
+| 会议报告、讲座和技术分享 | `data.json` → `talks` | 按日期自动倒序显示在 Talks 区域 |
 | 教育经历 | `data.json` → `education` | 按数组顺序显示 |
 | 实习/研究经历 | `data.json` → `experience` | 按数组顺序显示 |
 | 教学与学术服务 | `data.json` → `service` | 按分组显示 |
@@ -111,11 +112,39 @@ https://zhihengjin1.github.io/#news/文件名.md
 
 没有的链接保留空字符串即可。`papers/` 可以建立子文件夹，自动索引会递归识别其中的论文和演示文稿。
 
-## 6. 上传 CV 或其他下载文件
+## 6. 新增 Talks
+
+Talks 用于记录会议报告、受邀讲座、研讨会、Workshop 和其他技术分享。先把 Slides、讲稿、海报等文件上传到 `talks/`，建议使用日期开头的文件名，例如：
+
+```text
+talks/2026-11-30-control-seminar-slides.pdf
+```
+
+然后在 `data.json` 的 `talks` 数组中增加一项：
+
+```json
+{
+  "date": "2026-11-30",
+  "type": "Conference Talk",
+  "title": "Title of the Talk",
+  "event": "Conference or Seminar Name",
+  "location": "Nanjing, China",
+  "description": "A short description of the presentation.",
+  "links": {
+    "slides": "talks/2026-11-30-control-seminar-slides.pdf",
+    "replay": "https://example.com/replay",
+    "event": "https://example.com/event"
+  }
+}
+```
+
+页面会显示时间、地点、活动名称，并按 `date` 倒序排列。只有年份时可以使用 `"year": 2026`。`type` 可填写 `Conference Talk`、`Invited Talk`、`Seminar`、`Workshop` 或 `Technical Sharing`。没有的链接保留空字符串即可；填写后会分别出现 **Slides**、**Replay** 和 **Event** 按钮。
+
+## 7. 上传 CV 或其他下载文件
 
 把 CV 上传为 `files/cv.pdf`，现有主页中的 CV 链接即可生效。其他通用下载文件也可以放在 `files/`，再从 `data.json` 或 Markdown 中添加相对链接。
 
-## 7. 自动更新与发布检查
+## 8. 自动更新与发布检查
 
 每次修改后依次检查：
 

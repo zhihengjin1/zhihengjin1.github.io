@@ -578,6 +578,29 @@
       line-height: 1.55;
     }
 
+    /* Talks */
+    .talks-list { display: flex; flex-direction: column; gap: 14px; }
+    .talk-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 650;
+      color: var(--text-strong);
+      line-height: 1.4;
+    }
+    .talk-meta {
+      margin: 6px 0 0;
+      font-size: 14px;
+      color: var(--accent);
+      font-weight: 550;
+    }
+    .talk-detail {
+      margin: 6px 0 0;
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+    .talk-actions { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px; }
+
     /* Timeline (Education & Experience) */
     .timeline { display: flex; flex-direction: column; gap: 24px; }
     .timeline-item {
@@ -810,6 +833,7 @@
         <a href="#about">About</a>
         <a href="#news">News</a>
         <a href="#publications">Publications</a>
+        <a href="#talks">Talks</a>
         <a href="#education">Education</a>
         <a href="#experience">Experience</a>
         <a href="#service">Service &amp; Teaching</a>
@@ -830,6 +854,7 @@
       <a href="#about">About</a>
       <a href="#news">News</a>
       <a href="#publications">Publications</a>
+      <a href="#talks">Talks</a>
       <a href="#education">Education</a>
       <a href="#experience">Experience</a>
       <a href="#service">Service &amp; Teaching</a>
@@ -910,7 +935,18 @@
       <div id="pub-list" class="pub-list"></div><div style="margin-top:14px;"><button id="btn-toggle-pubs" type="button" class="text-link-btn" style="display:none;">Show all publications</button></div><div id="papers-repo-list" style="margin-top:24px;"></div>
     </section>
 
-    <!-- 4. Education -->
+    <!-- 4. Talks -->
+    <section id="talks">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Talks</h2>
+          <p class="section-sub">Conference talks, seminars, and technical sharing</p>
+        </div>
+      </div>
+      <div id="talks-list" class="talks-list"></div>
+    </section>
+
+    <!-- 5. Education -->
     <section id="education">
       <div class="section-header">
         <h2 class="section-title">Education</h2>
@@ -918,7 +954,7 @@
       <div id="edu-list" class="timeline"></div>
     </section>
 
-    <!-- 5. Experience -->
+    <!-- 6. Experience -->
     <section id="experience">
       <div class="section-header">
         <h2 class="section-title">Experience</h2>
@@ -926,7 +962,7 @@
       <div id="exp-list" class="timeline"></div>
     </section>
 
-    <!-- 6. Service & Teaching -->
+    <!-- 7. Service & Teaching -->
     <section id="service">
       <div class="section-header">
         <h2 class="section-title">Academic Service &amp; Teaching</h2>
@@ -997,6 +1033,7 @@
         ]
       },
       publications: [],
+      talks: [],
       education: [
         {
           period: 'Sept 2024 – Present',
@@ -1453,6 +1490,36 @@
       `).join('');
     }
 
+    function renderTalks() {
+      const container = document.getElementById('talks-list');
+      const talks = [...(siteData.talks || [])].sort((a, b) =>
+        String(b.date || b.year || '').localeCompare(String(a.date || a.year || ''))
+      );
+      if (!talks.length) {
+        container.innerHTML = '<div class="empty-box">Talks and presentations will be added here.</div>';
+        return;
+      }
+      container.innerHTML = talks.map(talk => {
+        const links = talk.links || {};
+        const meta = [talk.date || talk.year, talk.location, talk.event].filter(Boolean).map(escapeHtml).join(' · ');
+        return `
+          <article class="card">
+            <div class="badge-row">
+              ${talk.type ? `<span class="badge">${escapeHtml(talk.type)}</span>` : ''}
+            </div>
+            <h3 class="talk-title">${escapeHtml(talk.title)}</h3>
+            ${meta ? `<p class="talk-meta">${meta}</p>` : ''}
+            ${talk.description ? `<p class="talk-detail">${escapeHtml(talk.description)}</p>` : ''}
+            <div class="talk-actions">
+              ${links.slides ? `<a href="${escapeHtml(links.slides)}" target="_blank" rel="noopener noreferrer" class="mini-btn" style="text-decoration:none">Slides</a>` : ''}
+              ${links.replay ? `<a href="${escapeHtml(links.replay)}" target="_blank" rel="noopener noreferrer" class="mini-btn" style="text-decoration:none">Replay</a>` : ''}
+              ${links.event ? `<a href="${escapeHtml(links.event)}" target="_blank" rel="noopener noreferrer" class="mini-btn" style="text-decoration:none">Event</a>` : ''}
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
     function renderExperience() {
       document.getElementById('exp-list').innerHTML = (siteData.experience || []).map(item => `
         <div class="timeline-item">
@@ -1494,6 +1561,7 @@
       renderNews();
       renderPubTabs();
       renderPublications();
+      renderTalks();
       renderEducation();
       renderExperience();
       renderService();
