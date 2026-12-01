@@ -1,7 +1,7 @@
 # Statement
-My research interests lie in control theory and autonomous systems. I am particularly interested in how the underlying mathematical structures of dynamical systems can be exploited to improve their reliability, especially in the context of industrial processes.
+My research interests lie in **control theory** and autonomous systems. I am particularly interested in how the underlying **mathematical structures** of dynamical systems can be exploited to improve their reliability, especially in the context of industrial processes.
 
-I am also interested in integrating AI agents into industrial automation, which could reshape traditional engineering methods and workflows.
+I am also interested in integrating **AI agents** into industrial automation, which could reshape traditional engineering methods and workflows.
 
 Beyond research, I value curiosity, independent thinking, and intellectual freedom. I enjoy exploring connections across disciplines and learning beyond the boundaries of my own field. To me, research is not merely an academic pursuit, but a way to understand the world and create something meaningful.
 
