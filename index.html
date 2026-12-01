@@ -970,6 +970,52 @@
       .keyword-filter-trigger { width: 100%; }
       .pub-keywords { flex-basis: 100%; }
     }
+  
+
+    /* Stronger geometry and improved top spacing */
+    main {
+      padding-top: 68px;
+    }
+    .site-header {
+      border-bottom-width: 2px;
+      box-shadow: 0 2px 0 rgba(15, 23, 42, 0.08);
+    }
+    .desktop-nav a::after {
+      height: 2px;
+    }
+    .section-header {
+      padding-bottom: 12px;
+      border-bottom-width: 2px;
+    }
+    .card {
+      border-radius: 6px;
+      border-width: 1.5px;
+      border-left: 3px solid var(--accent);
+      box-shadow: 3px 3px 0 rgba(15, 23, 42, 0.08);
+    }
+    .avatar-box {
+      border-radius: 8px;
+      border-width: 2px;
+      box-shadow: 4px 4px 0 rgba(15, 23, 42, 0.1);
+    }
+    .icon-btn,
+    .pill-btn,
+    .check-pill,
+    .mini-btn,
+    .tag {
+      border-radius: 5px;
+      border-width: 1.5px;
+    }
+    .timeline {
+      border-left-width: 2px;
+    }
+    html.dark .site-header {
+      box-shadow: 0 2px 0 rgba(255, 255, 255, 0.06);
+    }
+    html.dark .card,
+    html.dark .avatar-box {
+      box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.32);
+    }
   </style>
 </head>
 <body>
