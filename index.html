@@ -973,8 +973,11 @@
   
 
     /* Stronger geometry and improved top spacing */
-    main {
-      padding-top: 68px;
+    main.container {
+      padding: 72px 28px 64px;
+    }
+    .header-inner {
+      height: 48px;
     }
     .site-header {
       border-bottom-width: 2px;
@@ -1008,6 +1011,9 @@
     }
     .timeline {
       border-left-width: 2px;
+    }
+    @media (max-width: 768px) {
+      main.container { padding: 60px 20px 64px; }
     }
     html.dark .site-header {
       box-shadow: 0 2px 0 rgba(255, 255, 255, 0.06);
