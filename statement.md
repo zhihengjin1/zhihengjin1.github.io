@@ -1,6 +1,3 @@
-
-My research interests lie in **control theory** and autonomous systems. 
-
 I am particularly interested in how the underlying **mathematical structures** of dynamical systems can be exploited to improve their reliability, especially in the context of industrial processes.
 
 I am also interested in integrating **AI agents** into industrial automation, which could reshape traditional engineering methods and workflows.
