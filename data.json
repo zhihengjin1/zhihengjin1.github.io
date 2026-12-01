@@ -29,7 +29,7 @@
   },
   "publications": [
     {
-      "id": "jin2026scalable",
+      "id": "jin2026rf-diffuse",
       "type": "journal",
       "status": "Under Review",
       "selected": false,
@@ -53,7 +53,31 @@
         "slides": "",
         "code": ""
       }
-    }
+    },
+    {
+      "id": "jin2026did-mpc",
+      "type": "journal",
+      "status": "Under Review",
+      "selected": false,
+      "year": 2026,
+      "venueShort": "PIMechE Part I",
+      "venueFull": "Submitted to Control Science and Technology",
+      "title": "Diffusion-Initialized Payload Identification for Predictive Control",
+      "authors": [
+        "Zhiheng Jin"
+      ],
+      "keywords": [
+        "Robot",
+        "Identification"
+      ],
+      "abstract": "",
+      "bibtex": "",
+      "links": {
+        "arxiv": "",
+        "pdf": "",
+        "slides": "",
+        "code": ""
+      }
   ],
   "talks": [],
   "education": [
