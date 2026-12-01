@@ -1,5 +1,5 @@
 # Statement
-
-I am interested in control, learning, and autonomous systems, with an emphasis on methods that connect mathematical structure with practical engineering problems.
+I am a Master student in Control Science and Engineering at Nanjing University of Aeronautics and Astronautics (NUAA), supervised by Lecturer Dan Yu.
 
 My current focus includes system identification, motion planning, multi-agent systems, and reliable decision-making under uncertainty.
+
