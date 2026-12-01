@@ -12,7 +12,7 @@
       "YouTube": "https://www.youtube.com/@zjin73",
       "X": "",
       "Website": "https://zjin73.github.io",
-      "Substack": "",
+      "Substack": "https://substack.com/@zjin73",
       "Zhihu": "",
       "bilibili": "",
       "cv": "files/cv.pdf"
@@ -25,7 +25,9 @@
       "Control Theory",
       "Multi-Agent Systems",
       "System Identification",
-      "Process Control"
+      "Process Control",
+      "AI Agent",
+      "robot"
     ]
   },
   "publications": [
