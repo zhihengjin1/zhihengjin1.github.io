@@ -37,6 +37,8 @@ function route() {
   }
   if (name === 'workspace' || mobile) {
     requestAnimationFrame(() => {
+      positionFilterIndicator(false);
+      syncIslandWidth(false);
       updateWorkspaceToc();
       observeWorkspaceCards();
     });
@@ -267,7 +269,7 @@ function attachLiquidPointerSheen() {
   let rafId = 0;
   let lastEvent = null;
   document.addEventListener('pointermove', e => {
-    const card = e.target.closest('.work-card, .glass-panel, .workspace-toc');
+    const card = e.target.closest('.work-card, .glass-panel, .workspace-toc, .page-peek');
     if (!card) return;
     lastEvent = { card, x: e.clientX, y: e.clientY };
     if (rafId) return;
@@ -333,6 +335,42 @@ function pubMatch(p) {
   return true;
 }
 
+function positionFilterIndicator(animate = true) {
+  const group = $('.filter-group');
+  const indicator = $('.filter-indicator', group);
+  const active = $('.filter-button.active', group);
+  if (!group || !indicator || !active) return;
+  if (!active.offsetWidth) return;
+  if (!animate) indicator.style.transition = 'none';
+  indicator.style.width = `${active.offsetWidth}px`;
+  indicator.style.height = `${active.offsetHeight}px`;
+  indicator.style.transform = `translate3d(${active.offsetLeft}px, ${active.offsetTop}px, 0)`;
+  indicator.style.opacity = '1';
+  if (!animate) {
+    void indicator.offsetWidth;
+    indicator.style.transition = '';
+  }
+}
+
+function syncIslandWidth(animate = true) {
+  const island = $('.filter-island');
+  const bar = $('.island-bar', island);
+  const menuInner = $('.filter-menu-inner', island);
+  if (!island || !bar) return;
+  const barWidth = Math.ceil(bar.scrollWidth);
+  if (!barWidth) return;
+  const menuWidth = menuInner ? Math.ceil(menuInner.scrollWidth) + 12 : 0;
+  const targetWidth = state.keywordOpen
+    ? Math.max(barWidth + 28, menuWidth, 212)
+    : barWidth + 2;
+  if (!animate) island.style.transition = 'none';
+  island.style.width = `${targetWidth}px`;
+  if (!animate) {
+    void island.offsetWidth;
+    island.style.transition = '';
+  }
+}
+
 function setKeywordIslandOpen(open) {
   state.keywordOpen = Boolean(open);
   const island = $('.filter-island');
@@ -342,6 +380,7 @@ function setKeywordIslandOpen(open) {
   island.classList.toggle('open', state.keywordOpen);
   trigger.setAttribute('aria-expanded', String(state.keywordOpen));
   menu.setAttribute('aria-hidden', String(!state.keywordOpen));
+  syncIslandWidth(true);
 }
 
 function syncPublicationToolbar() {
@@ -357,7 +396,7 @@ function syncPublicationToolbar() {
     island.classList.toggle('has-filter', Boolean(state.keyword));
   }
   if (label) {
-    label.textContent = state.keyword || 'All Keywords';
+    label.textContent = state.keyword || 'Keywords';
   }
   if (clearBtn) {
     clearBtn.hidden = !state.keyword;
@@ -367,6 +406,10 @@ function syncPublicationToolbar() {
     opt.classList.toggle('active', active);
     opt.setAttribute('aria-selected', String(active));
   });
+  requestAnimationFrame(() => {
+    positionFilterIndicator(true);
+    syncIslandWidth(true);
+  });
 }
 
 function buildPublicationToolbar() {
@@ -375,16 +418,17 @@ function buildPublicationToolbar() {
   const keys = [...new Set(pubs.flatMap(p => p.keywords || []))].sort();
   $('#publication-toolbar').innerHTML = `
     <div class="filter-group" role="tablist" aria-label="Publication categories">
+      <span class="filter-indicator" aria-hidden="true"></span>
       ${types.map(t => `<button class="filter-button ${state.pubType === t ? 'active' : ''}" data-pub-type="${t}" type="button">${t[0].toUpperCase() + t.slice(1)}</button>`).join('')}
     </div>
     <div class="filter-island ${state.keyword ? 'has-filter' : ''}">
       <div class="island-bar">
         <button id="keyword-trigger" class="island-trigger" type="button" aria-expanded="false" aria-haspopup="listbox" aria-controls="keyword-menu">
           <span class="island-dot" aria-hidden="true"></span>
-          <span class="island-label">${esc(state.keyword || 'All Keywords')}</span>
+          <span class="island-label">${esc(state.keyword || 'Keywords')}</span>
           <span class="filter-chevron" aria-hidden="true">
-            <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
-              <path d="M2.5 4.25L6 7.75L9.5 4.25" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+            <svg width="11" height="11" viewBox="0 0 12 12" fill="none">
+              <path d="M2.5 4.25L6 7.75L9.5 4.25" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </span>
         </button>
@@ -551,7 +595,7 @@ document.addEventListener('click', async e => {
       setTimeout(() => {
         nav.classList.remove('rail-expand-right', 'rail-expand-left');
         location.hash = target;
-      }, 260);
+      }, 280);
     } else {
       location.hash = target;
     }
@@ -661,6 +705,8 @@ document.addEventListener('keydown', e => {
 
 addEventListener('resize', () => {
   route();
+  positionFilterIndicator(false);
+  syncIslandWidth(false);
   updateWorkspaceToc();
 });
 
