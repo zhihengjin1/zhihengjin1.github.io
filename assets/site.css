@@ -57,7 +57,7 @@ html.dark{--bg:#000;--surface:rgba(28,28,30,.78);--surface-solid:#1c1c1e;--text:
 /* Long in-layout page rails: News | content | rail. */
 @media(min-width:701px){
   #about-page{grid-template-columns:minmax(220px,20%) minmax(0,1fr) 28px;gap:22px;align-items:start}
-  #about-page .news-rail{grid-column:1;grid-row:1;position:sticky;top:34px;min-height:650px;height:auto}
+  #about-page .news-rail{grid-column:1;grid-row:1;position:sticky;top:clamp(48px,calc((100vh - 650px)/3),88px);min-height:650px;height:auto}
   #about-page .about-column{grid-column:2;grid-row:1}
   #about-page .page-peek-next{grid-column:3;grid-row:1}
   .news-list{max-height:calc(100vh - 160px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(110,110,115,.35) transparent}
