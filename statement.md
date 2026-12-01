@@ -5,7 +5,6 @@ I am particularly interested in how the underlying **mathematical structures** o
 
 I am also interested in integrating **AI agents** into industrial automation, which could reshape traditional engineering methods and workflows.
 
-Beyond research, I value curiosity, independent thinking, and intellectual freedom. I enjoy exploring connections across disciplines and learning beyond the boundaries of my own field. To me, research is not merely an academic pursuit, but a way to understand the world and create something meaningful.
 
 `>> if` you are interested in learning control theory, `then` you can watch my lectures on [**YouTube ↗**](https://www.youtube.com/@zjin73) and [**Bilibili ↗**](https://space.bilibili.com/352777465?spm_id_from=333.1007.0.0), and access lecture slides and reference materials at [**Control Theory Slides ↗**](https://github.com/zjin73/Control-Theory-Slides).
 
