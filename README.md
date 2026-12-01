@@ -1,4 +1,4 @@
-# Zhiheng Jin — Academic Homepage
+#  Academic Homepage
 
 Live site: https://zhihengjin1.github.io/
 
