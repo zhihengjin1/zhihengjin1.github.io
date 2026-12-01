@@ -8,9 +8,9 @@ I am also interested in integrating **AI agents** into industrial automation, wh
 
 `>> if` you are interested in learning control theory, `then` you can watch my lectures on [**YouTube ↗**](https://www.youtube.com/@zjin73) and [**Bilibili ↗**](https://space.bilibili.com/352777465?spm_id_from=333.1007.0.0), and access lecture slides and reference materials at [**Control Theory Slides ↗**](https://github.com/zjin73/Control-Theory-Slides).
 
-`>> if` you are curious about my thoughts on technology, `then` you can find my occasional writings on [**HenTalk ↗**](https://zjin73.github.io/) and [**Substack ↗**](https://substack.com/@zjin73).
+`>> if` you want to talk about technology, `then` you can find my occasional writings on [**HenTalk ↗**](https://zjin73.github.io/) and [**Substack ↗**](https://substack.com/@zjin73).
 
-`>> if` you are interested in my master's research on motion planning and trajectory tracking for robotic manipulators, `then` you can explore selected implementations and design ideas at [**Motion Planning ↗**](https://github.com/zjin73/Motion-Planning).
+`>> if` you are interested in my master's research on motion planning and trajectory tracking for robotic manipulators, `then` you can explore core implementations and design ideas at [**Motion Planning ↗**](https://github.com/zjin73/Motion-Planning).
 
 `>> if` you are interested in integrating AI agents with control theory and automation, `then` you can explore my experimental project at [**Control Theory Agent ↗**](https://github.com/zjin73/Agent-Control-and-Grid).
 
