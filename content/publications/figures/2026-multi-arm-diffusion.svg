@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 155" width="520" height="310">
+  <rect width="260" height="155" fill="#f7f9fc"/>
+  <g stroke="#94a3b8" stroke-opacity="0.22" stroke-width="0.7">
+    <line x1="0" y1="38" x2="260" y2="38"/><line x1="0" y1="77" x2="260" y2="77"/><line x1="0" y1="116" x2="260" y2="116"/>
+    <line x1="65" y1="0" x2="65" y2="155"/><line x1="130" y1="0" x2="130" y2="155"/><line x1="195" y1="0" x2="195" y2="155"/>
+  </g>
+  <circle cx="132" cy="78" r="18" fill="#1d63dc" fill-opacity="0.10" stroke="#1d63dc" stroke-dasharray="3 3" stroke-width="1.2"/>
+  <path d="M 32 122 C 75 95, 95 40, 140 46 C 175 51, 198 42, 228 34" fill="none" stroke="#60a5fa" stroke-opacity="0.45" stroke-width="1.4" stroke-dasharray="3 2"/>
+  <path d="M 32 122 C 80 120, 110 112, 155 104 C 188 98, 208 62, 228 34" fill="none" stroke="#60a5fa" stroke-opacity="0.45" stroke-width="1.4" stroke-dasharray="3 2"/>
+  <path d="M 32 122 C 78 86, 102 44, 144 48 C 180 52, 202 44, 228 34" fill="none" stroke="#1d63dc" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M 36 36 C 85 45, 95 106, 145 112 C 185 117, 204 108, 226 118" fill="none" stroke="#0f2544" stroke-width="2.2" stroke-linecap="round"/>
+  <circle cx="32" cy="122" r="4.5" fill="#1d63dc"/>
+  <circle cx="228" cy="34" r="4.5" fill="#1d63dc"/>
+  <circle cx="36" cy="36" r="4.5" fill="#0f2544"/>
+  <circle cx="226" cy="118" r="4.5" fill="#0f2544"/>
+  <text x="14" y="144" fill="#64748b" font-family="ui-monospace, SFMono-Regular, monospace" font-size="8.5">DIFFUSION + FLOW MATCHING</text>
+</svg>

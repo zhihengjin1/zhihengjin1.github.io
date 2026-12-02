@@ -254,7 +254,7 @@
           </div>
           <h3 class="pub-title">${escapeHtml(pub.title)}</h3>
           <p class="pub-authors">${pub.authorsHtml}</p>
-          <p class="pub-venue">${escapeHtml(pub.venueFull)}</p>
+          <p class="pub-venue">${pub.venueHtml}</p>
           <div class="pub-actions">
             ${pub.paperUrl ? `<a href="${escapeHtml(pub.paperUrl)}" target="_blank" rel="noopener noreferrer" class="action-pill apple-spring">${svg('file-text', 12)}<span>Paper</span></a>` : ''}
             ${pub.codeUrl ? `<a href="${escapeHtml(pub.codeUrl)}" target="_blank" rel="noopener noreferrer" class="action-pill apple-spring">${svg('github', 12)}<span>Code</span></a>` : ''}
@@ -283,10 +283,23 @@
     });
   }
 
-  async function fetchModule(path) {
+  const utf8Decoder = new TextDecoder('utf-8');
+
+  async function fetchUtf8Text(path) {
     const res = await fetch(path, { cache: 'no-cache' });
     if (!res.ok) throw new Error(`HTTP ${res.status} loading ${path}`);
-    return res.text();
+    const buf = await res.arrayBuffer();
+    return utf8Decoder.decode(buf).replace(/^\uFEFF/, '');
+  }
+
+  async function fetchModuleFromManifest(manifestPath) {
+    const rawJson = await fetchUtf8Text(manifestPath);
+    const manifest = JSON.parse(rawJson);
+    const paths = Array.isArray(manifest.items) ? manifest.items : [];
+    const results = await Promise.allSettled(paths.map(p => fetchUtf8Text(p)));
+    return results
+      .filter(r => r.status === 'fulfilled')
+      .map(r => r.value);
   }
 
   function safeRender(name, fn, fallbackRootId) {
@@ -301,30 +314,30 @@
 
   async function loadAllContent() {
     const modules = [
-      ['profile', 'content/profile/profile.md'],
-      ['news', 'content/news/news.md'],
-      ['about', 'content/about/about.md'],
-      ['statement', 'content/statement/statement.md'],
-      ['publications', 'content/publications/publications.md'],
-      ['opensource', 'content/opensource/opensource.md'],
-      ['skills', 'content/skills/skills.md'],
-      ['talks', 'content/talks/talks.md'],
-      ['teaching', 'content/teaching/teaching.md'],
-      ['service', 'content/service/service.md'],
-      ['education', 'content/education/education.md'],
-      ['experience', 'content/experience/experience.md']
+      ['profile', 'content/profile/index.json'],
+      ['news', 'content/news/index.json'],
+      ['about', 'content/about/index.json'],
+      ['statement', 'content/statement/index.json'],
+      ['publications', 'content/publications/index.json'],
+      ['opensource', 'content/opensource/index.json'],
+      ['skills', 'content/skills/index.json'],
+      ['talks', 'content/talks/index.json'],
+      ['teaching', 'content/teaching/index.json'],
+      ['service', 'content/service/index.json'],
+      ['education', 'content/education/index.json'],
+      ['experience', 'content/experience/index.json']
     ];
 
-    const settled = await Promise.allSettled(modules.map(([, path]) => fetchModule(path)));
+    const settled = await Promise.allSettled(modules.map(([, path]) => fetchModuleFromManifest(path)));
     const data = {};
     modules.forEach(([key], idx) => {
       if (settled[idx].status === 'fulfilled') data[key] = settled[idx].value;
-      else console.warn(`[Module ${key}] fetch failed:`, settled[idx].reason);
+      else console.warn(`[Module ${key}] manifest load failed:`, settled[idx].reason);
     });
 
-    safeRender('profile', () => R.renderProfile(data.profile || ''), 'profile-root');
-    safeRender('news', () => { state.news = R.parseNews(data.news || ''); renderNewsSidebar(); }, 'sidebar-news-list');
-    safeRender('about', () => R.renderAbout(data.about || '', (btn, tag) => {
+    safeRender('profile', () => R.renderProfile(data.profile || []), 'profile-root');
+    safeRender('news', () => { state.news = R.parseNewsDocs(data.news || []); renderNewsSidebar(); }, 'sidebar-news-list');
+    safeRender('about', () => R.renderAbout(data.about || [], (btn, tag) => {
       triggerElasticTagWave(btn);
       if (getKeywords().includes(tag)) {
         state.pubCategory = 'All';
@@ -335,20 +348,20 @@
         setTimeout(() => document.getElementById('publications').scrollIntoView({ behavior: 'smooth' }), 180);
       }
     }), 'about-root');
-    safeRender('statement', () => R.renderStatement(data.statement || ''), 'statement-root');
+    safeRender('statement', () => R.renderStatement(data.statement || []), 'statement-root');
     safeRender('publications', () => {
-      state.publications = R.parsePublications(data.publications || '');
+      state.publications = R.parsePublicationDocs(data.publications || []);
       renderCategoryBar();
       renderKeywordDropdown();
       renderPublications();
     }, 'pub-list');
-    safeRender('opensource', () => R.renderOpenSource(data.opensource || ''), 'opensource-root');
-    safeRender('skills', () => R.renderSkills(data.skills || '', triggerElasticTagWave), 'skills-root');
-    safeRender('talks', () => R.renderSimpleEntries(data.talks || '', 'talks-root', 'talks-count', 'Talks and invited presentations will appear here.', true), 'talks-root');
-    safeRender('teaching', () => R.renderSimpleEntries(data.teaching || '', 'teaching-root', 'teaching-count', 'Teaching activities will appear here.', false), 'teaching-root');
-    safeRender('service', () => R.renderSimpleEntries(data.service || '', 'service-root', 'service-count', 'Academic service and peer-review activities will appear here.', false), 'service-root');
-    safeRender('education', () => R.renderTimelineCards(data.education || '', 'education-root', true), 'education-root');
-    safeRender('experience', () => R.renderTimelineCards(data.experience || '', 'experience-root', false), 'experience-root');
+    safeRender('opensource', () => R.renderOpenSource(data.opensource || []), 'opensource-root');
+    safeRender('skills', () => R.renderSkills(data.skills || []), 'skills-root');
+    safeRender('talks', () => R.renderSimpleEntries(data.talks || [], 'talks-root', 'talks-count', 'Talks and invited presentations will appear here.', true), 'talks-root');
+    safeRender('teaching', () => R.renderSimpleEntries(data.teaching || [], 'teaching-root', 'teaching-count', 'Teaching activities will appear here.', false), 'teaching-root');
+    safeRender('service', () => R.renderSimpleEntries(data.service || [], 'service-root', 'service-count', 'Academic service and peer-review activities will appear here.', false), 'service-root');
+    safeRender('education', () => R.renderTimelineCards(data.education || [], 'education-root', true), 'education-root');
+    safeRender('experience', () => R.renderTimelineCards(data.experience || [], 'experience-root', false), 'experience-root');
 
     bindCardGlare(document);
   }

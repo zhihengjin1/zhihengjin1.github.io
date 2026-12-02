@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="240" height="240">
+  <defs>
+    <linearGradient id="avGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f2544"/>
+      <stop offset="100%" stop-color="#1d63dc"/>
+    </linearGradient>
+  </defs>
+  <rect width="120" height="120" fill="url(#avGrad)"/>
+  <circle cx="60" cy="60" r="44" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="1.2" stroke-dasharray="4 4"/>
+  <ellipse cx="60" cy="60" rx="42" ry="17" fill="none" stroke="rgba(147,197,253,0.42)" stroke-width="1.2" transform="rotate(-24 60 60)"/>
+  <circle cx="94" cy="44" r="3" fill="#93c5fd"/>
+  <text x="60" y="69" text-anchor="middle" fill="#ffffff" font-family="Georgia, serif" font-size="36" font-weight="700">ZJ</text>
+</svg>

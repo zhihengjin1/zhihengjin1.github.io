@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zhiheng Jin — CV</title>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <style>
+    body { margin: 0; height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+    .cv-topbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+      padding: 0.65rem 1.25rem; border-bottom: 1px solid var(--border-subtle);
+      background: var(--nav-glass-bg); backdrop-filter: blur(20px); z-index: 10;
+    }
+    .cv-btn {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      padding: 0.35rem 0.85rem; border-radius: 999px; font-size: 0.76rem; font-weight: 500;
+      border: 1px solid var(--border-subtle); background: var(--glass-bg-strong); color: var(--text-primary);
+    }
+    .cv-btn.primary { background: #0f2544; color: #ffffff; border-color: transparent; }
+    .cv-stage { flex: 1; position: relative; background: #525659; }
+    .cv-frame { width: 100%; height: 100%; border: 0; display: block; background: #ffffff; }
+    .cv-fallback {
+      position: absolute; inset: 0; display: none; align-items: center; justify-content: center;
+      padding: 2rem; text-align: center; background: var(--bg-page); color: var(--text-secondary);
+    }
+  </style>
+</head>
+<body>
+  <header class="cv-topbar">
+    <a href="./" class="cv-btn apple-spring">← Back to Homepage</a>
+    <span class="font-serif" style="font-weight:700;font-size:0.92rem;color:var(--accent-navy)">Zhiheng Jin · Curriculum Vitae</span>
+    <a id="cv-download" href="assets/files/cv.pdf" download class="cv-btn primary apple-spring">Download PDF</a>
+  </header>
+  <main class="cv-stage">
+    <iframe id="cv-frame" class="cv-frame" title="Curriculum Vitae PDF"></iframe>
+    <div id="cv-fallback" class="cv-fallback">
+      <div class="liquid-glass" style="padding:2rem;max-width:28rem">
+        <p style="margin:0 0 1rem;font-size:0.9rem">PDF file not found yet. Place your CV at <code class="font-mono">assets/files/cv.pdf</code> in your repository.</p>
+        <a href="./" class="cv-btn primary">Return Home</a>
+      </div>
+    </div>
+  </main>
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      let file = params.get('file') || 'assets/files/cv.pdf';
+      // Auto-convert GitHub blob URLs to direct raw PDF URLs so it displays inline instead of GitHub UI
+      const ghMatch = file.match(/^https?:\/\/github\.com\/([^/]+)\/([^/]+)\/blob\/(.+)$/);
+      if (ghMatch) {
+        file = `https://raw.githubusercontent.com/${ghMatch[1]}/${ghMatch[2]}/${ghMatch[3]}`;
+      }
+      const frame = document.getElementById('cv-frame');
+      const dl = document.getElementById('cv-download');
+      dl.href = file;
+      fetch(file, { method: 'HEAD' })
+        .then(res => {
+          if (!res.ok) throw new Error('missing');
+          frame.src = file + '#view=FitH';
+        })
+        .catch(() => {
+          // If cross-origin HEAD is blocked, still attempt direct iframe load for external raw PDFs
+          if (/^https?:\/\//.test(file)) {
+            frame.src = file + '#view=FitH';
+          } else {
+            document.getElementById('cv-fallback').style.display = 'flex';
+          }
+        });
+    })();
+  </script>
+</body>
+</html>

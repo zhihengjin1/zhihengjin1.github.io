@@ -707,7 +707,8 @@ html.dark .filter-btn.active { background: #2563eb; }
 .pub-title { margin: 0 0 0.35rem; font-family: 'Lora', Georgia, serif; font-size: 1.02rem; font-weight: 700; line-height: 1.38; color: var(--accent-navy); }
 .pub-authors { margin: 0 0 0.25rem; font-size: 0.85rem; color: var(--text-secondary); }
 .author-self { font-weight: 700; text-decoration: underline; text-decoration-color: var(--accent-blue); text-underline-offset: 3px; color: var(--text-primary); }
-.pub-venue { margin: 0 0 0.75rem; font-size: 0.76rem; font-style: italic; color: var(--text-muted); }
+.pub-venue { margin: 0 0 0.75rem; font-size: 0.78rem; font-style: italic; color: var(--text-muted); }
+.pub-journal-bold { font-weight: 700; color: var(--text-primary); font-style: italic; }
 
 .pub-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .action-pill {
@@ -904,3 +905,10 @@ html.dark .modal-done-btn { background: #2563eb; }
 }
 .toast-banner.show { transform: translateY(0) scale(1); opacity: 1; pointer-events: auto; }
 .toast-dot { width: 7px; height: 7px; border-radius: 999px; background: #60a5fa; }
+
+/* Agent Skills (Mao-inspired 2-line row with live GitHub Stars badge) */
+.agent-skill-row { display: flex; flex-direction: column; gap: 0.28rem; }
+.agent-skill-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.55rem; }
+.agent-skill-link { font-family: 'Lora', Georgia, serif; font-size: 0.98rem; font-weight: 700; color: var(--accent-blue); }
+.agent-skill-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+.gh-stars-badge { height: 20px; display: inline-block; vertical-align: middle; border-radius: 4px; }

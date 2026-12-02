@@ -1,6 +1,6 @@
 window.Renderers = (function () {
   const { svg } = window.Icons;
-  const { stripComments, escapeHtml, inlineMd, parseFrontmatterBlock, parseMultiEntries, parseHeadingSections, extractCodeBlock } = window.MdParser;
+  const { stripComments, escapeHtml, inlineMd, parseFrontmatterBlock, parseHeadingSections, extractCodeBlock } = window.MdParser;
 
   function monogramSvg(initials) {
     return `<svg viewBox="0 0 120 120" width="100%" height="100%" role="img" aria-label="${escapeHtml(initials)}">
@@ -57,7 +57,8 @@ window.Renderers = (function () {
     </svg>`;
   }
 
-  function renderProfile(raw) {
+  function renderProfile(docs) {
+    const raw = (docs && docs[0]) || '';
     const { meta, body } = parseFrontmatterBlock(stripComments(raw));
     const sections = parseHeadingSections(body);
     const initials = meta.avatar_initials || 'ZJ';
@@ -69,10 +70,12 @@ window.Renderers = (function () {
       const items = block.split(/\r?\n/).map(l => l.trim()).filter(l => l.startsWith('-'));
       const pills = items.map(line => {
         const parts = line.replace(/^-\s*/, '').split('|').map(s => s.trim());
-        const [label, icon, url, style] = parts;
+        const [label, icon, rawUrl, style, viewer] = parts;
         const isPrimary = style === 'primary';
-        const target = (url || '').startsWith('http') ? ' target="_blank" rel="noopener noreferrer"' : '';
-        return `<a href="${escapeHtml(url || '#')}"${target} class="social-pill apple-spring${isPrimary ? ' primary' : ''}">${svg(icon || 'link', 12)}<span>${escapeHtml(label || '')}</span></a>`;
+        const isPdfViewer = viewer === 'pdf' || (rawUrl || '').toLowerCase().endsWith('.pdf');
+        const href = isPdfViewer ? `cv.html?file=${encodeURIComponent(rawUrl || 'assets/files/cv.pdf')}` : (rawUrl || '#');
+        const target = (!isPdfViewer && href.startsWith('http')) ? ' target="_blank" rel="noopener noreferrer"' : '';
+        return `<a href="${escapeHtml(href)}"${target} class="social-pill apple-spring${isPrimary ? ' primary' : ''}">${svg(icon || 'link', 12)}<span>${escapeHtml(label || '')}</span></a>`;
       }).join('');
       return `<div class="profile-link-row">${pills}</div>`;
     }).join('');
@@ -80,7 +83,7 @@ window.Renderers = (function () {
     document.getElementById('profile-root').innerHTML = `
       <div class="avatar-frame apple-spring"><div class="avatar-inner">${avatarHtml}</div></div>
       <h1 class="profile-name">
-        <span>${escapeHtml(meta.name_en || '')}</span>
+        <span>${escapeHtml(meta.name_en || 'Zhiheng Jin')}</span>
         ${meta.name_zh ? `<span class="profile-name-zh">${escapeHtml(meta.name_zh)}</span>` : ''}
       </h1>
       <div class="profile-meta">
@@ -95,21 +98,21 @@ window.Renderers = (function () {
     }
   }
 
-  function parseNews(raw) {
-    const sections = parseHeadingSections(raw);
-    return Object.entries(sections).map(([heading, detail], idx) => {
-      const parts = heading.split('|').map(s => s.trim());
+  function parseNewsDocs(docs) {
+    return (docs || []).map((raw, idx) => {
+      const { meta, body } = parseFrontmatterBlock(stripComments(raw));
       return {
         id: `news-${idx + 1}`,
-        date: parts[0] || '',
-        tag: parts[1] || 'Update',
-        title: parts.slice(2).join(' | ') || parts[0] || '',
-        detail: detail || ''
+        date: meta.date || '',
+        tag: meta.tag || 'Update',
+        title: meta.title || '',
+        detail: body || ''
       };
     });
   }
 
-  function renderAbout(raw, onTagClick) {
+  function renderAbout(docs, onTagClick) {
+    const raw = (docs && docs[0]) || '';
     const sections = parseHeadingSections(raw);
     const bioParas = (sections.Bio || '').split(/\r?\n\s*\r?\n/).filter(Boolean)
       .map(p => `<p>${inlineMd(p.trim())}</p>`).join('');
@@ -127,7 +130,8 @@ window.Renderers = (function () {
     });
   }
 
-  function renderStatement(raw) {
+  function renderStatement(docs) {
+    const raw = (docs && docs[0]) || '';
     const sections = parseHeadingSections(raw);
     const introHtml = (sections.Intro || '').split(/\r?\n\s*\r?\n/).filter(Boolean)
       .map(p => `<p>${inlineMd(p.trim())}</p>`).join('');
@@ -148,16 +152,19 @@ window.Renderers = (function () {
     `;
   }
 
-  function parsePublications(raw) {
-    return parseMultiEntries(raw).map((entry, idx) => {
-      const m = entry.meta;
+  function parsePublicationDocs(docs) {
+    return (docs || []).map((raw, idx) => {
+      const { meta: m, body } = parseFrontmatterBlock(stripComments(raw));
       const keywords = (m.keywords || '').split(',').map(s => s.trim()).filter(Boolean);
+      const venueHtml = m.venue_journal
+        ? `${escapeHtml(m.venue_prefix || '')} <strong class="pub-journal-bold">${escapeHtml(m.venue_journal)}</strong>`.trim()
+        : inlineMd(m.venue_full || '');
       return {
         id: m.id || `pub-${idx + 1}`,
         title: m.title || '',
         authorsHtml: (m.authors || '').replace(/\*\*([^*]+)\*\*/g, '<span class="author-self">$1</span>'),
         venueShort: m.venue_short || '',
-        venueFull: m.venue_full || '',
+        venueHtml,
         category: m.category || 'Journal',
         status: m.status || '',
         submitted: String(m.submitted).toLowerCase() === 'true',
@@ -167,13 +174,13 @@ window.Renderers = (function () {
         image: m.image || '',
         paperUrl: m.paper_url || '',
         codeUrl: m.code_url || '',
-        bibtex: extractCodeBlock(entry.body)
+        bibtex: extractCodeBlock(body)
       };
     });
   }
 
-  function renderOpenSource(raw) {
-    const entries = parseMultiEntries(raw);
+  function renderOpenSource(docs) {
+    const entries = (docs || []).map(r => parseFrontmatterBlock(stripComments(r)));
     const root = document.getElementById('opensource-root');
     if (!entries.length) {
       root.innerHTML = `<div class="liquid-card empty-card">Open-source projects will appear here.</div>`;
@@ -197,23 +204,36 @@ window.Renderers = (function () {
     }).join('')}</div>`;
   }
 
-  function renderSkills(raw, onSkillClick) {
-    const sections = parseHeadingSections(raw);
+  function renderSkills(docs) {
+    const entries = (docs || []).map(r => parseFrontmatterBlock(stripComments(r)));
+    const countEl = document.getElementById('skills-count');
+    if (countEl) countEl.textContent = `(${entries.length})`;
     const root = document.getElementById('skills-root');
-    const rows = Object.entries(sections).map(([cat, body], rowIdx) => {
-      const items = body.split(/\r?\n/).map(l => l.trim()).filter(l => l.startsWith('-'))
-        .map((l, i) => `<button type="button" class="skill-tag elastic-tag skill-pill" style="--i:${rowIdx + i}">${escapeHtml(l.replace(/^-\s*/, '').trim())}</button>`)
-        .join('');
-      return `<div class="list-row skill-row"><div class="skill-cat">${escapeHtml(cat)}</div><div class="tag-group" style="flex:1">${items}</div></div>`;
-    }).join('');
-    root.innerHTML = `<div class="list-stack">${rows}</div>`;
-    root.querySelectorAll('.skill-tag').forEach(btn => {
-      btn.addEventListener('click', () => onSkillClick(btn));
-    });
+    if (!entries.length) {
+      root.innerHTML = `<div class="liquid-card empty-card">Open-source Agent Skills will appear here once published.</div>`;
+      return;
+    }
+    root.innerHTML = `<div class="list-stack">${entries.map((e, i) => {
+      const m = e.meta;
+      const url = m.url || (m.github_repo ? `https://github.com/${m.github_repo}` : '#');
+      const target = url.startsWith('http') ? ' target="_blank" rel="noopener noreferrer"' : '';
+      const showStars = String(m.show_stars).toLowerCase() !== 'false' && m.github_repo;
+      const badgeImg = showStars
+        ? `<img class="gh-stars-badge" src="https://img.shields.io/github/stars/${encodeURIComponent(m.github_repo).replace('%2F','/')}?style=social" alt="GitHub stars" loading="lazy" onerror="this.style.display='none';" />`
+        : '';
+      return `<div class="list-row agent-skill-row">
+        <div class="agent-skill-head">
+          <a href="${escapeHtml(url)}"${target} class="agent-skill-link">${escapeHtml(m.name || '')}</a>
+          ${badgeImg}
+          ${m.tag ? `<span class="elastic-tag badge-blue" style="--i:${i}">${escapeHtml(m.tag)}</span>` : ''}
+        </div>
+        ${e.body ? `<p class="os-desc">${inlineMd(e.body)}</p>` : ''}
+      </div>`;
+    }).join('')}</div>`;
   }
 
-  function renderSimpleEntries(raw, rootId, countId, emptyMsg, isTalk) {
-    const entries = parseMultiEntries(raw);
+  function renderSimpleEntries(docs, rootId, countId, emptyMsg, isTalk) {
+    const entries = (docs || []).map(r => parseFrontmatterBlock(stripComments(r)));
     const countEl = document.getElementById(countId);
     if (countEl) countEl.textContent = `(${entries.length})`;
     const root = document.getElementById(rootId);
@@ -237,8 +257,8 @@ window.Renderers = (function () {
     }).join('')}</div>`;
   }
 
-  function renderTimelineCards(raw, rootId, isEdu) {
-    const entries = parseMultiEntries(raw);
+  function renderTimelineCards(docs, rootId, isEdu) {
+    const entries = (docs || []).map(r => parseFrontmatterBlock(stripComments(r)));
     const root = document.getElementById(rootId);
     root.innerHTML = `<div class="card-stack">${entries.map(e => {
       const m = e.meta;
@@ -270,10 +290,10 @@ window.Renderers = (function () {
   return {
     paperDiagramSvg,
     renderProfile,
-    parseNews,
+    parseNewsDocs,
     renderAbout,
     renderStatement,
-    parsePublications,
+    parsePublicationDocs,
     renderOpenSource,
     renderSkills,
     renderSimpleEntries,

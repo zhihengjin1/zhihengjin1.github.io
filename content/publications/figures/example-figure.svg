@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 155" width="520" height="310">
+  <rect width="260" height="155" fill="#f7f9fc"/>
+  <circle cx="130" cy="77" r="34" fill="none" stroke="#1d63dc" stroke-opacity="0.35" stroke-dasharray="4 4" stroke-width="1.4"/>
+  <text x="130" y="81" text-anchor="middle" fill="#64748b" font-family="ui-monospace, SFMono-Regular, monospace" font-size="9">PAPER FIGURE</text>
+</svg>
