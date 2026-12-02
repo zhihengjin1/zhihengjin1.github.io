@@ -149,8 +149,7 @@
   // Publications Filters & Silky Dynamic Island
   function getCategoryCount(cat) {
     if (cat === 'All') return state.publications.length;
-    if (cat === 'Submitted') return state.publications.filter(p => p.submitted).length;
-    return state.publications.filter(p => p.category === cat).length;
+    return state.publications.filter(p => p.categories.includes(cat)).length;
   }
 
   function getKeywords() {
@@ -291,7 +290,7 @@
     const list = document.getElementById('pub-list');
     const countEl = document.getElementById('pub-count');
     const filtered = state.publications.filter(p => {
-      const matchCat = state.pubCategory === 'All' || p.category === state.pubCategory || (state.pubCategory === 'Submitted' && p.submitted);
+      const matchCat = state.pubCategory === 'All' || p.categories.includes(state.pubCategory);
       const matchKw = state.pubKeyword === 'All' || p.keywords.includes(state.pubKeyword);
       return matchCat && matchKw;
     });
@@ -328,8 +327,8 @@
           <div class="pub-body">
             <div class="pub-tags-row">
               <div class="pub-tag-set">
-                <span class="badge-blue">${escapeHtml(pub.category)}</span>
-                ${pub.status ? `<span class="badge-muted">${escapeHtml(pub.status)}</span>` : ''}
+                ${pub.categories.map((category, index) => `<span class="${index === 0 ? 'badge-blue' : 'badge-muted'}">${escapeHtml(category)}</span>`).join('')}
+                ${pub.status && !pub.categories.includes(pub.status) ? `<span class="badge-muted">${escapeHtml(pub.status)}</span>` : ''}
                 ${pub.year ? `<span class="badge-muted font-mono">${escapeHtml(pub.year)}</span>` : ''}
               </div>
               <div class="pub-tag-set">
@@ -343,6 +342,7 @@
               ${pub.abstract ? `<button type="button" data-drawer-toggle="${pub.id}" data-drawer-mode="abstract" class="action-pill apple-spring${activeMode === 'abstract' ? ' active-pill' : ''}">${svg('file-text', 12)}<span>Abstract</span></button>` : ''}
               ${pub.bibtex ? `<button type="button" data-drawer-toggle="${pub.id}" data-drawer-mode="bibtex" class="action-pill apple-spring${activeMode === 'bibtex' ? ' active-pill' : ''}">${svg('quote', 12)}<span>BibTeX</span></button>` : ''}
               ${pub.paperUrl ? `<a href="${escapeHtml(pub.paperUrl)}" target="_blank" rel="noopener noreferrer" class="action-pill apple-spring">${svg('link', 12)}<span>Paper</span></a>` : ''}
+              ${pub.arxivUrl ? `<a href="${escapeHtml(pub.arxivUrl)}" target="_blank" rel="noopener noreferrer" class="action-pill apple-spring">${svg('file-text', 12)}<span>arXiv</span></a>` : ''}
               ${pub.codeUrl ? `<a href="${escapeHtml(pub.codeUrl)}" target="_blank" rel="noopener noreferrer" class="action-pill apple-spring">${svg('github', 12)}<span>Code</span></a>` : ''}
             </div>
           </div>
@@ -377,7 +377,10 @@
   async function loadAllContent() {
     const data = await window.ContentLoader.loadAll();
 
-    safeRender('profile', () => R.renderProfile(data.profile || []), 'profile-root');
+    safeRender('profile', () => {
+      R.renderProfile(data.profile || []);
+      document.querySelectorAll('[data-copy-email]').forEach(btn => btn.addEventListener('click', () => copyText(btn.dataset.copyEmail, 'Email copied')));
+    }, 'profile-root');
     safeRender('news', () => { state.news = R.parseNewsDocs(data.news || []); renderNewsSidebar(); }, 'sidebar-news-list');
     safeRender('about', () => R.renderAbout(data.about || [], (btn, tag) => {
       triggerElasticTagWave(btn);

@@ -266,21 +266,21 @@ html.dark .nav-slider { background: rgba(59, 130, 246, 0.88); }
   .mobile-menu-btn, .mobile-menu { display: none !important; }
   .page-shell { width: min(93vw, 960px); padding: 2rem 0.5rem 3.5rem; }
   .page-layout { flex-direction: row; align-items: flex-start; gap: 1.5rem; }
-  .sidebar { width: 236px; flex-shrink: 0; position: sticky; top: 4.5rem; }
+  .sidebar { width: 250px; flex-shrink: 0; position: sticky; top: 4.5rem; }
 }
 
 /* Standard Desktop (1024px - 1439px) */
 @media (min-width: 1024px) {
   .page-shell { width: min(90vw, 1210px); padding: 2.4rem 0.75rem 4rem; }
   .page-layout { gap: 2.1rem; }
-  .sidebar { width: 266px; top: 4.85rem; }
+  .sidebar { width: 284px; top: 4.85rem; }
 }
 
 /* Wide / 2K / 4K Displays (>=1440px): gently capped at 1270px for optimal reading comfort */
 @media (min-width: 1440px) {
   .page-shell { width: min(84vw, 1270px); }
   .page-layout { gap: 2.35rem; }
-  .sidebar { width: 274px; }
+  .sidebar { width: 292px; }
 }
 
 /* Section Title (Single Clean Enlarged Blue Label) */
@@ -366,18 +366,18 @@ html.dark .nav-slider { background: rgba(59, 130, 246, 0.88); }
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
-  padding: 0.28rem 0.65rem;
+  padding: clamp(0.25rem, 0.4vw, 0.32rem) clamp(0.52rem, 0.75vw, 0.72rem);
   border-radius: 999px;
-  font-size: 0.7rem;
+  font-size: clamp(0.65rem, 0.72vw, 0.74rem);
+  line-height: 1;
+  min-height: clamp(1.72rem, 2.1vw, 1.92rem);
   font-weight: 500;
   border: 1px solid var(--border-subtle);
   background: var(--glass-bg-card);
   color: var(--text-primary);
 }
-.social-pill .icon-svg { color: var(--accent-blue); }
-.social-pill.primary { background: #0f2544; color: #ffffff; border-color: transparent; font-weight: 600; }
-.social-pill.primary .icon-svg { color: #ffffff; }
-html.dark .social-pill.primary { background: #2563eb; }
+.social-pill .icon-svg { color: var(--accent-blue); flex: 0 0 auto; }
+.social-pill > span { display: inline-flex; align-items: center; line-height: 1; }
 
 /* News Sidebar Card */
 .news-card { padding: 1.25rem; }

@@ -1,0 +1,32 @@
+name: Build Content Bundle
+
+on:
+  push:
+    branches: [ main, master ]
+    paths:
+      - 'content/**'
+      - 'scripts/build_content.py'
+      - 'scripts/validate_content.py'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Validate and build zero-latency content bundle
+        run: python3 scripts/build_content.py
+      - name: Commit updated bundle if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet assets/data/bundle.js; then
+            git add assets/data/bundle.js
+            git commit -m "chore: rebuild content bundle"
+            git push
+          fi

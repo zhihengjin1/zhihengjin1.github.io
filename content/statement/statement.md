@@ -5,9 +5,9 @@ I am also interested in integrating **AI agents** into industrial automation, wh
 
 ## Rules
 - if: you are interested in learning control theory,
-  then: watch my lectures on [YouTube ↗](https://www.youtube.com/@zhihengjin1) and [Bilibili ↗](https://www.bilibili.com), or access [Control Theory Slides ↗](https://github.com/zjin73/Control-Theory-Slides).
+  then: watch my lectures on [YouTube ↗](https://www.youtube.com/@zjin73) and [Bilibili ↗](https://space.bilibili.com/352777465), or access [Control Theory Slides ↗](https://github.com/zjin73/Control-Theory-Slides).
 - if: you want to talk about technology,
-  then: find my occasional writings on [HenTalk ↗](https://hentalk.xyz) and [Substack ↗](https://zhihengjin.substack.com).
+  then: find my resources on [HenTalk ↗](https://zjin73.github.io/) and occasional writings on [Substack ↗](https://substack.com/@zjin73).
 - if: you are interested in my master's research on motion planning and trajectory tracking for robotic manipulators,
   then: explore [Motion Planning ↗](https://github.com/zjin73/Motion-Planning).
 - if: you are interested in integrating AI agents with control theory and automation,

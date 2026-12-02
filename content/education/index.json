@@ -1,6 +1,6 @@
 {
   "items": [
-    "content/education/entries/nuaa-master.md",
-    "content/education/entries/sau-bachelor.md"
+    "content/education/items/nuaa-master/index.md",
+    "content/education/items/sau-bachelor/index.md"
   ]
 }

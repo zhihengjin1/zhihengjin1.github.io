@@ -71,11 +71,15 @@ window.Renderers = (function () {
       const pills = items.map(line => {
         const parts = line.replace(/^-\s*/, '').split('|').map(s => s.trim());
         const [label, icon, rawUrl, style, viewer] = parts;
-        const isPrimary = style === 'primary';
+        const isEmail = icon === 'mail' || (rawUrl || '').startsWith('mailto:');
         const isPdfViewer = viewer === 'pdf' || (rawUrl || '').toLowerCase().endsWith('.pdf');
         const href = isPdfViewer ? `cv.html?file=${encodeURIComponent(rawUrl || 'assets/files/cv.pdf')}` : (rawUrl || '#');
         const target = (!isPdfViewer && href.startsWith('http')) ? ' target="_blank" rel="noopener noreferrer"' : '';
-        return `<a href="${escapeHtml(href)}"${target} class="social-pill apple-spring${isPrimary ? ' primary' : ''}">${svg(icon || 'link', 12)}<span>${escapeHtml(label || '')}</span></a>`;
+        if (isEmail) {
+          const email = (rawUrl || '').replace(/^mailto:/i, '').split('?')[0];
+          return `<button type="button" class="social-pill apple-spring" data-copy-email="${escapeHtml(email)}">${svg(icon || 'mail', 12)}<span>${escapeHtml(label || '')}</span></button>`;
+        }
+        return `<a href="${escapeHtml(href)}"${target} class="social-pill apple-spring">${svg(icon || 'link', 12)}<span>${escapeHtml(label || '')}</span></a>`;
       }).join('');
       return `<div class="profile-link-row">${pills}</div>`;
     }).join('');
@@ -160,20 +164,29 @@ window.Renderers = (function () {
       const venueHtml = m.venue_journal
         ? `${escapeHtml(m.venue_prefix || '')} <strong class="pub-journal-bold">${escapeHtml(m.venue_journal)}</strong>`.trim()
         : inlineMd(m.venue_full || '');
+      const status = (m.status || '').trim();
+      const type = (m.type || m.category || '').trim();
+      const acceptedStatuses = ['Accepted', 'In Press', 'Published'];
+      const arxivUrl = (m.arxiv_url || '').trim();
+      const categories = [];
+      if (acceptedStatuses.includes(status) && ['Journal', 'Conference'].includes(type)) categories.push(type);
+      if (status === 'Submitted') categories.push('Submitted');
+      if (arxivUrl) categories.push('Preprint');
       return {
         id: m.id || `pub-${idx + 1}`,
         title: m.title || '',
         authorsHtml: (m.authors || '').replace(/\*\*([^*]+)\*\*/g, '<span class="author-self">$1</span>'),
         venueShort: m.venue_short || '',
         venueHtml,
-        category: m.category || 'Journal',
-        status: m.status || '',
-        submitted: String(m.submitted).toLowerCase() === 'true',
+        type,
+        categories,
+        status,
         year: m.year || '',
         keywords,
         diagram: m.diagram || 'generic',
         image: m.image || '',
         paperUrl: m.paper_url || '',
+        arxivUrl,
         codeUrl: m.code_url || '',
         abstract: (sections.Abstract || m.abstract || '').trim(),
         bibtex: extractCodeBlock(sections.BibTeX || body)

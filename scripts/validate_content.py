@@ -1,73 +1,53 @@
 #!/usr/bin/env python3
-"""Validate all content/<module>/index.json manifests, linked UTF-8 .md files, and local image/figure paths."""
-import json
-import os
-import re
-import sys
-
+"""Validate manifests, Markdown metadata, enums, and local assets."""
+import json, os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-MODULES = [
-    "profile", "news", "about", "statement", "publications",
-    "opensource", "skills", "talks", "teaching", "service",
-    "education", "experience"
-]
+MODULES = ["profile", "news", "about", "statement", "publications", "opensource", "skills", "talks", "teaching", "service", "education", "experience"]
+PUB_TYPES = {"Journal", "Conference"}
+PUB_STATUSES = {"Submitted", "Under Review", "Major Revision", "Minor Revision", "Accepted", "In Press", "Published"}
+errors, seen_ids = [], set()
 
-errors = []
-total_md = 0
-total_img = 0
+def frontmatter(text):
+    parts = re.split(r"(?m)^---\s*$", text.strip(), maxsplit=2)
+    meta = {}
+    if len(parts) >= 3:
+        for line in parts[1].splitlines():
+            if ":" in line:
+                key, value = line.split(":", 1); meta[key.strip()] = value.strip()
+    return meta
 
-for mod in MODULES:
-    mod_dir = os.path.join(ROOT, "content", mod)
-    manifest_path = os.path.join(mod_dir, "index.json")
-    example_path = os.path.join(mod_dir, "example.md")
-
-    if not os.path.isfile(manifest_path):
-        errors.append(f"Missing manifest: content/{mod}/index.json")
-        continue
-    if not os.path.isfile(example_path):
-        errors.append(f"Missing template: content/{mod}/example.md")
-
-    try:
-        manifest = json.loads(open(manifest_path, "r", encoding="utf-8").read())
-    except Exception as exc:
-        errors.append(f"Invalid JSON in content/{mod}/index.json: {exc}")
-        continue
-
-    items = manifest.get("items")
-    if not isinstance(items, list):
-        errors.append(f"content/{mod}/index.json must contain an 'items' array")
-        continue
-
-    for rel in items:
-        md_full = os.path.join(ROOT, rel)
-        if not os.path.isfile(md_full):
-            errors.append(f"Broken link in content/{mod}/index.json -> {rel} does not exist")
-            continue
-        try:
-            text = open(md_full, "r", encoding="utf-8").read()
-        except UnicodeDecodeError as exc:
-            errors.append(f"UTF-8 encoding error in {rel}: {exc}")
-            continue
-        if "\ufffd" in text:
-            errors.append(f"Replacement character (mojibake) detected in {rel}")
-
-        # Verify local image / avatar / logo paths exist
+for module in MODULES:
+    base = os.path.join(ROOT, "content", module)
+    manifest_path = os.path.join(base, "index.json")
+    if not os.path.isfile(os.path.join(base, "example.md")): errors.append(f"content/{module}: missing example.md")
+    try: manifest = json.load(open(manifest_path, encoding="utf-8"))
+    except Exception as exc: errors.append(f"content/{module}/index.json: {exc}"); continue
+    if set(manifest) != {"items"} or not isinstance(manifest.get("items"), list):
+        errors.append(f"content/{module}/index.json must contain only one 'items' array"); continue
+    for rel in manifest["items"]:
+        if not isinstance(rel, str) or not rel.startswith(f"content/{module}/") or ".." in rel:
+            errors.append(f"content/{module}/index.json: unsafe path: {rel}"); continue
+        full = os.path.join(ROOT, rel)
+        if not os.path.isfile(full): errors.append(f"content/{module}/index.json: missing file: {rel}"); continue
+        try: text = open(full, encoding="utf-8").read()
+        except UnicodeDecodeError as exc: errors.append(f"{rel}: not UTF-8 ({exc})"); continue
+        meta = frontmatter(text)
         for key in ("image", "avatar", "logo"):
-            m = re.search(rf"(?m)^{key}:[ \t]*([^\r\n]+)$", text)
-            if m:
-                val = m.group(1).strip()
-                if val and not val.startswith(("http://", "https://", "data:")):
-                    img_full = os.path.join(ROOT, val)
-                    if not os.path.isfile(img_full):
-                        errors.append(f"Missing local image in {rel} ({key}: {val})")
-                    else:
-                        total_img += 1
-        total_md += 1
+            val = meta.get(key, "")
+            if val and not val.startswith(("http://", "https://", "data:")) and not os.path.isfile(os.path.join(ROOT, val)):
+                errors.append(f"{rel}: missing {key}: {val}")
+        if module == "publications":
+            for key in ("id", "title", "authors", "type", "status", "year"):
+                if not meta.get(key): errors.append(f"{rel}: missing '{key}'")
+            if meta.get("id") in seen_ids: errors.append(f"{rel}: duplicate id '{meta.get('id')}'")
+            seen_ids.add(meta.get("id"))
+            if meta.get("type") not in PUB_TYPES: errors.append(f"{rel}: type must be Journal or Conference")
+            if meta.get("status") not in PUB_STATUSES: errors.append(f"{rel}: unsupported status '{meta.get('status')}'")
+            arxiv = meta.get("arxiv_url", "")
+            if arxiv and not re.match(r"^https://(www\.)?arxiv\.org/(abs|pdf)/", arxiv): errors.append(f"{rel}: invalid arxiv_url")
 
 if errors:
-    print("VALIDATION FAILED:")
-    for e in errors:
-        print("  -", e)
+    print("VALIDATION FAILED")
+    for error in errors: print(" -", error)
     sys.exit(1)
-
-print(f"ALL {len(MODULES)} MODULE MANIFESTS, {total_md} UTF-8 MARKDOWN FILES & {total_img} LOCAL FIGURES PASSED.")
+print(f"VALIDATION PASSED: {len(MODULES)} modules; {len(seen_ids)} publications.")

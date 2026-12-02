@@ -10,6 +10,6 @@ footer_copyright: © 2026 Zhiheng Jin · Built on GitHub Pages
 ---
 
 ## Row 1
-- Email | mail | mailto:your-email@nuaa.edu.cn
+- Email | mail | mailto:zjin73@nuaa.edu.cn
 - GitHub | github | https://github.com/zhihengjin1
-- CV | file-text | assets/files/cv.pdf | primary | pdf
+- CV | file-text | assets/files/cv.pdf | default | pdf

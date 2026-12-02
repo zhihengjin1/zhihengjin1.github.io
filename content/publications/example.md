@@ -5,14 +5,14 @@ authors: **Zhiheng Jin**, Coauthor Name
 venue_short: ICRA 2027
 venue_prefix: Accepted to
 venue_journal: IEEE International Conference on Robotics and Automation (ICRA)
-category: Conference
+type: Conference
 status: Accepted
-submitted: false
 year: 2027
 keywords: Robot, Motion Planning
 diagram: generic
-image: content/publications/figures/example-figure.svg
+image: content/publications/items/example-paper/media/figure.svg
 paper_url:
+arxiv_url:
 code_url:
 ---
 

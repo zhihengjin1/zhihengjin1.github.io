@@ -1,6 +1,6 @@
 {
   "items": [
-    "content/experience/entries/jitri-intern.md",
-    "content/experience/entries/lgari-intern.md"
+    "content/experience/items/jitri-intern/index.md",
+    "content/experience/items/lgari-intern/index.md"
   ]
 }
