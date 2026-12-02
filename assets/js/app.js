@@ -180,8 +180,8 @@
     options.innerHTML = getKeywords().map((kw, idx) => {
       const cnt = kw === 'All' ? state.publications.length : state.publications.filter(p => p.keywords.includes(kw)).length;
       return `<button type="button" data-kw="${escapeHtml(kw)}" class="kw-chip${state.pubKeyword === kw ? ' active' : ''}" style="--ci:${idx}">
-        <span>${kw === 'All' ? 'All' : escapeHtml(kw)}</span>
-        <span class="font-mono" style="font-size:0.66rem;opacity:0.75">(${cnt})</span>
+        <span>${kw === 'All' ? 'All Keywords' : escapeHtml(kw)}</span>
+        <span class="kw-chip-cnt">${cnt}</span>
       </button>`;
     }).join('');
     options.querySelectorAll('[data-kw]').forEach(btn => {
@@ -195,7 +195,7 @@
     });
   }
 
-  // Exact-box spring morphing (measures real collapsed/expanded pixel size -> silky iOS Dynamic Island)
+  // Pure container-spring Dynamic Island (exact pixel bounds -> natural swell & settle with zero text distortion)
   function syncKeywordIslandState() {
     const toggle = document.getElementById('kw-toggle');
     const island = document.getElementById('kw-island');
@@ -214,18 +214,21 @@
       chip.classList.toggle('active', chip.getAttribute('data-kw') === state.pubKeyword);
     });
 
-    const collapsedW = Math.max(114, Math.ceil(bar.scrollWidth) + 26);
+    bar.style.minWidth = '0';
+    const collapsedW = Math.max(106, Math.ceil(bar.getBoundingClientRect().width) + 2);
+    bar.style.minWidth = '100%';
+
     if (state.kwOpen) {
-      const listW = Math.ceil(expand.scrollWidth) + 28;
-      const targetW = Math.max(collapsedW, listW, 176);
-      const targetH = 34 + Math.ceil(expand.scrollHeight) + 6;
+      const listW = Math.ceil(expand.scrollWidth) + 2;
+      const targetW = Math.max(collapsedW, listW, 184);
+      const targetH = 36 + Math.ceil(expand.scrollHeight);
       island.style.width = `${targetW}px`;
       island.style.height = `${targetH}px`;
       island.classList.add('open');
     } else {
       island.classList.remove('open');
       island.style.width = `${collapsedW}px`;
-      island.style.height = '34px';
+      island.style.height = '36px';
     }
   }
 
