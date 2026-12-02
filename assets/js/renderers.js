@@ -1,0 +1,282 @@
+window.Renderers = (function () {
+  const { svg } = window.Icons;
+  const { stripComments, escapeHtml, inlineMd, parseFrontmatterBlock, parseMultiEntries, parseHeadingSections, extractCodeBlock } = window.MdParser;
+
+  function monogramSvg(initials) {
+    return `<svg viewBox="0 0 120 120" width="100%" height="100%" role="img" aria-label="${escapeHtml(initials)}">
+      <defs><linearGradient id="avGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0f2544"/><stop offset="100%" stop-color="#1d63dc"/></linearGradient></defs>
+      <rect width="120" height="120" fill="url(#avGrad)"/>
+      <circle cx="60" cy="60" r="44" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="1.2" stroke-dasharray="4 4"/>
+      <ellipse cx="60" cy="60" rx="42" ry="17" fill="none" stroke="rgba(147,197,253,0.42)" stroke-width="1.2" transform="rotate(-24 60 60)"/>
+      <circle cx="94" cy="44" r="3" fill="#93c5fd"/>
+      <text x="60" y="69" text-anchor="middle" fill="#ffffff" font-family="Lora, Georgia, serif" font-size="36" font-weight="700">${escapeHtml(initials)}</text>
+    </svg>`;
+  }
+
+  function paperDiagramSvg(type) {
+    if (type === 'diffusion-arms') {
+      return `<svg viewBox="0 0 260 155" width="100%" height="100%" style="display:block">
+        <rect width="260" height="155" fill="rgba(15,37,68,0.03)"/>
+        <g stroke="#94a3b8" stroke-opacity="0.18" stroke-width="0.7">
+          <line x1="0" y1="38" x2="260" y2="38"/><line x1="0" y1="77" x2="260" y2="77"/><line x1="0" y1="116" x2="260" y2="116"/>
+          <line x1="65" y1="0" x2="65" y2="155"/><line x1="130" y1="0" x2="130" y2="155"/><line x1="195" y1="0" x2="195" y2="155"/>
+        </g>
+        <circle cx="132" cy="78" r="18" fill="#1d63dc" fill-opacity="0.10" stroke="#1d63dc" stroke-dasharray="3 3" stroke-width="1.2"/>
+        <path d="M 32 122 C 75 95, 95 40, 140 46 C 175 51, 198 42, 228 34" fill="none" stroke="#60a5fa" stroke-opacity="0.45" stroke-width="1.4" stroke-dasharray="3 2"/>
+        <path d="M 32 122 C 80 120, 110 112, 155 104 C 188 98, 208 62, 228 34" fill="none" stroke="#60a5fa" stroke-opacity="0.45" stroke-width="1.4" stroke-dasharray="3 2"/>
+        <path d="M 32 122 C 78 86, 102 44, 144 48 C 180 52, 202 44, 228 34" fill="none" stroke="#1d63dc" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M 36 36 C 85 45, 95 106, 145 112 C 185 117, 204 108, 226 118" fill="none" stroke="#0f2544" stroke-width="2.2" stroke-linecap="round"/>
+        <circle cx="32" cy="122" r="4.5" fill="#1d63dc"/><circle cx="228" cy="34" r="4.5" fill="#1d63dc"/>
+        <circle cx="36" cy="36" r="4.5" fill="#0f2544"/><circle cx="226" cy="118" r="4.5" fill="#0f2544"/>
+        <text x="14" y="144" fill="#64748b" font-family="JetBrains Mono, monospace" font-size="8.5">DIFFUSION + FLOW MATCHING</text>
+      </svg>`;
+    }
+    if (type === 'payload-mpc') {
+      return `<svg viewBox="0 0 260 155" width="100%" height="100%" style="display:block">
+        <rect width="260" height="155" fill="rgba(15,37,68,0.03)"/>
+        <rect x="22" y="54" width="62" height="36" rx="8" fill="#ffffff" fill-opacity="0.92" stroke="#1d63dc" stroke-width="1.4"/>
+        <text x="53" y="70" text-anchor="middle" fill="#0f2544" font-family="Inter, sans-serif" font-size="8.5" font-weight="700">Diffusion</text>
+        <text x="53" y="81" text-anchor="middle" fill="#475467" font-family="Inter, sans-serif" font-size="7.5">Prior Init</text>
+        <rect x="102" y="54" width="60" height="36" rx="8" fill="#0f2544" stroke="#0f2544" stroke-width="1.4"/>
+        <text x="132" y="70" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="8.5" font-weight="700">Payload</text>
+        <text x="132" y="81" text-anchor="middle" fill="#93c5fd" font-family="Inter, sans-serif" font-size="7.5">Identifier</text>
+        <rect x="180" y="54" width="58" height="36" rx="8" fill="#ffffff" fill-opacity="0.92" stroke="#1d63dc" stroke-width="1.4"/>
+        <text x="209" y="70" text-anchor="middle" fill="#0f2544" font-family="Inter, sans-serif" font-size="8.5" font-weight="700">MPC</text>
+        <text x="209" y="81" text-anchor="middle" fill="#475467" font-family="Inter, sans-serif" font-size="7.5">Controller</text>
+        <path d="M 84 72 L 100 72" stroke="#1d63dc" stroke-width="1.8" fill="none"/><polygon points="98,68 103,72 98,76" fill="#1d63dc"/>
+        <path d="M 162 72 L 178 72" stroke="#1d63dc" stroke-width="1.8" fill="none"/><polygon points="176,68 181,72 176,76" fill="#1d63dc"/>
+        <path d="M 209 90 L 209 118 L 132 118 L 132 94" stroke="#60a5fa" stroke-width="1.5" stroke-dasharray="4 3" fill="none"/>
+        <polygon points="128,96 132,91 136,96" fill="#60a5fa"/>
+        <text x="14" y="144" fill="#64748b" font-family="JetBrains Mono, monospace" font-size="8.5">PAYLOAD ID · PREDICTIVE CONTROL</text>
+      </svg>`;
+    }
+    return `<svg viewBox="0 0 260 155" width="100%" height="100%" style="display:block">
+      <rect width="260" height="155" fill="rgba(15,37,68,0.04)"/>
+      <circle cx="130" cy="77" r="34" fill="none" stroke="#1d63dc" stroke-opacity="0.35" stroke-dasharray="4 4" stroke-width="1.4"/>
+      <text x="130" y="81" text-anchor="middle" fill="#64748b" font-family="JetBrains Mono, monospace" font-size="9">RESEARCH FIGURE</text>
+    </svg>`;
+  }
+
+  function renderProfile(raw) {
+    const { meta, body } = parseFrontmatterBlock(stripComments(raw));
+    const sections = parseHeadingSections(body);
+    const initials = meta.avatar_initials || 'ZJ';
+    const avatarHtml = meta.avatar
+      ? `<img src="${escapeHtml(meta.avatar)}" alt="${escapeHtml(meta.name_en || '')}" onerror="this.style.display='none';this.nextElementSibling.style.display='block';"><div style="display:none;width:100%;height:100%">${monogramSvg(initials)}</div>`
+      : monogramSvg(initials);
+
+    const rowsHtml = Object.values(sections).map(block => {
+      const items = block.split(/\r?\n/).map(l => l.trim()).filter(l => l.startsWith('-'));
+      const pills = items.map(line => {
+        const parts = line.replace(/^-\s*/, '').split('|').map(s => s.trim());
+        const [label, icon, url, style] = parts;
+        const isPrimary = style === 'primary';
+        const target = (url || '').startsWith('http') ? ' target="_blank" rel="noopener noreferrer"' : '';
+        return `<a href="${escapeHtml(url || '#')}"${target} class="social-pill apple-spring${isPrimary ? ' primary' : ''}">${svg(icon || 'link', 12)}<span>${escapeHtml(label || '')}</span></a>`;
+      }).join('');
+      return `<div class="profile-link-row">${pills}</div>`;
+    }).join('');
+
+    document.getElementById('profile-root').innerHTML = `
+      <div class="avatar-frame apple-spring"><div class="avatar-inner">${avatarHtml}</div></div>
+      <h1 class="profile-name">
+        <span>${escapeHtml(meta.name_en || '')}</span>
+        ${meta.name_zh ? `<span class="profile-name-zh">${escapeHtml(meta.name_zh)}</span>` : ''}
+      </h1>
+      <div class="profile-meta">
+        ${meta.role ? `<p class="profile-role">${escapeHtml(meta.role)}</p>` : ''}
+        ${meta.major ? `<p class="profile-major">${escapeHtml(meta.major)}</p>` : ''}
+        ${meta.affiliation ? `<p class="profile-affil">${escapeHtml(meta.affiliation)}</p>` : ''}
+      </div>
+      <div class="profile-links">${rowsHtml}</div>
+    `;
+    if (meta.footer_copyright) {
+      document.getElementById('footer-copy').textContent = meta.footer_copyright;
+    }
+  }
+
+  function parseNews(raw) {
+    const sections = parseHeadingSections(raw);
+    return Object.entries(sections).map(([heading, detail], idx) => {
+      const parts = heading.split('|').map(s => s.trim());
+      return {
+        id: `news-${idx + 1}`,
+        date: parts[0] || '',
+        tag: parts[1] || 'Update',
+        title: parts.slice(2).join(' | ') || parts[0] || '',
+        detail: detail || ''
+      };
+    });
+  }
+
+  function renderAbout(raw, onTagClick) {
+    const sections = parseHeadingSections(raw);
+    const bioParas = (sections.Bio || '').split(/\r?\n\s*\r?\n/).filter(Boolean)
+      .map(p => `<p>${inlineMd(p.trim())}</p>`).join('');
+    const interests = (sections.Interests || '').split(/\r?\n/)
+      .map(l => l.trim()).filter(l => l.startsWith('-'))
+      .map((l, i) => {
+        const tag = l.replace(/^-\s*/, '').trim();
+        return `<button type="button" class="research-tag elastic-tag interest-pill" style="--i:${i}" data-tag="${escapeHtml(tag)}">${escapeHtml(tag)}</button>`;
+      }).join('');
+
+    const root = document.getElementById('about-root');
+    root.innerHTML = `<div class="prose-stack">${bioParas}</div><div class="tag-group" style="margin-top:1.15rem">${interests}</div>`;
+    root.querySelectorAll('.research-tag').forEach(btn => {
+      btn.addEventListener('click', () => onTagClick(btn, btn.getAttribute('data-tag')));
+    });
+  }
+
+  function renderStatement(raw) {
+    const sections = parseHeadingSections(raw);
+    const introHtml = (sections.Intro || '').split(/\r?\n\s*\r?\n/).filter(Boolean)
+      .map(p => `<p>${inlineMd(p.trim())}</p>`).join('');
+
+    const ruleBlocks = (sections.Rules || '').split(/(?=^-\s*if:)/m).map(s => s.trim()).filter(Boolean);
+    const rulesHtml = ruleBlocks.map(blk => {
+      const ifM = blk.match(/^-\s*if:\s*(.+)$/m);
+      const thenM = blk.match(/^\s*then:\s*(.+)$/m);
+      if (!ifM || !thenM) return '';
+      return `<div class="statement-rule"><span class="code-kw">&gt;&gt; if</span><div>${inlineMd(ifM[1].trim())} <span class="code-kw">then</span> ${inlineMd(thenM[1].trim())}</div></div>`;
+    }).join('');
+
+    const closingHtml = sections.Closing ? `<p class="statement-closing">${inlineMd(sections.Closing)}</p>` : '';
+    document.getElementById('statement-root').innerHTML = `
+      <div class="prose-stack">${introHtml}</div>
+      ${rulesHtml ? `<div class="statement-box">${rulesHtml}</div>` : ''}
+      ${closingHtml}
+    `;
+  }
+
+  function parsePublications(raw) {
+    return parseMultiEntries(raw).map((entry, idx) => {
+      const m = entry.meta;
+      const keywords = (m.keywords || '').split(',').map(s => s.trim()).filter(Boolean);
+      return {
+        id: m.id || `pub-${idx + 1}`,
+        title: m.title || '',
+        authorsHtml: (m.authors || '').replace(/\*\*([^*]+)\*\*/g, '<span class="author-self">$1</span>'),
+        venueShort: m.venue_short || '',
+        venueFull: m.venue_full || '',
+        category: m.category || 'Journal',
+        status: m.status || '',
+        submitted: String(m.submitted).toLowerCase() === 'true',
+        year: m.year || '',
+        keywords,
+        diagram: m.diagram || 'generic',
+        image: m.image || '',
+        paperUrl: m.paper_url || '',
+        codeUrl: m.code_url || '',
+        bibtex: extractCodeBlock(entry.body)
+      };
+    });
+  }
+
+  function renderOpenSource(raw) {
+    const entries = parseMultiEntries(raw);
+    const root = document.getElementById('opensource-root');
+    if (!entries.length) {
+      root.innerHTML = `<div class="liquid-card empty-card">Open-source projects will appear here.</div>`;
+      return;
+    }
+    root.innerHTML = `<div class="list-stack">${entries.map((e, i) => {
+      const m = e.meta;
+      const url = m.url || '#';
+      const target = url.startsWith('http') ? ' target="_blank" rel="noopener noreferrer"' : '';
+      return `<a href="${escapeHtml(url)}"${target} class="list-row row-split">
+        <div style="min-width:0">
+          <div class="os-head">
+            <h3 class="os-title">${escapeHtml(m.title || '')}</h3>
+            ${m.badge ? `<span class="elastic-tag badge-blue" style="--i:${i}">${escapeHtml(m.badge)}</span>` : ''}
+            ${m.meta ? `<span class="count-mono" style="font-size:0.69rem">${escapeHtml(m.meta)}</span>` : ''}
+          </div>
+          <p class="os-desc">${inlineMd(e.body)}</p>
+        </div>
+        <span class="os-action"><span>${escapeHtml(m.action || 'View')}</span>${svg('arrow-up-right', 13)}</span>
+      </a>`;
+    }).join('')}</div>`;
+  }
+
+  function renderSkills(raw, onSkillClick) {
+    const sections = parseHeadingSections(raw);
+    const root = document.getElementById('skills-root');
+    const rows = Object.entries(sections).map(([cat, body], rowIdx) => {
+      const items = body.split(/\r?\n/).map(l => l.trim()).filter(l => l.startsWith('-'))
+        .map((l, i) => `<button type="button" class="skill-tag elastic-tag skill-pill" style="--i:${rowIdx + i}">${escapeHtml(l.replace(/^-\s*/, '').trim())}</button>`)
+        .join('');
+      return `<div class="list-row skill-row"><div class="skill-cat">${escapeHtml(cat)}</div><div class="tag-group" style="flex:1">${items}</div></div>`;
+    }).join('');
+    root.innerHTML = `<div class="list-stack">${rows}</div>`;
+    root.querySelectorAll('.skill-tag').forEach(btn => {
+      btn.addEventListener('click', () => onSkillClick(btn));
+    });
+  }
+
+  function renderSimpleEntries(raw, rootId, countId, emptyMsg, isTalk) {
+    const entries = parseMultiEntries(raw);
+    const countEl = document.getElementById(countId);
+    if (countEl) countEl.textContent = `(${entries.length})`;
+    const root = document.getElementById(rootId);
+    if (!entries.length) {
+      root.innerHTML = `<div class="liquid-card empty-card">${escapeHtml(emptyMsg)}</div>`;
+      return;
+    }
+    root.innerHTML = `<div class="card-stack">${entries.map(e => {
+      const m = e.meta;
+      const hi = String(m.highlight).toLowerCase() === 'true';
+      const title = isTalk ? m.title : m.role;
+      const period = isTalk ? m.date : m.period;
+      return `<div class="liquid-card apple-spring entry-card">
+        <div class="entry-head">
+          <h3 class="entry-title">${escapeHtml(title || '')}</h3>
+          ${period ? `<span class="period-pill${hi ? ' highlight' : ''}">${escapeHtml(period)}</span>` : ''}
+        </div>
+        ${isTalk && m.venue ? `<p class="entry-sub">${escapeHtml(m.venue)}</p>` : ''}
+        ${e.body ? `<p class="entry-desc">${inlineMd(e.body)}</p>` : ''}
+      </div>`;
+    }).join('')}</div>`;
+  }
+
+  function renderTimelineCards(raw, rootId, isEdu) {
+    const entries = parseMultiEntries(raw);
+    const root = document.getElementById(rootId);
+    root.innerHTML = `<div class="card-stack">${entries.map(e => {
+      const m = e.meta;
+      const hi = String(m.highlight).toLowerCase() === 'true';
+      const abbr = escapeHtml(m.fallback_abbr || 'ORG');
+      const sub = m.fallback_sub ? `<span class="emblem-sub">${escapeHtml(m.fallback_sub)}</span>` : '';
+      const emblem = m.logo
+        ? `<img src="${escapeHtml(m.logo)}" alt="${abbr}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div class="emblem-fallback" style="display:none"><span>${abbr}</span>${sub}</div>`
+        : `<div class="emblem-fallback"><span>${abbr}</span>${sub}</div>`;
+      const subtitle = isEdu ? m.degree : m.role;
+      const detailParts = [m.location, e.body].filter(Boolean).map(p => inlineMd(p)).join(' · ');
+
+      return `<div class="liquid-card apple-spring entry-card">
+        <div class="entry-card-row">
+          <div class="emblem-box">${emblem}</div>
+          <div style="flex:1;min-width:0">
+            <div class="entry-head">
+              <h3 class="entry-title">${escapeHtml(m.institution || '')}</h3>
+              ${m.period ? `<span class="period-pill${hi ? ' highlight' : ''}">${escapeHtml(m.period)}</span>` : ''}
+            </div>
+            ${subtitle ? `<p class="entry-sub">${escapeHtml(subtitle)}</p>` : ''}
+            ${detailParts ? `<p class="entry-desc">${detailParts}</p>` : ''}
+          </div>
+        </div>
+      </div>`;
+    }).join('')}</div>`;
+  }
+
+  return {
+    paperDiagramSvg,
+    renderProfile,
+    parseNews,
+    renderAbout,
+    renderStatement,
+    parsePublications,
+    renderOpenSource,
+    renderSkills,
+    renderSimpleEntries,
+    renderTimelineCards
+  };
+})();

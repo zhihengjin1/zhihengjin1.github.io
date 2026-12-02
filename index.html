@@ -1,114 +1,208 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="color-scheme" content="light dark">
-  <title>Zhiheng Jin</title>
-  <link rel="stylesheet" href="assets/site.css?v=20261202-19">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zhiheng Jin 靳志衡 — Academic Homepage</title>
+  <meta name="description" content="Academic homepage of Zhiheng Jin (靳志衡), Control Science and Engineering at NUAA." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Lora:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('zj-theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body>
-  <button id="theme-toggle" class="round-button floating-theme" type="button" aria-label="Toggle color scheme">◐</button>
+  <canvas id="constellation-canvas" aria-hidden="true"></canvas>
 
-  <aside class="workspace-toc" aria-label="Page sections">
-    <span class="toc-liquid" aria-hidden="true"></span>
-    <button class="toc-item active" type="button" data-toc-target="about-section">About</button>
-    <button class="toc-item" type="button" data-toc-target="publications-heading">Publications</button>
-    <button class="toc-item" type="button" data-toc-target="talks-heading">Talks</button>
-    <button class="toc-item" type="button" data-toc-target="teaching-heading">Teaching</button>
-    <button class="toc-item" type="button" data-toc-target="service-heading">Service</button>
-    <button class="toc-item" type="button" data-toc-target="before-section">Before</button>
-  </aside>
+  <!-- Centered Slim Floating Liquid Glass Capsule Navbar (No Name; Dark Toggle on Right) -->
+  <header class="site-header">
+    <div class="header-inner">
+      <nav id="desktop-nav" aria-label="Primary" class="liquid-dock desktop-nav">
+        <div id="nav-slider" class="nav-slider"></div>
+        <a href="#about" class="nav-pill active" data-section="about">About</a>
+        <a href="#statement" class="nav-pill" data-section="statement">Statement</a>
+        <a href="#publications" class="nav-pill" data-section="publications">Publications</a>
+        <a href="#opensource" class="nav-pill" data-section="opensource">Open Source</a>
+        <a href="#skills" class="nav-pill" data-section="skills">Skills</a>
+        <a href="#talks" class="nav-pill" data-section="talks">Talks</a>
+        <a href="#teaching" class="nav-pill" data-section="teaching">Teaching</a>
+        <a href="#service" class="nav-pill" data-section="service">Service</a>
+        <a href="#education" class="nav-pill" data-section="education">Education</a>
+        <a href="#experience" class="nav-pill" data-section="experience">Experience</a>
+      </nav>
 
-  <main class="shell">
-    <div id="site-layout" class="page-view single-page">
-      <aside class="news-rail glass-panel" aria-labelledby="news-heading">
-        <div class="rail-heading">
-          <p class="eyebrow">Updates</p>
-          <h2 id="news-heading">News</h2>
-        </div>
-        <div id="news-list" class="news-list" aria-live="polite"></div>
-      </aside>
+      <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" class="liquid-dock apple-spring mobile-menu-btn">
+        <span id="mobile-menu-icon"></span>
+        <span>Menu</span>
+      </button>
 
-      <div class="about-column">
-        <article id="about-section" class="profile-panel glass-panel">
-          <div class="profile-copy">
-            <p class="eyebrow">About</p>
-            <h1><span id="profile-name">Zhiheng Jin</span><span id="profile-name-zh" class="name-zh">靳志衡</span></h1>
-            <p id="profile-role" class="profile-role"></p>
-            <p id="profile-affiliation" class="profile-affiliation"></p>
-            <div id="profile-bio" class="profile-bio"></div>
-            <div id="interest-list" class="chip-list"></div>
-          </div>
-          <div class="portrait-stack">
-            <div class="portrait-wrap">
-              <img id="profile-avatar" src="assets/avatar.JPG" alt="Zhiheng Jin">
-            </div>
-            <div id="profile-links" class="action-list portrait-links"></div>
-          </div>
-        </article>
-
-        <section class="detail-card glass-panel statement-card" aria-labelledby="statement-heading">
-          <p class="eyebrow">Perspective</p>
-          <h2 id="statement-heading">Statement</h2>
-          <div id="statement-content" class="statement-content"></div>
-        </section>
-
-        <div id="workspace-page" class="workspace-embedded">
-          <header class="workspace-hero">
-            <p class="eyebrow">Selected work</p>
-            <h1>Workspace</h1>
-            <p>Publications, talks, teaching, and academic service.</p>
-          </header>
-
-          <section class="workspace-section" aria-labelledby="publications-heading">
-            <div class="section-heading"><div><p class="eyebrow">Research</p><h2 id="publications-heading">Publications</h2></div></div>
-            <div id="publication-toolbar" class="publication-toolbar"></div>
-            <div id="publication-list" class="stack-list"></div>
-          </section>
-
-          <section class="workspace-section" aria-labelledby="talks-heading">
-            <div class="section-heading"><div><p class="eyebrow">Sharing</p><h2 id="talks-heading">Talks</h2></div></div>
-            <div id="talk-list" class="stack-list"></div>
-          </section>
-
-          <section class="workspace-section" aria-labelledby="teaching-heading">
-            <div class="section-heading"><div><p class="eyebrow">Learning</p><h2 id="teaching-heading">Teaching</h2></div></div>
-            <div id="teaching-list" class="stack-list"></div>
-          </section>
-
-          <section class="workspace-section" aria-labelledby="service-heading">
-            <div class="section-heading"><div><p class="eyebrow">Community</p><h2 id="service-heading">Service</h2></div></div>
-            <div id="service-list" class="stack-list"></div>
-          </section>
-        </div>
-
-        <div id="before-section" class="about-details">
-          <section class="detail-card glass-panel" aria-labelledby="education-heading">
-            <p class="eyebrow">Background</p>
-            <h2 id="education-heading">Education</h2>
-            <div id="education-list" class="timeline"></div>
-          </section>
-          <section class="detail-card glass-panel" aria-labelledby="experience-heading">
-            <p class="eyebrow">Practice</p>
-            <h2 id="experience-heading">Experience</h2>
-            <div id="experience-list" class="timeline"></div>
-          </section>
-        </div>
+      <div class="theme-toggle-wrap">
+        <button id="theme-toggle" type="button" aria-label="Toggle Light/Dark Theme" class="liquid-dock apple-spring theme-toggle-btn"></button>
       </div>
     </div>
-  </main>
 
-  <footer class="site-footer"><div class="shell"><span>© 2026 Zhiheng Jin</span><span>Built on GitHub Pages</span></div></footer>
+    <div id="mobile-menu" class="mobile-menu liquid-glass hidden">
+      <div class="mobile-menu-grid">
+        <a href="#about" class="mobile-nav-link nav-pill">About</a>
+        <a href="#statement" class="mobile-nav-link nav-pill">Statement</a>
+        <a href="#publications" class="mobile-nav-link nav-pill">Publications</a>
+        <a href="#opensource" class="mobile-nav-link nav-pill">Open Source</a>
+        <a href="#skills" class="mobile-nav-link nav-pill">Skills</a>
+        <a href="#talks" class="mobile-nav-link nav-pill">Talks</a>
+        <a href="#teaching" class="mobile-nav-link nav-pill">Teaching</a>
+        <a href="#service" class="mobile-nav-link nav-pill">Service</a>
+        <a href="#education" class="mobile-nav-link nav-pill">Education</a>
+        <a href="#experience" class="mobile-nav-link nav-pill">Experience</a>
+      </div>
+    </div>
+  </header>
 
-  <div id="article-modal" class="modal" hidden>
-    <button class="modal-backdrop" type="button" data-close-modal aria-label="Close article"></button>
-    <article class="article-sheet" role="dialog" aria-modal="true" aria-labelledby="article-title">
-      <header class="article-header"><div><p id="article-date" class="eyebrow"></p><h2 id="article-title"></h2></div><button class="round-button" type="button" data-close-modal aria-label="Close article">×</button></header>
-      <div id="article-body" class="markdown-body"></div>
-    </article>
+  <!-- Asymmetric 2-Column Layout (Desktop & Tablet) / Vertical Stacked Modules (Mobile) -->
+  <div class="page-shell">
+    <div class="page-layout">
+      <aside class="sidebar">
+        <div id="profile-root" class="liquid-glass profile-card"></div>
+
+        <div class="liquid-glass news-card">
+          <div class="news-card-head">
+            <h2 class="section-title">News</h2>
+            <button type="button" id="open-news-btn" class="apple-spring timeline-open-btn">
+              <span>Timeline</span>
+              <span id="news-expand-icon"></span>
+            </button>
+          </div>
+          <div id="sidebar-news-list" class="sidebar-news-list"></div>
+        </div>
+      </aside>
+
+      <main class="main-column">
+        <section id="about" class="liquid-glass content-section reveal-section visible">
+          <h2 class="section-title mb-4">About</h2>
+          <div id="about-root"></div>
+        </section>
+
+        <section id="statement" class="liquid-glass content-section reveal-section">
+          <h2 class="section-title mb-4">Statement</h2>
+          <div id="statement-root"></div>
+        </section>
+
+        <section id="publications" class="liquid-glass content-section reveal-section">
+          <div class="pub-header-row">
+            <h2 class="section-title">Publications</h2>
+            <div class="pub-header-right">
+              <span id="pub-count" class="pub-count-label"></span>
+              <div id="keyword-dropdown" class="kw-island-anchor">
+                <div id="kw-island" class="kw-island">
+                  <div class="kw-island-bar">
+                    <button type="button" id="kw-toggle" aria-expanded="false" class="kw-island-trigger">
+                      <span class="kw-dot"></span>
+                      <span id="kw-label">Keywords</span>
+                      <span id="kw-chevron" class="kw-chevron"></span>
+                    </button>
+                    <button type="button" id="kw-clear" aria-label="Clear keyword filter" class="kw-clear hidden"></button>
+                  </div>
+                  <div class="kw-island-expand">
+                    <div class="kw-island-expand-inner">
+                      <div id="kw-options" class="kw-island-chips"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div id="pub-category-bar" class="pub-category-bar" role="group" aria-label="Filter by category"></div>
+          <div id="pub-list" class="pub-list"></div>
+        </section>
+
+        <section id="opensource" class="liquid-glass content-section reveal-section">
+          <h2 class="section-title mb-4">Open Source</h2>
+          <div id="opensource-root"></div>
+        </section>
+
+        <section id="skills" class="liquid-glass content-section reveal-section">
+          <h2 class="section-title mb-4">Skills</h2>
+          <div id="skills-root"></div>
+        </section>
+
+        <section id="talks" class="liquid-glass content-section reveal-section">
+          <div class="section-head-split">
+            <h2 class="section-title">Talks</h2>
+            <span id="talks-count" class="count-mono"></span>
+          </div>
+          <div id="talks-root"></div>
+        </section>
+
+        <section id="teaching" class="liquid-glass content-section reveal-section">
+          <div class="section-head-split">
+            <h2 class="section-title">Teaching</h2>
+            <span id="teaching-count" class="count-mono"></span>
+          </div>
+          <div id="teaching-root"></div>
+        </section>
+
+        <section id="service" class="liquid-glass content-section reveal-section">
+          <div class="section-head-split">
+            <h2 class="section-title">Service</h2>
+            <span id="service-count" class="count-mono"></span>
+          </div>
+          <div id="service-root"></div>
+        </section>
+
+        <section id="education" class="liquid-glass content-section reveal-section">
+          <h2 class="section-title mb-5">Education</h2>
+          <div id="education-root"></div>
+        </section>
+
+        <section id="experience" class="liquid-glass content-section reveal-section">
+          <h2 class="section-title mb-5">Experience</h2>
+          <div id="experience-root"></div>
+        </section>
+
+        <footer class="liquid-glass site-footer">
+          <div id="footer-copy">© 2026 Zhiheng Jin · Built on GitHub Pages</div>
+          <a href="#about" class="back-top-link">
+            <span>Back to top</span>
+            <span id="back-top-icon"></span>
+          </a>
+        </footer>
+      </main>
+    </div>
   </div>
 
-  <script src="assets/site.js?v=20261202-19" defer></script>
+  <!-- Face-in-Face News Timeline Modal -->
+  <div id="news-modal" class="news-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="news-modal-title">
+    <div class="news-modal-panel">
+      <div class="news-modal-head">
+        <h2 id="news-modal-title" class="section-title">News &amp; Milestones</h2>
+        <button type="button" id="close-news-btn" aria-label="Close News Modal" class="apple-spring modal-close-btn"></button>
+      </div>
+      <div class="news-modal-body">
+        <div id="modal-news-timeline" class="timeline-rail"></div>
+      </div>
+      <div class="news-modal-foot">
+        <button type="button" id="close-news-footer-btn" class="apple-spring modal-done-btn">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast (Used only for BibTeX Copy feedback) -->
+  <div id="toast" role="status" aria-live="polite" class="toast-banner">
+    <span class="toast-dot"></span>
+    <span id="toast-text">Copied</span>
+  </div>
+
+  <script src="assets/js/icons.js" defer></script>
+  <script src="assets/js/md-parser.js" defer></script>
+  <script src="assets/js/mesh.js" defer></script>
+  <script src="assets/js/renderers.js" defer></script>
+  <script src="assets/js/app.js" defer></script>
 </body>
 </html>

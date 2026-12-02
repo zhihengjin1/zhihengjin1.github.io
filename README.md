@@ -1,21 +1,25 @@
-#  Academic Homepage
+# zhihengjin1.github.io
 
-Live site: https://zhihengjin1.github.io/
+Minimalist **Liquid Glass** academic homepage for **Zhiheng Jin (靳志衡)** — built with zero runtime framework dependencies for instant loading on GitHub Pages, with every section decoupled into structured Markdown files under `content/`.
 
-## Directory Structure
+## Key Highlights
+- **Zero-Build & Low Latency**: Pure handcrafted CSS + inline SVG icons + parallel `fetch()` with module-level error isolation (no heavy runtime CSS compiler or third-party icon CDN blocking).
+- **Pure White Liquid Glass + Interactive Polyhedron Mesh**: Crystal-transparent glass modules over a mouse-following geometric mesh, with automatic Light/Dark mode and responsive Desktop / Tablet (2-column) / Mobile (vertical stacked) layouts.
+- **Markdown-Driven Maintenance (`content/`)**: All 12 modules (`profile`, `news`, `about`, `statement`, `publications`, `opensource`, `skills`, `talks`, `teaching`, `service`, `education`, `experience`) each have their own `<module>.md` and `<module>.example.md`.
 
-- `index.html` — Main homepage and display code. It automatically reads the structured content below.
-- `data.json` — Profile, research interests, publications, talks, education, internship experience, and teaching/service entries.
-- `news/` — Standalone Markdown (`.md`) news posts. Add a new file here to publish it under **News**.
-- `assets/` — Profile photo (`avatar.JPG`) and images used by the site or Markdown posts.
-- `files/` — General downloadable files such as `cv.pdf`.
-- `papers/` — Paper PDFs and slides. Supported files appear below **Publications** automatically.
-- `talks/` — Slides, notes, posters, and other files linked from the **Talks** section.
-- `examples/` — Copy-ready maintenance examples that are not loaded as live website content.
-- `docs/` — 中文分模块维护教程及发布检查清单。
-- `scripts/update-content-index.mjs` — Validates `data.json` and regenerates the News/Papers file indexes.
-- `.github/workflows/content-index.yml` — Runs the index update automatically after relevant files are changed on GitHub.
-- `instruction.md` — 中文维护说明，包含新增 News、分享文章、上传论文和修改主页资料的具体步骤。
+## Quick Start (Local Preview)
+```bash
+# Validate all content Markdown files
+python3 scripts/validate_content.py
 
-The generated `news/index.json` and `papers/index.json` files provide a reliable fallback when the public GitHub API is delayed or rate-limited. Do not edit these two index files manually.
-  
+# Start a local static server (required for fetch() of content/*.md)
+python3 -m http.server 8000
+# Open http://localhost:8000
+```
+
+## Deploying to `zhihengjin1.github.io`
+1. Place your real avatar photo at `assets/images/avatar.jpg` (optional — falls back to the `ZJ` monogram if omitted) and your CV PDF at `assets/files/cv.pdf`.
+2. Update your exact external URLs in `content/profile/profile.md`, `content/statement/statement.md`, and `content/opensource/opensource.md`.
+3. Run `python3 scripts/validate_content.py`, commit, and push to the `main` branch of `zhihengjin1/zhihengjin1.github.io`.
+
+See [`content/MAINTENANCE.md`](content/MAINTENANCE.md) for the complete Chinese/English module maintenance guide.
