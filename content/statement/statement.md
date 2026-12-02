@@ -14,4 +14,4 @@ I am also interested in integrating **AI agents** into industrial automation, wh
   then: explore my experimental project [Control Theory Agent ↗](https://github.com/zjin73/Agent-Control-and-Grid).
 
 ## Closing
-I'm open to research discussions and collaboration. Please feel free to get in touch!
+***I'm open to research discussions and collaboration. Please feel free to get in touch!***
