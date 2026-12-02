@@ -1,5 +1,5 @@
 ## Bio
-I am a Master student in **Control Sci.& Eng.** at **Nanjing University of Aeronautics and Astronautics**, supervised by **Dan Yu**.
+I am currently a MSc student in Control Science and Engineering at Nanjing University of Aeronautics and Astronautics (NUAA), under the supervision of Prof. Dan Yu.
 
 My research interests lie in **System and Control**, **Automation**, and **AI Agent**. 
 
