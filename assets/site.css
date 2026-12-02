@@ -132,7 +132,7 @@ html.dark .venue-badge{background:linear-gradient(135deg,#2997ff,#0a84ff);box-sh
 .empty-card{padding:26px;border:1px dashed var(--line);border-radius:22px;background:var(--glass-bg);color:var(--muted);font-size:14.5px;text-align:center;backdrop-filter:blur(18px)}
 
 /* Education & Experience at Bottom of Main Column */
-.about-details{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:22px}
+.about-details{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:22px;scroll-margin-top:26px}
 .detail-card{border-radius:28px;padding:28px;min-height:290px}
 .timeline{margin-top:20px}.timeline-item{position:relative;padding:0 0 24px 20px;border-left:1px solid rgba(0,113,227,.24)}.timeline-item:last-child{padding-bottom:0}
 .timeline-item::before{content:"";position:absolute;left:-5px;top:7px;width:9px;height:9px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 4px var(--bg)}

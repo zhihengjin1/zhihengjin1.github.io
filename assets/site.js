@@ -34,7 +34,8 @@ function handleHashNavigation() {
     publications: 'publications-heading',
     talks: 'talks-heading',
     teaching: 'teaching-heading',
-    service: 'service-heading'
+    service: 'service-heading',
+    before: 'before-section'
   };
   const targetId = map[raw.toLowerCase()] || raw;
   const el = document.getElementById(targetId);
@@ -217,6 +218,9 @@ function updateWorkspaceToc() {
   const marker = innerHeight * 0.34;
   for (const entry of entries) {
     if (entry.section.getBoundingClientRect().top <= marker) current = entry;
+  }
+  if (scrollY + innerHeight >= document.documentElement.scrollHeight - 16) {
+    current = entries.at(-1);
   }
   if (scrollY <= 40) {
     current = entries[0];
