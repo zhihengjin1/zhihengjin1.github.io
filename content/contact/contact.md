@@ -1,3 +1,4 @@
+For research inquiries and collaboration, please write by email.
 ## Email
 
 zjin73@nuaa.edu.cn
