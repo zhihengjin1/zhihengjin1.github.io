@@ -4,7 +4,6 @@ const state = {
   pubType: 'all',
   keyword: '',
   keywordOpen: false,
-  routeDirection: '',
   toolbarBuilt: false,
   cardObserver: null
 };
@@ -20,29 +19,28 @@ const esc = s => String(s ?? '').replace(/[&<>'"]/g, c => ({
 }[c]));
 const prefersReducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-function route() {
-  const name = location.hash.replace('#', '') === 'workspace' ? 'workspace' : 'about';
-  const mobile = matchMedia('(max-width: 700px)').matches;
-  $$('[data-page]').forEach(el => {
-    el.classList.remove('slide-from-right', 'slide-from-left');
-    el.hidden = !mobile && el.dataset.page !== name;
-    if (!mobile && el.dataset.page === name && state.routeDirection) {
-      void el.offsetWidth;
-      el.classList.add(state.routeDirection === 'right' ? 'slide-from-right' : 'slide-from-left');
-    }
-  });
-  state.routeDirection = '';
-  if (!mobile) {
-    window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+function handleHashNavigation() {
+  const raw = location.hash.replace(/^#/, '');
+  if (!raw) return;
+  if (raw.startsWith('news/')) {
+    const file = decodeURIComponent(raw.slice(5));
+    const idx = state.news.findIndex(p => p.file === file);
+    if (idx > -1) openNews(idx);
+    return;
   }
-  if (name === 'workspace' || mobile) {
-    requestAnimationFrame(() => {
-      positionFilterIndicator(false);
-      syncIslandWidth(false);
-      updateWorkspaceToc();
-      observeWorkspaceCards();
-    });
-  }
+  const map = {
+    about: 'about-section',
+    workspace: 'workspace-page',
+    publications: 'publications-heading',
+    talks: 'talks-heading',
+    teaching: 'teaching-heading',
+    service: 'service-heading'
+  };
+  const targetId = map[raw.toLowerCase()] || raw;
+  const el = document.getElementById(targetId);
+  if (!el) return;
+  const target = el.closest('.workspace-section') || el;
+  target.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });
 }
 
 function renderProfile() {
@@ -206,26 +204,27 @@ let tocQueued = false;
 function updateWorkspaceToc() {
   tocQueued = false;
   const items = $$('.toc-item');
-  const sections = items
-    .map(item => document.getElementById(item.dataset.workspaceTarget)?.closest('.workspace-section'))
+  const entries = items
+    .map(item => {
+      const id = item.dataset.tocTarget;
+      const el = document.getElementById(id);
+      const section = el?.closest('.workspace-section') || el;
+      return section ? { item, id, section } : null;
+    })
     .filter(Boolean);
-  if (!sections.length) return;
-  let current = sections[0];
+  if (!entries.length) return;
+  let current = entries[0];
   const marker = innerHeight * 0.34;
-  for (const section of sections) {
-    if (section.getBoundingClientRect().top <= marker) current = section;
+  for (const entry of entries) {
+    if (entry.section.getBoundingClientRect().top <= marker) current = entry;
   }
-  if (scrollY + innerHeight >= document.documentElement.scrollHeight - 4) {
-    current = sections.at(-1);
+  if (scrollY <= 40) {
+    current = entries[0];
   }
-  const activeId = current.querySelector('h2')?.id;
-  let activeBtn = items[0];
   items.forEach(item => {
-    const isActive = item.dataset.workspaceTarget === activeId;
-    item.classList.toggle('active', isActive);
-    if (isActive) activeBtn = item;
+    item.classList.toggle('active', item === current.item);
   });
-  positionTocLiquid(activeBtn);
+  positionTocLiquid(current.item);
 }
 
 function initWorkspaceToc() {
@@ -240,7 +239,7 @@ function initWorkspaceToc() {
 }
 
 function observeWorkspaceCards() {
-  const cards = $$('#workspace-page .work-card');
+  const cards = $$('.workspace-embedded .work-card');
   if (!cards.length) return;
   if (prefersReducedMotion() || !('IntersectionObserver' in window)) {
     cards.forEach(c => c.classList.add('is-visible'));
@@ -269,7 +268,7 @@ function attachLiquidPointerSheen() {
   let rafId = 0;
   let lastEvent = null;
   document.addEventListener('pointermove', e => {
-    const card = e.target.closest('.work-card, .glass-panel, .workspace-toc, .page-peek');
+    const card = e.target.closest('.work-card, .glass-panel, .workspace-toc');
     if (!card) return;
     lastEvent = { card, x: e.clientX, y: e.clientY };
     if (rafId) return;
@@ -542,7 +541,6 @@ function renderService() {
 }
 
 async function init() {
-  route();
   attachLiquidPointerSheen();
   try {
     const r = await fetch(`data.json?t=${Date.now()}`, { cache: 'no-store' });
@@ -561,9 +559,15 @@ async function init() {
   }
   await Promise.all([loadNews(), loadStatement()]);
   initWorkspaceToc();
+  requestAnimationFrame(() => {
+    positionFilterIndicator(false);
+    syncIslandWidth(false);
+    updateWorkspaceToc();
+    handleHashNavigation();
+  });
 }
 
-addEventListener('hashchange', route);
+addEventListener('hashchange', handleHashNavigation);
 $('#theme-toggle').addEventListener('click', () => {
   document.documentElement.classList.toggle('dark');
   localStorage.setItem('site-theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
@@ -573,31 +577,21 @@ if (localStorage.getItem('site-theme') === 'dark') {
 }
 
 document.addEventListener('click', async e => {
-  const toc = e.target.closest('[data-workspace-target]');
+  const toc = e.target.closest('[data-toc-target]');
   if (toc) {
     const items = $$('.toc-item');
     items.forEach(item => item.classList.toggle('active', item === toc));
     positionTocLiquid(toc);
-    document.getElementById(toc.dataset.workspaceTarget)?.closest('.workspace-section')?.scrollIntoView({
-      behavior: prefersReducedMotion() ? 'auto' : 'smooth',
-      block: 'start'
-    });
-    return;
-  }
-
-  const nav = e.target.closest('[data-navigate]');
-  if (nav) {
-    const target = nav.dataset.navigate;
-    state.routeDirection = target === 'workspace' ? 'right' : 'left';
-    setKeywordIslandOpen(false);
-    if (!matchMedia('(max-width: 700px)').matches && !prefersReducedMotion()) {
-      nav.classList.add(target === 'workspace' ? 'rail-expand-right' : 'rail-expand-left');
-      setTimeout(() => {
-        nav.classList.remove('rail-expand-right', 'rail-expand-left');
-        location.hash = target;
-      }, 280);
+    const id = toc.dataset.tocTarget;
+    if (id === 'about-section') {
+      window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
     } else {
-      location.hash = target;
+      const el = document.getElementById(id);
+      const target = el?.closest('.workspace-section') || el;
+      target?.scrollIntoView({
+        behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+        block: 'start'
+      });
     }
     return;
   }
@@ -704,7 +698,6 @@ document.addEventListener('keydown', e => {
 });
 
 addEventListener('resize', () => {
-  route();
   positionFilterIndicator(false);
   syncIslandWidth(false);
   updateWorkspaceToc();
