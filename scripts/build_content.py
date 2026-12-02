@@ -98,6 +98,25 @@ versioned_html = re.sub(
     f'assets/data/bundle.js?v={bundle_version}',
     index_html,
 )
+
+# Fingerprint the presentation assets too. Browsers can cache them aggressively
+# because a code/style change produces a new URL automatically.
+for asset_rel in (
+    "assets/css/styles.css",
+    "assets/js/icons.js",
+    "assets/js/md-parser.js",
+    "assets/js/content-loader.js",
+    "assets/js/mesh.js",
+    "assets/js/renderers.js",
+    "assets/js/app.js",
+):
+    asset_bytes = open(os.path.join(ROOT, asset_rel), "rb").read()
+    asset_version = hashlib.sha256(asset_bytes).hexdigest()[:12]
+    versioned_html = re.sub(
+        re.escape(asset_rel) + r'(?:\?v=[a-f0-9]+)?',
+        f'{asset_rel}?v={asset_version}',
+        versioned_html,
+    )
 if versioned_html != index_html:
     with open(index_path, "w", encoding="utf-8", newline="\n") as f:
         f.write(versioned_html)

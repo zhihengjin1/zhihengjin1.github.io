@@ -19,7 +19,7 @@ After editing content, run:
 python3 scripts/build_content.py
 ```
 
-The command validates manifests, field values, paths, UTF-8 encoding, publication metadata, and local media before rebuilding `assets/data/bundle.js`. It also writes a content-derived version into `index.html`, preventing stale content bundles after updates without disabling normal CSS/JavaScript caching.
+The command validates manifests, field values, paths, UTF-8 encoding, publication metadata, and local media before rebuilding `assets/data/bundle.js`. It also writes content-derived versions for the bundle, CSS, and JavaScript into `index.html`, preventing stale mixed-version pages while retaining fast browser caching.
 
 See [`content/MAINTENANCE.md`](content/MAINTENANCE.md) for the complete Chinese/English maintenance guide, allowed publication values, folder conventions, examples, and the pre-publish checklist.
 
