@@ -1258,3 +1258,42 @@ html.dark .contact-block { background: transparent; }
   .contact-grid { grid-template-columns: 1fr; gap: 1.35rem; }
   .news-modal-backdrop { padding: 3.5rem 0.85rem 0.85rem; }
 }
+
+
+.contact-copy,
+.contact-label { display: none; }
+.contact-grid {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.contact-grid::-webkit-scrollbar { display: none; }
+.contact-email-block { flex: 0 0 auto; }
+.contact-address-block { flex: 1 1 auto; min-width: max-content; }
+.contact-address-lines {
+  display: flex;
+  flex-direction: row;
+  gap: 0;
+  white-space: nowrap;
+  font-size: clamp(0.78rem, 1.05vw, 0.9rem);
+  font-weight: 500;
+  line-height: 1.45;
+}
+.contact-address-lines span { display: inline; }
+.news-modal-backdrop {
+  align-items: center;
+  padding: 1.25rem;
+}
+.news-modal-panel {
+  max-width: 42rem;
+  max-height: 84vh;
+}
+.news-modal-body { padding: 1.5rem; }
+@media (max-width: 639px) {
+  .contact-grid { display: flex; gap: 0.65rem; }
+  .news-modal-backdrop { padding: 1.25rem; }
+}
