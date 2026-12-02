@@ -151,23 +151,44 @@ window.Renderers = (function () {
       root.innerHTML = `<div class="card-stack presentation-stack">${visible.map(e => {
         const m = e.meta;
         const pictures = String(m.pictures || '').split(',').map(x => x.trim()).filter(Boolean);
+        const sections = parseHeadingSections(e.body || '');
+        const summary = (sections.Summary || (Object.keys(sections).length ? '' : e.body) || '').trim();
+        const replayLines = (sections.Replays || '').split(/\r?\n/).map(line => line.trim()).filter(line => line.startsWith('-'));
+        const replays = replayLines.map(line => {
+          const parts = line.replace(/^-\s*/, '').split('|').map(x => x.trim());
+          return { label: parts.shift() || 'Replay', url: parts.join('|').trim() };
+        }).filter(item => item.url);
+        if (!replays.length && m.video_url) replays.push({ label: m.video_label || 'Video', url: m.video_url });
         const details = [m.role, m.event, m.event_short ? `(${m.event_short})` : '', m.location, m.date].filter(Boolean);
-        const resources = [
-          m.pdf_url ? `<a class="action-pill" href="${escapeHtml(m.pdf_url)}" target="_blank" rel="noopener noreferrer">${svg('file-text', 13)}PDF</a>` : '',
-          m.video_url ? `<a class="action-pill" href="${escapeHtml(m.video_url)}" target="_blank" rel="noopener noreferrer">${svg('youtube', 13)}${escapeHtml(m.video_label || 'Video')}</a>` : ''
-        ].join('');
-        const gallery = pictures.length ? `<div class="presentation-gallery">${pictures.map((src, i) => `<a href="${escapeHtml(src)}" target="_blank" rel="noopener noreferrer" aria-label="Open presentation picture ${i + 1}"><img src="${escapeHtml(src)}" alt="${escapeHtml(m.title || 'Presentation')} — picture ${i + 1}" loading="lazy"></a>`).join('')}</div>` : '';
+        const pdf = m.pdf_url ? `<a class="action-pill" href="${escapeHtml(m.pdf_url)}" target="_blank" rel="noopener noreferrer">${svg('file-text', 13)}PDF</a>` : '';
+        const replay = replays.length ? `<details class="replay-island">
+          <summary class="action-pill replay-trigger">${svg('maximize-2', 13)}<span>Replay</span><span class="replay-count">${replays.length}</span></summary>
+          <div class="replay-menu">${replays.map(item => {
+            const key = item.label.toLowerCase();
+            const platform = key.includes('youtube') ? 'youtube' : key.includes('bilibili') || key.includes('哔哩') ? 'bilibili' : key.includes('drive') || key.includes('cloud') || key.includes('网盘') ? 'cloud' : 'other';
+            const icon = platform === 'youtube' ? 'youtube' : platform === 'bilibili' ? 'bilibili' : 'link';
+            return `<a class="replay-option replay-${platform}" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">${svg(icon, 15)}<span>${escapeHtml(item.label)}</span>${svg('arrow-up-right', 12)}</a>`;
+          }).join('')}</div>
+        </details>` : '';
+        const gallery = pictures.length ? `<div class="presentation-gallery">${pictures.map((src, i) => {
+          const viewer = `image.html?src=${encodeURIComponent(src)}&title=${encodeURIComponent(`${m.title || 'Presentation'} — picture ${i + 1}`)}`;
+          return `<a href="${escapeHtml(viewer)}" target="_blank" rel="noopener noreferrer" aria-label="Enlarge presentation picture ${i + 1}"><img src="${escapeHtml(src)}" alt="${escapeHtml(m.title || 'Presentation')} — picture ${i + 1}" loading="lazy"><span class="gallery-zoom">${svg('maximize-2', 14)}</span></a>`;
+        }).join('')}</div>` : '';
         return `<article class="liquid-card apple-spring entry-card presentation-card">
           <div class="entry-head">
             <div class="presentation-heading"><span class="badge-blue">${escapeHtml(m.type || '')}</span><h3 class="entry-title">${escapeHtml(m.title || '')}</h3></div>
             ${m.date_sort ? `<span class="period-pill${String(m.highlight).toLowerCase() === 'true' ? ' highlight' : ''}">${escapeHtml(m.date_sort.slice(0, 4))}</span>` : ''}
           </div>
           <p class="presentation-meta">${details.map(escapeHtml).join(' · ')}</p>
-          ${e.body ? `<p class="entry-desc presentation-summary">${inlineMd(e.body)}</p>` : ''}
-          ${resources ? `<div class="pub-actions presentation-actions">${resources}</div>` : ''}
+          ${summary ? `<p class="entry-desc presentation-summary">${inlineMd(summary)}</p>` : ''}
+          ${pdf || replay ? `<div class="pub-actions presentation-actions">${pdf}${replay}</div>` : ''}
           ${gallery}
         </article>`;
       }).join('')}</div>`;
+      root.querySelectorAll('.replay-island').forEach(island => island.addEventListener('toggle', () => {
+        if (!island.open) return;
+        root.querySelectorAll('.replay-island[open]').forEach(other => { if (other !== island) other.open = false; });
+      }));
     }
 
     renderBar();

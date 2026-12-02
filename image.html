@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Presentation picture</title>
+  <style>
+    :root { color-scheme: light; --bg:#eef3f9; --glass:rgba(255,255,255,.7); --text:#142033; --muted:#334155; --blue:#1d63dc; --border:rgba(148,163,184,.3); }
+    html.dark { color-scheme: dark; --bg:#07101f; --glass:rgba(15,23,42,.72); --text:#f4f7fb; --muted:#cbd5e1; --blue:#60a5fa; --border:rgba(148,163,184,.22); }
+    * { box-sizing:border-box; }
+    html,body { margin:0; min-height:100%; }
+    body { min-height:100vh; padding:clamp(.75rem,2vw,1.5rem); display:grid; grid-template-rows:auto minmax(0,1fr); gap:.8rem; overflow:hidden; background:radial-gradient(circle at 20% 0%,rgba(96,165,250,.16),transparent 34%),var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Helvetica Neue",Arial,sans-serif; }
+    .viewer-bar { min-width:0; display:flex; align-items:center; justify-content:space-between; gap:.8rem; padding:.58rem .68rem; border:1px solid var(--border); border-radius:18px; background:var(--glass); box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 14px 38px -24px rgba(15,23,42,.5); backdrop-filter:blur(22px) saturate(175%); -webkit-backdrop-filter:blur(22px) saturate(175%); }
+    .viewer-title { min-width:0; margin:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:clamp(.78rem,1.2vw,.94rem); font-weight:650; }
+    .viewer-actions { flex:0 0 auto; display:flex; gap:.45rem; }
+    .viewer-btn { display:inline-flex; align-items:center; justify-content:center; min-height:2rem; padding:.38rem .72rem; border:1px solid var(--border); border-radius:999px; background:rgba(255,255,255,.42); color:var(--text); font:600 .74rem/1 inherit; text-decoration:none; cursor:pointer; }
+    html.dark .viewer-btn { background:rgba(30,41,59,.58); }
+    .image-stage { min-height:0; display:flex; align-items:center; justify-content:center; overflow:auto; border:1px solid var(--border); border-radius:22px; background:rgba(255,255,255,.32); backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px); }
+    .image-stage img { display:block; max-width:100%; max-height:calc(100vh - 6rem); object-fit:contain; cursor:zoom-in; transition:transform .32s cubic-bezier(.22,1,.36,1); }
+    .image-stage.zoomed { align-items:flex-start; justify-content:flex-start; }
+    .image-stage.zoomed img { max-width:none; max-height:none; width:auto; height:auto; min-width:150%; cursor:zoom-out; }
+    .viewer-error { padding:2rem; color:var(--muted); text-align:center; }
+    @media (max-width:600px) { .viewer-bar { align-items:flex-start; } .viewer-actions { flex-direction:column; } .viewer-btn { min-height:1.8rem; } }
+  </style>
+  <script>try{if(localStorage.getItem('zj-theme')==='dark')document.documentElement.classList.add('dark')}catch(e){}</script>
+</head>
+<body>
+  <header class="viewer-bar">
+    <h1 id="viewer-title" class="viewer-title">Presentation picture</h1>
+    <div class="viewer-actions">
+      <button id="back-btn" class="viewer-btn" type="button">Back</button>
+      <a id="original-link" class="viewer-btn" href="#" target="_blank" rel="noopener noreferrer">Open original</a>
+    </div>
+  </header>
+  <main id="image-stage" class="image-stage">
+    <img id="viewer-image" alt="Presentation picture">
+  </main>
+  <script>
+    (() => {
+      const params = new URLSearchParams(location.search);
+      const src = params.get('src') || '';
+      const title = params.get('title') || 'Presentation picture';
+      const safe = /^(?:https:\/\/|content\/|assets\/)/i.test(src) && !/[\u0000-\u001f]/.test(src);
+      const stage = document.getElementById('image-stage');
+      const image = document.getElementById('viewer-image');
+      document.title = title;
+      document.getElementById('viewer-title').textContent = title;
+      document.getElementById('back-btn').addEventListener('click', () => history.length > 1 ? history.back() : location.assign('index.html#presentations'));
+      if (!safe) {
+        image.remove();
+        stage.innerHTML = '<p class="viewer-error">This image path is unavailable.</p>';
+        document.getElementById('original-link').hidden = true;
+        return;
+      }
+      image.src = src;
+      image.alt = title;
+      document.getElementById('original-link').href = src;
+      image.addEventListener('click', () => stage.classList.toggle('zoomed'));
+      image.addEventListener('error', () => { image.remove(); stage.innerHTML = '<p class="viewer-error">The image could not be loaded.</p>'; });
+    })();
+  </script>
+</body>
+</html>

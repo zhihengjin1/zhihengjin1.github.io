@@ -6,7 +6,7 @@ MODULES = ["profile", "news", "about", "statement", "publications", "opensource"
 PUB_TYPES = {"Journal", "Conference"}
 PUB_STATUSES = {"Submitted", "Under Review", "Major Revision", "Minor Revision", "Accepted", "In Press", "Published"}
 PRESENTATION_TYPES = {"Talk", "Poster"}
-errors, seen_ids = [], set()
+errors, seen_pub_ids, seen_presentation_ids = [], set(), set()
 
 def frontmatter(text):
     parts = re.split(r"(?m)^---\s*$", text.strip(), maxsplit=2)
@@ -40,8 +40,8 @@ for module in MODULES:
         if module == "publications":
             for key in ("id", "title", "authors", "type", "status", "year"):
                 if not meta.get(key): errors.append(f"{rel}: missing '{key}'")
-            if meta.get("id") in seen_ids: errors.append(f"{rel}: duplicate id '{meta.get('id')}'")
-            seen_ids.add(meta.get("id"))
+            if meta.get("id") in seen_pub_ids: errors.append(f"{rel}: duplicate publication id '{meta.get('id')}'")
+            seen_pub_ids.add(meta.get("id"))
             if meta.get("type") not in PUB_TYPES: errors.append(f"{rel}: type must be Journal or Conference")
             if meta.get("status") not in PUB_STATUSES: errors.append(f"{rel}: unsupported status '{meta.get('status')}'")
             arxiv = meta.get("arxiv_url", "")
@@ -49,8 +49,8 @@ for module in MODULES:
         if module == "presentations":
             for key in ("id", "type", "title", "event", "location", "date", "date_sort"):
                 if not meta.get(key): errors.append(f"{rel}: missing '{key}'")
-            if meta.get("id") in seen_ids: errors.append(f"{rel}: duplicate id '{meta.get('id')}'")
-            seen_ids.add(meta.get("id"))
+            if meta.get("id") in seen_presentation_ids: errors.append(f"{rel}: duplicate presentation id '{meta.get('id')}'")
+            seen_presentation_ids.add(meta.get("id"))
             if meta.get("type") not in PRESENTATION_TYPES: errors.append(f"{rel}: type must be Talk or Poster")
             if meta.get("date_sort") and not re.match(r"^\d{4}-\d{2}-\d{2}$", meta["date_sort"]): errors.append(f"{rel}: date_sort must use YYYY-MM-DD")
             val = meta.get("pdf_url", "")
@@ -59,9 +59,15 @@ for module in MODULES:
             for val in [v.strip() for v in meta.get("pictures", "").split(",") if v.strip()]:
                 if not val.startswith(("http://", "https://", "data:")) and not os.path.isfile(os.path.join(ROOT, val)):
                     errors.append(f"{rel}: missing picture: {val}")
+            replay_match = re.search(r"(?ms)^## Replays\s*$\n(.*?)(?=^## |\Z)", text)
+            if replay_match:
+                for line in [x.strip() for x in replay_match.group(1).splitlines() if x.strip().startswith("-")]:
+                    parts = [x.strip() for x in line[1:].split("|", 1)]
+                    if len(parts) != 2 or not parts[0] or not re.match(r"^https://", parts[1]):
+                        errors.append(f"{rel}: replay must use '- Platform | https://...' format")
 
 if errors:
     print("VALIDATION FAILED")
     for error in errors: print(" -", error)
     sys.exit(1)
-print(f"VALIDATION PASSED: {len(MODULES)} modules; {len(seen_ids)} publications.")
+print(f"VALIDATION PASSED: {len(MODULES)} modules; {len(seen_pub_ids)} publications; {len(seen_presentation_ids)} presentations.")

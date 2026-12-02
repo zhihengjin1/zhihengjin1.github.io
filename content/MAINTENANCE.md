@@ -149,9 +149,19 @@ content/presentations/items/<presentation-slug>/
 | `date_sort` | Yes | Exact `YYYY-MM-DD`; used only for automatic descending order |
 | `highlight` | No | `true` or `false` |
 | `pdf_url` | No | Local PDF path under the same `media/`, or an HTTPS URL |
-| `video_url` | No | YouTube, Bilibili, or another playback URL |
-| `video_label` | No | Button text such as `YouTube`, `Bilibili`, or `Replay` |
-| `pictures` | No | Comma-separated local/remote image paths, displayed as a gallery |
+| `pictures` | No | Comma-separated local/remote image paths, displayed as a gallery and opened in the separate image viewer |
+
+回放链接不限制平台，也不写在 front matter 中。在正文的 `## Replays` 下，每个平台写一行：
+
+```markdown
+## Replays
+- YouTube | https://www.youtube.com/watch?v=VIDEO_ID
+- Bilibili | https://www.bilibili.com/video/BV_ID
+- Cloud Drive | https://example.com/shared-video-link
+- Conference Replay | https://conference.example/replay
+```
+
+The replay list accepts any HTTPS video or cloud-storage platform. Add one `Platform | URL` line per source under `## Replays`. The page combines all sources into one animated Replay island; visitors expand it and then choose YouTube, Bilibili, a cloud drive, or any other supplied platform. The platform count is unlimited.
 
 Minimal example:
 
@@ -168,15 +178,23 @@ date: May 10–14, 2027
 date_sort: 2027-05-10
 highlight: false
 pdf_url: content/presentations/items/icra-2027-talk/media/slides.pdf
-video_url:
-video_label:
 pictures: content/presentations/items/icra-2027-talk/media/photo-01.jpg
 ---
 
+## Summary
 Optional short description.
+
+## Replays
+- YouTube | https://www.youtube.com/watch?v=VIDEO_ID
+- Bilibili | https://www.bilibili.com/video/BV_ID
+- Cloud Drive | https://example.com/shared-video-link
 ```
 
-将该 Markdown 路径加入 `content/presentations/index.json` 后运行构建命令。`type` 拼错、日期格式错误、PDF 或照片路径不存在时，验证会失败，以免发布残缺页面。`content/presentations/items/_example/` 是不会发布的完整目录样板，可以直接复制并改名。
+将该 Markdown 路径加入 `content/presentations/index.json` 后运行构建命令。`type` 拼错、日期格式错误、回放行格式错误、PDF 或照片路径不存在时，验证会失败，以免发布残缺页面。`content/presentations/items/_example/` 是不会发布的完整目录样板，可以直接复制并改名。
+
+照片会先作为缩略图显示在对应 Presentation 卡片内。点击缩略图会进入 `image.html` 独立大图页；图片默认按屏幕完整显示，再点击图片可进一步放大并滚动查看。无需手工创建图片页面，只需维护 `pictures` 路径。
+
+Pictures first appear as thumbnails inside the relevant presentation card. Clicking one opens the shared `image.html` viewer, where the image fits the current screen and can be clicked again for a larger zoomed view. Do not create a separate HTML file for each picture.
 
 ## Education and experience / 教育与经历
 
