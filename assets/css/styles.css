@@ -1,7 +1,7 @@
 :root {
   --bg-page: #ffffff;
-  --glass-bg: rgba(255, 255, 255, 0.14);
-  --glass-bg-card: rgba(255, 255, 255, 0.44);
+  --glass-bg: rgba(255, 255, 255, 0.08);
+  --glass-bg-card: rgba(255, 255, 255, 0.28);
   --glass-bg-strong: rgba(255, 255, 255, 0.78);
   --glass-border: rgba(15, 37, 68, 0.12);
   --glass-highlight: rgba(255, 255, 255, 0.94);
@@ -22,8 +22,8 @@
 
 html.dark {
   --bg-page: #070b14;
-  --glass-bg: rgba(15, 23, 42, 0.20);
-  --glass-bg-card: rgba(24, 36, 62, 0.46);
+  --glass-bg: rgba(15, 23, 42, 0.14);
+  --glass-bg-card: rgba(24, 36, 62, 0.34);
   --glass-bg-strong: rgba(16, 25, 42, 0.84);
   --glass-border: rgba(255, 255, 255, 0.11);
   --glass-highlight: rgba(255, 255, 255, 0.18);
@@ -77,8 +77,8 @@ button { font-family: inherit; background: none; border: 0; padding: 0; cursor: 
 .liquid-glass {
   position: relative;
   background: var(--glass-bg);
-  backdrop-filter: blur(6px) saturate(145%);
-  -webkit-backdrop-filter: blur(6px) saturate(145%);
+  backdrop-filter: blur(5px) saturate(140%);
+  -webkit-backdrop-filter: blur(5px) saturate(140%);
   border: 1px solid var(--glass-border);
   box-shadow: var(--glass-shadow);
   border-radius: 26px;
@@ -88,8 +88,8 @@ button { font-family: inherit; background: none; border: 0; padding: 0; cursor: 
 .liquid-card {
   position: relative;
   background: var(--glass-bg-card);
-  backdrop-filter: blur(6px) saturate(145%);
-  -webkit-backdrop-filter: blur(6px) saturate(145%);
+  backdrop-filter: blur(5px) saturate(140%);
+  -webkit-backdrop-filter: blur(5px) saturate(140%);
   border: 1px solid var(--glass-border);
   box-shadow: var(--glass-shadow);
   border-radius: 20px;
@@ -128,7 +128,7 @@ button { font-family: inherit; background: none; border: 0; padding: 0; cursor: 
 }
 
 .header-inner {
-  max-width: 72rem;
+  width: min(94vw, 1520px);
   margin: 0 auto;
   position: relative;
   display: flex;
@@ -229,19 +229,19 @@ html.dark .nav-slider { background: rgba(59, 130, 246, 0.88); }
   text-align: center;
 }
 
-/* Main Page Shell & Responsive 2-Column / Stacked Mobile */
+/* Fluid Display-Adaptive Page Shell (Adapts cleanly from Mobile -> Tablet -> 1080p -> 2K/4K) */
 .page-shell {
   position: relative;
   z-index: 10;
-  max-width: 72rem;
+  width: min(94vw, 1520px);
   margin: 0 auto;
-  padding: 1.75rem 1rem 3rem;
+  padding: 1.6rem 0.5rem 3rem;
 }
 
 .page-layout {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: 1.4rem;
   align-items: stretch;
 }
 
@@ -260,19 +260,24 @@ html.dark .nav-slider { background: rgba(59, 130, 246, 0.88); }
   gap: 1.5rem;
 }
 
-/* Tablet (>=768px) & Desktop (>=1024px) */
+/* Tablet (>=768px) */
 @media (min-width: 768px) {
   .desktop-nav { display: inline-flex; }
   .mobile-menu-btn, .mobile-menu { display: none !important; }
-  .page-shell { padding: 2.25rem 1.5rem 3.5rem; }
-  .page-layout { flex-direction: row; align-items: flex-start; gap: 1.5rem; }
-  .sidebar { width: 244px; flex-shrink: 0; position: sticky; top: 4.5rem; }
+  .page-shell { width: min(95vw, 1540px); padding: 2rem 0.75rem 3.5rem; }
+  .page-layout { flex-direction: row; align-items: flex-start; gap: clamp(1.35rem, 2.2vw, 2.5rem); }
+  .sidebar { width: clamp(238px, 23vw, 268px); flex-shrink: 0; position: sticky; top: 4.5rem; }
 }
 
+/* Desktop & Wide Displays (>=1024px, 1440px, 2K/4K) */
 @media (min-width: 1024px) {
-  .page-shell { padding: 2.6rem 2rem 4rem; }
-  .page-layout { gap: 2rem; }
-  .sidebar { width: 276px; top: 5rem; }
+  .page-shell { width: min(93vw, 1560px); padding: 2.35rem clamp(0.75rem, 1.6vw, 1.75rem) 4rem; }
+  .page-layout { gap: clamp(1.75rem, 2.6vw, 2.75rem); }
+  .sidebar { width: clamp(256px, 19vw, 290px); top: 4.8rem; }
+}
+
+@media (min-width: 1600px) {
+  .page-shell { width: min(88vw, 1680px); }
 }
 
 /* Section Title (Single Clean Enlarged Blue Label) */
@@ -585,63 +590,66 @@ html.dark .social-pill.primary { background: #2563eb; }
 }
 .kw-clear:hover { background: var(--accent-blue-soft); color: var(--accent-blue); transform: scale(1.1); }
 
-/* Fixed-width inner shelf so chips NEVER wrap/jump while the island morphs */
+/* Adaptive-width Vertical Single-Column Keyword Dynamic Island (上下打开 + 竖向一排) */
 .kw-island-expand {
-  width: 244px;
+  width: max-content;
+  min-width: 100%;
   opacity: 0;
-  transform: translateY(-4px) scale(0.96);
-  transform-origin: top center;
+  transform: translateY(-6px);
   pointer-events: none;
   transition:
     opacity 0.22s ease,
-    transform 0.36s cubic-bezier(0.32, 1.24, 0.56, 1);
+    transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .kw-island.open .kw-island-expand {
   opacity: 1;
-  transform: translateY(0) scale(1);
+  transform: translateY(0);
   pointer-events: auto;
-  transition-delay: 60ms;
+  transition-delay: 45ms;
 }
 
 .kw-island-chips {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-  padding: 0.65rem 0 0.35rem;
-  margin-top: 0.5rem;
+  flex-direction: column;
+  gap: 0.28rem;
+  padding: 0.52rem 0 0.2rem;
+  margin-top: 0.45rem;
   border-top: 1px solid var(--border-subtle);
 }
 
 .kw-chip {
-  display: inline-flex;
+  width: 100%;
+  display: flex;
   align-items: center;
-  gap: 0.25rem;
-  padding: 0.28rem 0.72rem;
-  border-radius: 999px;
-  font-size: 0.72rem;
+  justify-content: space-between;
+  gap: 0.85rem;
+  padding: 0.36rem 0.72rem;
+  border-radius: 12px;
+  font-size: 0.74rem;
   font-weight: 500;
-  background: var(--bg-subtle);
+  white-space: nowrap;
+  background: transparent;
   color: var(--text-secondary);
   opacity: 0;
-  transform: translateY(4px) scale(0.92);
+  transform: translateY(-4px);
   transition:
-    opacity 0.26s ease calc(var(--ci, 0) * 28ms),
-    transform 0.36s cubic-bezier(0.32, 1.28, 0.56, 1) calc(var(--ci, 0) * 28ms),
-    background-color 0.18s ease,
-    color 0.18s ease;
+    opacity 0.24s ease calc(var(--ci, 0) * 32ms),
+    transform 0.34s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--ci, 0) * 32ms),
+    background-color 0.16s ease,
+    color 0.16s ease;
 }
 
 .kw-island.open .kw-chip {
   opacity: 1;
-  transform: translateY(0) scale(1);
+  transform: translateY(0);
 }
 
 .kw-island.open .kw-chip:hover {
   transition-delay: 0ms;
   background: var(--accent-blue-soft);
   color: var(--accent-blue);
-  transform: scale(1.045);
+  transform: translateX(2px);
 }
 
 .kw-chip.active {
@@ -856,7 +864,7 @@ html.dark .action-pill.active-pill { background: #2563eb; }
 /* Teaching / Talks / Service / Education / Experience Cards */
 .card-stack { display: flex; flex-direction: column; gap: 0.9rem; }
 .entry-card { padding: 1.15rem 1.25rem; }
-.entry-card-row { display: flex; align-items: flex-start; gap: 1rem; }
+.entry-card-row { display: flex; align-items: center; gap: 1.25rem; }
 .entry-head { display: flex; flex-direction: column; gap: 0.25rem; }
 @media (min-width: 640px) { .entry-head { flex-direction: row; align-items: center; justify-content: space-between; } }
 .entry-title { margin: 0; font-family: 'Lora', Georgia, serif; font-size: 0.98rem; font-weight: 700; color: var(--accent-navy); }
@@ -869,21 +877,21 @@ html.dark .action-pill.active-pill { background: #2563eb; }
 
 .empty-card { padding: 1.5rem; text-align: center; font-size: 0.82rem; color: var(--text-muted); }
 
-/* Emblems */
+/* Enlarged Vertically-Centered Emblems (Education & Experience) */
 .emblem-box {
-  width: 54px;
-  height: 54px;
-  border-radius: 15px;
-  background: rgba(255, 255, 255, 0.94);
+  width: 72px;
+  height: 72px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.96);
   border: 1px solid var(--border-subtle);
-  box-shadow: 0 6px 16px -8px rgba(15, 23, 42, 0.14);
+  box-shadow: 0 8px 20px -10px rgba(15, 23, 42, 0.16);
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
   flex-shrink: 0;
 }
-.emblem-box img { width: 42px; height: 42px; object-fit: contain; display: block; }
+.emblem-box img { width: 56px; height: 56px; object-fit: contain; display: block; }
 .emblem-fallback {
   width: 100%;
   height: 100%;
@@ -893,11 +901,11 @@ html.dark .action-pill.active-pill { background: #2563eb; }
   justify-content: center;
   background: linear-gradient(135deg, #0f2544, #1d63dc);
   color: #ffffff;
-  font-size: 0.72rem;
+  font-size: 0.85rem;
   font-weight: 700;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.05em;
 }
-.emblem-sub { font-size: 0.45rem; font-weight: 400; opacity: 0.78; }
+.emblem-sub { font-size: 0.52rem; font-weight: 400; opacity: 0.8; margin-top: 1px; }
 
 /* Footer */
 .site-footer {

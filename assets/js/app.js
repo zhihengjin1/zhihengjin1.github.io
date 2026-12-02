@@ -214,15 +214,16 @@
       chip.classList.toggle('active', chip.getAttribute('data-kw') === state.pubKeyword);
     });
 
+    const collapsedW = Math.max(114, Math.ceil(bar.scrollWidth) + 26);
     if (state.kwOpen) {
-      const targetW = 268;
-      const targetH = 34 + expand.scrollHeight + 8;
+      const listW = Math.ceil(expand.scrollWidth) + 28;
+      const targetW = Math.max(collapsedW, listW, 176);
+      const targetH = 34 + Math.ceil(expand.scrollHeight) + 6;
       island.style.width = `${targetW}px`;
       island.style.height = `${targetH}px`;
       island.classList.add('open');
     } else {
       island.classList.remove('open');
-      const collapsedW = Math.max(114, Math.ceil(bar.scrollWidth) + 26);
       island.style.width = `${collapsedW}px`;
       island.style.height = '34px';
     }
