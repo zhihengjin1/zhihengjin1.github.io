@@ -15,7 +15,7 @@ For routine updates, edit only `content/`. Every module contains an `index.json`
 python3 scripts/build_content.py
 ```
 
-5. 看到 `VALIDATION PASSED` 和 `BUILT assets/data/bundle.js` 后再提交。若字段拼错、枚举越界、文件丢失或 JSON 无效，构建会直接失败，不会生成半成品网站。
+5. 看到 `VALIDATION PASSED` 和带版本号的 `BUILT assets/data/bundle.js?v=...` 后再提交。构建脚本会同步更新 `index.html` 中的内容版本，避免刷新后继续读取旧内容；若字段拼错、枚举越界、文件丢失或 JSON 无效，构建会直接失败，不会生成半成品网站。
 
 ## Recommended folder pattern / 推荐目录
 

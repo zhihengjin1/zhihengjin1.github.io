@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Validate content/<module>/index.json + UTF-8 .md files and compile into assets/data/bundle.js for zero-latency loading."""
 import json
+import hashlib
 import os
 import re
 import subprocess
@@ -86,7 +87,22 @@ js_payload = (
 with open(out_path, "w", encoding="utf-8", newline="\n") as f:
     f.write(js_payload)
 
+# Give the content bundle a deterministic URL derived from its contents. This
+# keeps normal browser caching fast while preventing a refreshed HTML page from
+# loading an older bundle after a content update.
+bundle_version = hashlib.sha256(js_payload.encode("utf-8")).hexdigest()[:12]
+index_path = os.path.join(ROOT, "index.html")
+index_html = open(index_path, "r", encoding="utf-8").read()
+versioned_html = re.sub(
+    r'assets/data/bundle\.js(?:\?v=[a-f0-9]+)?',
+    f'assets/data/bundle.js?v={bundle_version}',
+    index_html,
+)
+if versioned_html != index_html:
+    with open(index_path, "w", encoding="utf-8", newline="\n") as f:
+        f.write(versioned_html)
+
 print(
-    f"BUILT assets/data/bundle.js ({len(js_payload)} bytes) — "
+    f"BUILT assets/data/bundle.js?v={bundle_version} ({len(js_payload)} bytes) — "
     f"{len(MODULES)} modules, {total_md} UTF-8 .md files, {total_img} local figures passed."
 )
