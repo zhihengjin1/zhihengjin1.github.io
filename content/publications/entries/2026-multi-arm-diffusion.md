@@ -15,6 +15,11 @@ image: content/publications/figures/2026-multi-arm-diffusion.svg
 paper_url:
 code_url:
 ---
+
+## Abstract
+This paper investigates scalable motion planning for multi-arm robotic manipulator systems operating in shared workspaces. By combining lightweight diffusion priors with reactive flow matching, the proposed framework generates smooth, collision-aware trajectories with low inference overhead for industrial automation scenarios.
+
+## BibTeX
 ```bibtex
 @article{jin2026scalable,
   title={Scalable Multi-Arm Trajectory Planning via Lightweight Diffusion and Reactive Flow Matching},

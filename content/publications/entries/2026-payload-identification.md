@@ -15,6 +15,11 @@ image: content/publications/figures/2026-payload-identification.svg
 paper_url:
 code_url:
 ---
+
+## Abstract
+Accurate online payload identification is essential for reliable predictive control of robotic manipulators handling varying loads. This work introduces a diffusion-initialized estimation scheme that accelerates parameter convergence and improves trajectory tracking reliability within a model predictive control loop.
+
+## BibTeX
 ```bibtex
 @article{jin2026diffusion,
   title={Diffusion-Initialized Payload Identification for Predictive Control},

@@ -11,7 +11,7 @@
     pubCategory: 'All',
     pubKeyword: 'All',
     kwOpen: false,
-    openBibtexId: null,
+    drawerByPub: {}, // { [pubId]: 'abstract' | 'bibtex' | null }
     activeNewsId: null
   };
 
@@ -21,7 +21,7 @@
     document.getElementById('toast-text').textContent = msg;
     el.classList.add('show');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => el.classList.remove('show'), 2000);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 1900);
   }
 
   function copyText(text, msg) {
@@ -55,7 +55,7 @@
       const dist = Math.abs(i - idx);
       if (i !== idx && dist <= 3) {
         sib.classList.remove('tag-wave');
-        sib.style.setProperty('--wave-delay', `${dist * 65}ms`);
+        sib.style.setProperty('--wave-delay', `${dist * 60}ms`);
         void sib.offsetWidth;
         sib.classList.add('tag-wave');
       }
@@ -66,10 +66,16 @@
     root.querySelectorAll('.liquid-card').forEach(card => {
       if (card.dataset.glare) return;
       card.dataset.glare = '1';
+      let rafPending = false;
       card.addEventListener('mousemove', (e) => {
-        const rect = card.getBoundingClientRect();
-        card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
-        card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+        if (rafPending) return;
+        rafPending = true;
+        requestAnimationFrame(() => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+          card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+          rafPending = false;
+        });
       }, { passive: true });
     });
   }
@@ -140,7 +146,7 @@
     document.body.style.overflow = '';
   }
 
-  // Publications Rendering & Filters
+  // Publications Filters & Silky Dynamic Island
   function getCategoryCount(cat) {
     if (cat === 'All') return state.publications.length;
     if (cat === 'Submitted') return state.publications.filter(p => p.submitted).length;
@@ -169,22 +175,8 @@
     });
   }
 
-  function renderKeywordDropdown() {
-    const toggle = document.getElementById('kw-toggle');
-    const island = document.getElementById('kw-island');
-    const clearBtn = document.getElementById('kw-clear');
-    const label = document.getElementById('kw-label');
-    const chevron = document.getElementById('kw-chevron');
+  function buildKeywordChips() {
     const options = document.getElementById('kw-options');
-
-    label.textContent = state.pubKeyword === 'All' ? 'Keywords' : state.pubKeyword;
-    toggle.setAttribute('aria-expanded', String(state.kwOpen));
-    island.classList.toggle('open', state.kwOpen);
-    chevron.style.transform = state.kwOpen ? 'rotate(180deg)' : 'rotate(0deg)';
-
-    const showClear = state.pubKeyword !== 'All' && !state.kwOpen;
-    clearBtn.classList.toggle('hidden', !showClear);
-
     options.innerHTML = getKeywords().map((kw, idx) => {
       const cnt = kw === 'All' ? state.publications.length : state.publications.filter(p => p.keywords.includes(kw)).length;
       return `<button type="button" data-kw="${escapeHtml(kw)}" class="kw-chip${state.pubKeyword === kw ? ' active' : ''}" style="--ci:${idx}">
@@ -192,16 +184,89 @@
         <span class="font-mono" style="font-size:0.66rem;opacity:0.75">(${cnt})</span>
       </button>`;
     }).join('');
-
     options.querySelectorAll('[data-kw]').forEach(btn => {
       btn.addEventListener('click', (e) => {
         e.stopPropagation();
         state.pubKeyword = btn.getAttribute('data-kw');
         state.kwOpen = false;
-        renderKeywordDropdown();
+        syncKeywordIslandState();
         renderPublications();
       });
     });
+  }
+
+  // Pure class/text toggle without destroying DOM -> 100% silky CSS transitions
+  function syncKeywordIslandState() {
+    const toggle = document.getElementById('kw-toggle');
+    const island = document.getElementById('kw-island');
+    const clearBtn = document.getElementById('kw-clear');
+    const label = document.getElementById('kw-label');
+    const chevron = document.getElementById('kw-chevron');
+
+    label.textContent = state.pubKeyword === 'All' ? 'Keywords' : state.pubKeyword;
+    toggle.setAttribute('aria-expanded', String(state.kwOpen));
+    island.classList.toggle('open', state.kwOpen);
+    chevron.style.transform = state.kwOpen ? 'rotate(180deg)' : 'rotate(0deg)';
+    clearBtn.classList.toggle('hidden', !(state.pubKeyword !== 'All' && !state.kwOpen));
+
+    document.querySelectorAll('#kw-options [data-kw]').forEach(chip => {
+      chip.classList.toggle('active', chip.getAttribute('data-kw') === state.pubKeyword);
+    });
+  }
+
+  function buildDrawerContent(pub, mode) {
+    if (mode === 'abstract') {
+      return `
+        <div class="pub-drawer-head">
+          <span class="pub-drawer-label"><span class="kw-dot"></span>Abstract</span>
+          <button type="button" data-drawer-close="${pub.id}" class="kw-clear" aria-label="Close">${svg('x', 10)}</button>
+        </div>
+        <p class="pub-abstract-text">${inlineMd(pub.abstract)}</p>
+      `;
+    }
+    if (mode === 'bibtex') {
+      return `
+        <div class="pub-drawer-head">
+          <span class="pub-drawer-label"><span class="kw-dot"></span>BibTeX Citation</span>
+          <div style="display:flex;align-items:center;gap:0.4rem">
+            <button type="button" data-bib-copy="${pub.id}" class="bibtex-copy-btn apple-spring" style="position:static">Copy</button>
+            <button type="button" data-drawer-close="${pub.id}" class="kw-clear" aria-label="Close">${svg('x', 10)}</button>
+          </div>
+        </div>
+        <pre class="pub-bibtex-pre">${escapeHtml(pub.bibtex)}</pre>
+      `;
+    }
+    return '';
+  }
+
+  // Silky in-place Full-Width Island Drawer Toggle (no card DOM rebuild!)
+  function togglePubDrawer(pubId, mode) {
+    const pub = state.publications.find(p => p.id === pubId);
+    if (!pub) return;
+    const card = document.querySelector(`[data-pub-card="${pubId}"]`);
+    if (!card) return;
+    const drawer = card.querySelector('.pub-drawer');
+    const island = card.querySelector('.pub-drawer-island');
+    const current = state.drawerByPub[pubId] || null;
+    const next = current === mode ? null : mode;
+    state.drawerByPub[pubId] = next;
+
+    // Update active pill states smoothly
+    card.querySelectorAll('[data-drawer-toggle]').forEach(btn => {
+      const m = btn.getAttribute('data-drawer-mode');
+      btn.classList.toggle('active-pill', m === next);
+    });
+
+    if (next) {
+      island.innerHTML = buildDrawerContent(pub, next);
+      drawer.classList.add('open');
+      const closeBtn = island.querySelector('[data-drawer-close]');
+      if (closeBtn) closeBtn.addEventListener('click', (e) => { e.stopPropagation(); togglePubDrawer(pubId, next); });
+      const copyBtn = island.querySelector('[data-bib-copy]');
+      if (copyBtn) copyBtn.addEventListener('click', (e) => { e.stopPropagation(); copyText(pub.bibtex, 'BibTeX copied'); });
+    } else {
+      drawer.classList.remove('open');
+    }
   }
 
   function renderPublications() {
@@ -224,82 +289,61 @@
         state.pubCategory = 'All';
         state.pubKeyword = 'All';
         renderCategoryBar();
-        renderKeywordDropdown();
+        syncKeywordIslandState();
         renderPublications();
       });
       return;
     }
 
     list.innerHTML = filtered.map(pub => {
-      const isBib = state.openBibtexId === pub.id;
+      const activeMode = state.drawerByPub[pub.id] || null;
       const thumb = pub.image
-        ? `<img src="${escapeHtml(pub.image)}" alt="${escapeHtml(pub.title)}" onerror="this.style.display='none';this.nextElementSibling.style.display='block';"><div style="display:none;width:100%;height:100%">${R.paperDiagramSvg(pub.diagram)}</div>`
+        ? `<img src="${escapeHtml(pub.image)}" alt="${escapeHtml(pub.title)}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='block';"><div style="display:none;width:100%;height:100%">${R.paperDiagramSvg(pub.diagram)}</div>`
         : R.paperDiagramSvg(pub.diagram);
 
-      return `<article class="liquid-card apple-spring pub-card">
-        <div class="pub-thumb">
-          ${thumb}
-          ${pub.venueShort ? `<span class="pub-venue-badge">${escapeHtml(pub.venueShort)}</span>` : ''}
+      return `<article class="liquid-card pub-card" data-pub-card="${pub.id}">
+        <div class="pub-top-row">
+          <div class="pub-thumb">
+            ${thumb}
+            ${pub.venueShort ? `<span class="pub-venue-badge">${escapeHtml(pub.venueShort)}</span>` : ''}
+          </div>
+          <div class="pub-body">
+            <div class="pub-tags-row">
+              <div class="pub-tag-set">
+                <span class="badge-blue">${escapeHtml(pub.category)}</span>
+                ${pub.status ? `<span class="badge-muted">${escapeHtml(pub.status)}</span>` : ''}
+                ${pub.year ? `<span class="badge-muted font-mono">${escapeHtml(pub.year)}</span>` : ''}
+              </div>
+              <div class="pub-tag-set">
+                ${pub.keywords.map(k => `<span class="badge-muted">${escapeHtml(k)}</span>`).join('')}
+              </div>
+            </div>
+            <h3 class="pub-title">${escapeHtml(pub.title)}</h3>
+            <p class="pub-authors">${pub.authorsHtml}</p>
+            <p class="pub-venue">${pub.venueHtml}</p>
+            <div class="pub-actions">
+              ${pub.abstract ? `<button type="button" data-drawer-toggle="${pub.id}" data-drawer-mode="abstract" class="action-pill apple-spring${activeMode === 'abstract' ? ' active-pill' : ''}">${svg('file-text', 12)}<span>Abstract</span></button>` : ''}
+              ${pub.bibtex ? `<button type="button" data-drawer-toggle="${pub.id}" data-drawer-mode="bibtex" class="action-pill apple-spring${activeMode === 'bibtex' ? ' active-pill' : ''}">${svg('quote', 12)}<span>BibTeX</span></button>` : ''}
+              ${pub.paperUrl ? `<a href="${escapeHtml(pub.paperUrl)}" target="_blank" rel="noopener noreferrer" class="action-pill apple-spring">${svg('link', 12)}<span>Paper</span></a>` : ''}
+              ${pub.codeUrl ? `<a href="${escapeHtml(pub.codeUrl)}" target="_blank" rel="noopener noreferrer" class="action-pill apple-spring">${svg('github', 12)}<span>Code</span></a>` : ''}
+            </div>
+          </div>
         </div>
-        <div class="pub-body">
-          <div class="pub-tags-row">
-            <div class="pub-tag-set">
-              <span class="badge-blue">${escapeHtml(pub.category)}</span>
-              ${pub.status ? `<span class="badge-muted">${escapeHtml(pub.status)}</span>` : ''}
-              ${pub.year ? `<span class="badge-muted font-mono">${escapeHtml(pub.year)}</span>` : ''}
-            </div>
-            <div class="pub-tag-set">
-              ${pub.keywords.map(k => `<span class="badge-muted">${escapeHtml(k)}</span>`).join('')}
-            </div>
+        <div class="pub-drawer${activeMode ? ' open' : ''}">
+          <div class="pub-drawer-inner">
+            <div class="pub-drawer-island">${activeMode ? buildDrawerContent(pub, activeMode) : ''}</div>
           </div>
-          <h3 class="pub-title">${escapeHtml(pub.title)}</h3>
-          <p class="pub-authors">${pub.authorsHtml}</p>
-          <p class="pub-venue">${pub.venueHtml}</p>
-          <div class="pub-actions">
-            ${pub.paperUrl ? `<a href="${escapeHtml(pub.paperUrl)}" target="_blank" rel="noopener noreferrer" class="action-pill apple-spring">${svg('file-text', 12)}<span>Paper</span></a>` : ''}
-            ${pub.codeUrl ? `<a href="${escapeHtml(pub.codeUrl)}" target="_blank" rel="noopener noreferrer" class="action-pill apple-spring">${svg('github', 12)}<span>Code</span></a>` : ''}
-            ${pub.bibtex ? `<button type="button" data-bib-toggle="${pub.id}" class="action-pill apple-spring">${svg('quote', 12)}<span>${isBib ? 'Hide BibTeX' : 'BibTeX'}</span></button>` : ''}
-          </div>
-          ${isBib ? `<div class="bibtex-box"><button type="button" data-bib-copy="${pub.id}" class="bibtex-copy-btn apple-spring">Copy</button><pre>${escapeHtml(pub.bibtex)}</pre></div>` : ''}
         </div>
       </article>`;
     }).join('');
 
     bindCardGlare(list);
-    list.querySelectorAll('[data-bib-toggle]').forEach(btn => {
+    list.querySelectorAll('[data-drawer-toggle]').forEach(btn => {
       btn.addEventListener('click', (e) => {
         e.stopPropagation();
-        const id = btn.getAttribute('data-bib-toggle');
-        state.openBibtexId = state.openBibtexId === id ? null : id;
-        renderPublications();
+        togglePubDrawer(btn.getAttribute('data-drawer-toggle'), btn.getAttribute('data-drawer-mode'));
       });
     });
-    list.querySelectorAll('[data-bib-copy]').forEach(btn => {
-      btn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const p = state.publications.find(x => x.id === btn.getAttribute('data-bib-copy'));
-        if (p) copyText(p.bibtex, 'BibTeX copied');
-      });
-    });
-  }
-
-  const utf8Decoder = new TextDecoder('utf-8');
-
-  async function fetchUtf8Text(path) {
-    const res = await fetch(path, { cache: 'no-cache' });
-    if (!res.ok) throw new Error(`HTTP ${res.status} loading ${path}`);
-    const buf = await res.arrayBuffer();
-    return utf8Decoder.decode(buf).replace(/^\uFEFF/, '');
-  }
-
-  async function fetchModuleFromManifest(manifestPath) {
-    const rawJson = await fetchUtf8Text(manifestPath);
-    const manifest = JSON.parse(rawJson);
-    const paths = Array.isArray(manifest.items) ? manifest.items : [];
-    const results = await Promise.allSettled(paths.map(p => fetchUtf8Text(p)));
-    return results
-      .filter(r => r.status === 'fulfilled')
-      .map(r => r.value);
   }
 
   function safeRender(name, fn, fallbackRootId) {
@@ -313,27 +357,7 @@
   }
 
   async function loadAllContent() {
-    const modules = [
-      ['profile', 'content/profile/index.json'],
-      ['news', 'content/news/index.json'],
-      ['about', 'content/about/index.json'],
-      ['statement', 'content/statement/index.json'],
-      ['publications', 'content/publications/index.json'],
-      ['opensource', 'content/opensource/index.json'],
-      ['skills', 'content/skills/index.json'],
-      ['talks', 'content/talks/index.json'],
-      ['teaching', 'content/teaching/index.json'],
-      ['service', 'content/service/index.json'],
-      ['education', 'content/education/index.json'],
-      ['experience', 'content/experience/index.json']
-    ];
-
-    const settled = await Promise.allSettled(modules.map(([, path]) => fetchModuleFromManifest(path)));
-    const data = {};
-    modules.forEach(([key], idx) => {
-      if (settled[idx].status === 'fulfilled') data[key] = settled[idx].value;
-      else console.warn(`[Module ${key}] manifest load failed:`, settled[idx].reason);
-    });
+    const data = await window.ContentLoader.loadAll();
 
     safeRender('profile', () => R.renderProfile(data.profile || []), 'profile-root');
     safeRender('news', () => { state.news = R.parseNewsDocs(data.news || []); renderNewsSidebar(); }, 'sidebar-news-list');
@@ -343,16 +367,17 @@
         state.pubCategory = 'All';
         state.pubKeyword = tag;
         renderCategoryBar();
-        renderKeywordDropdown();
+        syncKeywordIslandState();
         renderPublications();
-        setTimeout(() => document.getElementById('publications').scrollIntoView({ behavior: 'smooth' }), 180);
+        setTimeout(() => document.getElementById('publications').scrollIntoView({ behavior: 'smooth' }), 160);
       }
     }), 'about-root');
     safeRender('statement', () => R.renderStatement(data.statement || []), 'statement-root');
     safeRender('publications', () => {
       state.publications = R.parsePublicationDocs(data.publications || []);
       renderCategoryBar();
-      renderKeywordDropdown();
+      buildKeywordChips();
+      syncKeywordIslandState();
       renderPublications();
     }, 'pub-list');
     safeRender('opensource', () => R.renderOpenSource(data.opensource || []), 'opensource-root');
@@ -372,7 +397,7 @@
 
     const revealObs = new IntersectionObserver((entries) => {
       entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
-    }, { threshold: 0.06 });
+    }, { threshold: 0.05 });
     sections.forEach(s => revealObs.observe(s));
 
     const spyObs = new IntersectionObserver((entries) => {
@@ -402,7 +427,6 @@
   }
 
   document.addEventListener('DOMContentLoaded', () => {
-    // Hydrate static UI icons
     document.getElementById('mobile-menu-icon').innerHTML = svg('menu', 14);
     document.getElementById('news-expand-icon').innerHTML = svg('maximize-2', 11);
     document.getElementById('kw-chevron').innerHTML = svg('chevron-down', 13);
@@ -411,40 +435,36 @@
     document.getElementById('close-news-btn').innerHTML = svg('x', 15);
     renderThemeIcon();
 
-    // Theme toggle
     document.getElementById('theme-toggle').addEventListener('click', () => {
       const dark = document.documentElement.classList.toggle('dark');
       try { localStorage.setItem('zj-theme', dark ? 'dark' : 'light'); } catch (e) {}
       renderThemeIcon();
     });
 
-    // Mobile menu
     const mobileMenu = document.getElementById('mobile-menu');
     document.getElementById('mobile-menu-btn').addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
     document.querySelectorAll('.mobile-nav-link').forEach(a => a.addEventListener('click', () => mobileMenu.classList.add('hidden')));
 
-    // Morphing Liquid Glass Keyword Island
     document.getElementById('kw-toggle').addEventListener('click', (e) => {
       e.stopPropagation();
       state.kwOpen = !state.kwOpen;
-      renderKeywordDropdown();
+      syncKeywordIslandState();
     });
     document.getElementById('kw-clear').addEventListener('click', (e) => {
       e.stopPropagation();
       state.pubKeyword = 'All';
       state.kwOpen = false;
-      renderKeywordDropdown();
+      syncKeywordIslandState();
       renderPublications();
     });
     document.addEventListener('click', (e) => {
       const wrap = document.getElementById('keyword-dropdown');
       if (state.kwOpen && wrap && !wrap.contains(e.target)) {
         state.kwOpen = false;
-        renderKeywordDropdown();
+        syncKeywordIslandState();
       }
     });
 
-    // News modal
     document.getElementById('open-news-btn').addEventListener('click', () => openNewsModal(null));
     document.getElementById('close-news-btn').addEventListener('click', closeNewsModal);
     document.getElementById('close-news-footer-btn').addEventListener('click', closeNewsModal);

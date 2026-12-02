@@ -15,6 +15,11 @@ image: content/publications/figures/example-figure.svg
 paper_url:
 code_url:
 ---
+
+## Abstract
+Write your paper abstract here. Clicking the Abstract pill smoothly expands a full-width Liquid Glass drawer beneath the entire publication card.
+
+## BibTeX
 ```bibtex
 @inproceedings{jin2027example,
   title={Example Paper Title},

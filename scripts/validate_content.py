@@ -53,7 +53,7 @@ for mod in MODULES:
 
         # Verify local image / avatar / logo paths exist
         for key in ("image", "avatar", "logo"):
-            m = re.search(rf"(?m)^{key}:\s*(.+)$", text)
+            m = re.search(rf"(?m)^{key}:[ \t]*([^\r\n]+)$", text)
             if m:
                 val = m.group(1).strip()
                 if val and not val.startswith(("http://", "https://", "data:")):

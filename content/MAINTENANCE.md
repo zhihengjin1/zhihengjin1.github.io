@@ -50,7 +50,7 @@ zhihengjin1.github.io/
    ```
 3. **校验并推送**：在仓库根目录运行自检脚本，确认通过后推送到 GitHub：
    ```bash
-   python3 scripts/validate_content.py
+   python3 scripts/build_content.py
    git add .
    git commit -m "update: add new paper"
    git push
@@ -180,7 +180,8 @@ zhihengjin1.github.io/
 | `image` | 选填 | **论文配图路径（统一存放于 `content/publications/figures/`，支持 `.png` / `.jpg` / `.svg` / `.webp`）**。目前两篇论文已内置矢量图文件，日后直接替换为你的真实论文架构图即可 | `content/publications/figures/2026-multi-arm-diffusion.svg` |
 | `paper_url` | 选填 | 论文原文 / arXiv / DOI 链接；填写后自动出现 `Paper` 按钮，留空不显示 | *(可留空)* |
 | `code_url` | 选填 | 论文代码仓库链接；填写后自动出现 `Code` 按钮，留空不显示 | *(可留空)* |
-| 正文 BibTeX | 选填 | 用 ```` ```bibtex ... ``` ```` 代码块包裹；填写后自动显示 `BibTeX` 展开按钮与一键 `Copy` 复制功能 | 见 `example.md` |
+| 正文 `## Abstract` | 选填 | 论文摘要；填写后自动显示 `Abstract` 胶囊按钮，点击后在**整张论文卡片下方全宽灵动岛平滑展开** | 见 `example.md` |
+| 正文 `## BibTeX` | 选填 | 用 ```` ```bibtex ... ``` ```` 代码块包裹；点击后在**整张论文卡片下方全宽灵动岛平滑展开**并支持一键复制 | 见 `example.md` |
 
 ---
 

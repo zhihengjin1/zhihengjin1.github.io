@@ -155,6 +155,7 @@ window.Renderers = (function () {
   function parsePublicationDocs(docs) {
     return (docs || []).map((raw, idx) => {
       const { meta: m, body } = parseFrontmatterBlock(stripComments(raw));
+      const sections = parseHeadingSections(body);
       const keywords = (m.keywords || '').split(',').map(s => s.trim()).filter(Boolean);
       const venueHtml = m.venue_journal
         ? `${escapeHtml(m.venue_prefix || '')} <strong class="pub-journal-bold">${escapeHtml(m.venue_journal)}</strong>`.trim()
@@ -174,7 +175,8 @@ window.Renderers = (function () {
         image: m.image || '',
         paperUrl: m.paper_url || '',
         codeUrl: m.code_url || '',
-        bibtex: extractCodeBlock(body)
+        abstract: (sections.Abstract || m.abstract || '').trim(),
+        bibtex: extractCodeBlock(sections.BibTeX || body)
       };
     });
   }
