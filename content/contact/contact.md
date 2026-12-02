@@ -1,4 +1,4 @@
-For research inquiries, please write by email.
+Nanjing University of Aeronautics and Astronautics(Jiangjunlu Campus)
 ## Email
 
 zjin73@nuaa.edu.cn
