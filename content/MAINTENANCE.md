@@ -115,9 +115,9 @@ Write the abstract here.
 
 图标允许：`mail`、`github`、`linkedin`、`youtube`、`bilibili`、`globe`、`book-open`、`file-text`、`link`。Email 使用 `mailto:`，点击后自动复制并在右下角提示。PDF 的 `viewer` 写 `pdf`。所有按钮使用同一 Liquid Glass 样式，不再设置 CV 高亮。`## Row` 标题只用于整理 Markdown，网页会把所有链接汇总到同一个自由流式容器中，根据文字长度自动组合、换行和缩放。
 
-页面底部 Contact 不再复用这些社交链接。它只读取 `content/contact/contact.md`：`## Intro` 写联系说明，`## Email` 写一个邮箱，`## Address` 可写多行单位和地址。点击邮箱仍会复制并显示右下角提示。不要把 GitHub、YouTube、LinkedIn 等链接重复写进 Contact。
+页面底部 Contact 不再复用这些社交链接。它只读取 `content/contact/contact.md`：`## Intro` 写两栏上方的联系说明，`## Email` 写左栏邮箱，`## Address` 写右栏地址；Address 中每一行会在网页右栏独立换行显示。点击左侧邮箱仍会复制并显示右下角提示。手机端两栏自动上下堆叠。不要把 GitHub、YouTube、LinkedIn 等链接重复写进 Contact。
 
-The bottom contact panel is maintained independently in `content/contact/contact.md`. Keep only the short introduction, email address, and multi-line institutional/postal address there. Social and profile links remain in the left profile panel and must not be duplicated in Contact.
+The bottom contact panel is maintained independently in `content/contact/contact.md`. `## Email` renders in the left column and remains copyable; every non-empty line under `## Address` renders as a separate line in the right column. The two columns stack on mobile. Social and profile links remain in the left profile panel and must not be duplicated in Contact.
 
 ## Presentations / 报告与海报
 

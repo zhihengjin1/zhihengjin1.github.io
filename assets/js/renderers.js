@@ -106,13 +106,22 @@ window.Renderers = (function () {
     const sections = parseHeadingSections(stripComments(raw));
     const intro = (sections.Intro || 'For research inquiries and collaboration, please write by email.').trim();
     const email = (sections.Email || '').trim().replace(/^mailto:/i, '');
-    const address = (sections.Address || '').split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+    const address = (sections.Address || '').split(/\r?\n/).map(line => line.trim()).filter(Boolean);
+
     document.getElementById('contact-root').innerHTML = `
-      <div class="contact-copy">
-        <p>${inlineMd(intro)}</p>
+      ${intro ? `<div class="contact-copy"><p>${inlineMd(intro)}</p></div>` : ''}
+      <div class="contact-grid">
+        <section class="contact-block contact-email-block" aria-label="Email address">
+          <span class="contact-label">Email</span>
+          ${email ? `<button type="button" class="contact-email apple-spring" data-copy-email="${escapeHtml(email)}">${svg('mail', 16)}<strong>${escapeHtml(email)}</strong></button>` : '<span class="contact-empty">To be added</span>'}
+        </section>
+        <address class="contact-block contact-address-block">
+          <span class="contact-label">Address</span>
+          <div class="contact-address-lines">
+            ${address.length ? address.map(line => `<span>${escapeHtml(line)}</span>`).join('') : '<span class="contact-empty">To be added</span>'}
+          </div>
+        </address>
       </div>
-      ${email ? `<button type="button" class="contact-email apple-spring" data-copy-email="${escapeHtml(email)}">${svg('mail', 16)}<strong>${escapeHtml(email)}</strong></button>` : ''}
-      ${address.length ? `<address class="contact-location">${address.map(escapeHtml).join('<br>')}</address>` : ''}
     `;
   }
 
