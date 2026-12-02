@@ -195,23 +195,37 @@
     });
   }
 
-  // Pure class/text toggle without destroying DOM -> 100% silky CSS transitions
+  // Exact-box spring morphing (measures real collapsed/expanded pixel size -> silky iOS Dynamic Island)
   function syncKeywordIslandState() {
     const toggle = document.getElementById('kw-toggle');
     const island = document.getElementById('kw-island');
+    const bar = island.querySelector('.kw-island-bar');
+    const expand = island.querySelector('.kw-island-expand');
     const clearBtn = document.getElementById('kw-clear');
     const label = document.getElementById('kw-label');
     const chevron = document.getElementById('kw-chevron');
 
     label.textContent = state.pubKeyword === 'All' ? 'Keywords' : state.pubKeyword;
     toggle.setAttribute('aria-expanded', String(state.kwOpen));
-    island.classList.toggle('open', state.kwOpen);
     chevron.style.transform = state.kwOpen ? 'rotate(180deg)' : 'rotate(0deg)';
     clearBtn.classList.toggle('hidden', !(state.pubKeyword !== 'All' && !state.kwOpen));
 
     document.querySelectorAll('#kw-options [data-kw]').forEach(chip => {
       chip.classList.toggle('active', chip.getAttribute('data-kw') === state.pubKeyword);
     });
+
+    if (state.kwOpen) {
+      const targetW = 268;
+      const targetH = 34 + expand.scrollHeight + 8;
+      island.style.width = `${targetW}px`;
+      island.style.height = `${targetH}px`;
+      island.classList.add('open');
+    } else {
+      island.classList.remove('open');
+      const collapsedW = Math.max(114, Math.ceil(bar.scrollWidth) + 26);
+      island.style.width = `${collapsedW}px`;
+      island.style.height = '34px';
+    }
   }
 
   function buildDrawerContent(pub, mode) {

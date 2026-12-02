@@ -6,9 +6,9 @@ window.PolyMesh = (function () {
     let width = 0, height = 0, nodes = [], rafId = null, running = true;
     const mouse = { x: -9999, y: -9999, tx: -9999, ty: -9999, active: false };
 
-    const LINK_DIST = 148;
+    const LINK_DIST = 162;
     const LINK_DIST_SQ = LINK_DIST * LINK_DIST;
-    const GRAB_DIST = 175;
+    const GRAB_DIST = 198;
     const GRAB_DIST_SQ = GRAB_DIST * GRAB_DIST;
 
     window.addEventListener('mousemove', (e) => {
@@ -39,15 +39,15 @@ window.PolyMesh = (function () {
       canvas.width = Math.round(width * dpr);
       canvas.height = Math.round(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const count = Math.min(58, Math.max(28, Math.floor((width * height) / 21000)));
+      const count = Math.min(78, Math.max(38, Math.floor((width * height) / 14500)));
       nodes = Array.from({ length: count }, () => ({
         x: Math.random() * width,
         y: Math.random() * height,
-        vx: (Math.random() - 0.5) * 0.18,
-        vy: (Math.random() - 0.5) * 0.18,
+        vx: (Math.random() - 0.5) * 0.21,
+        vy: (Math.random() - 0.5) * 0.21,
         ox: 0,
         oy: 0,
-        r: Math.random() * 1.2 + 1.2
+        r: Math.random() * 1.4 + 1.5
       }));
     }
 
@@ -64,7 +64,7 @@ window.PolyMesh = (function () {
       const isDark = document.documentElement.classList.contains('dark');
       const lineRgb = isDark ? '147, 197, 253' : '30, 64, 118';
       const grabRgb = isDark ? '96, 165, 250' : '29, 99, 220';
-      const dotColor = isDark ? 'rgba(147, 197, 253, 0.45)' : 'rgba(30, 64, 118, 0.32)';
+      const dotColor = isDark ? 'rgba(147, 197, 253, 0.58)' : 'rgba(25, 58, 112, 0.46)';
       const len = nodes.length;
 
       ctx.fillStyle = dotColor;
@@ -109,12 +109,12 @@ window.PolyMesh = (function () {
           const dy = n.ry - m.ry;
           const d2 = dx * dx + dy * dy;
           if (d2 < LINK_DIST_SQ) {
-            const alpha = (1 - Math.sqrt(d2) / LINK_DIST) * (isDark ? 0.24 : 0.18);
+            const alpha = (1 - Math.sqrt(d2) / LINK_DIST) * (isDark ? 0.34 : 0.28);
             ctx.beginPath();
             ctx.moveTo(n.rx, n.ry);
             ctx.lineTo(m.rx, m.ry);
             ctx.strokeStyle = `rgba(${lineRgb},${alpha.toFixed(3)})`;
-            ctx.lineWidth = 0.85;
+            ctx.lineWidth = 1.05;
             ctx.stroke();
           }
         }
@@ -125,12 +125,12 @@ window.PolyMesh = (function () {
           const mdy = mouse.y - n.ry;
           const md2 = mdx * mdx + mdy * mdy;
           if (md2 < GRAB_DIST_SQ) {
-            const alpha = (1 - Math.sqrt(md2) / GRAB_DIST) * (isDark ? 0.38 : 0.28);
+            const alpha = (1 - Math.sqrt(md2) / GRAB_DIST) * (isDark ? 0.52 : 0.44);
             ctx.beginPath();
             ctx.moveTo(n.rx, n.ry);
             ctx.lineTo(mouse.x, mouse.y);
             ctx.strokeStyle = `rgba(${grabRgb},${alpha.toFixed(3)})`;
-            ctx.lineWidth = 0.95;
+            ctx.lineWidth = 1.2;
             ctx.stroke();
           }
         }
