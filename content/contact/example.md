@@ -1,9 +1,12 @@
-## Intro
 For research inquiries and collaboration, please write by email.
 
 ## Email
 your.name@example.edu
 
 ## Address
-Building or Department, University
-City, Country
+| Field | Value |
+|---|---|
+| Building | No. 29 Example Avenue |
+| Facility | Example Facility |
+| City | Example City |
+| Country | Example Country |

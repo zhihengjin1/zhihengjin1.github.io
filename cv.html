@@ -4,112 +4,94 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Zhiheng Jin — CV</title>
-  <link rel="stylesheet" href="assets/css/styles.css" />
   <style>
-    body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; background: #eef2f7; }
-    html.dark body { background: #070b14; }
-    .cv-topbar {
-      position: sticky; top: 0; z-index: 20;
-      display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
-      height: 46px; padding: 0 1.25rem;
-      background: rgba(255, 255, 255, 0.62);
-      backdrop-filter: blur(30px) saturate(200%);
-      -webkit-backdrop-filter: blur(30px) saturate(200%);
-      border-bottom: 1px solid var(--border-subtle);
+    :root { color-scheme: light dark; }
+    * { box-sizing: border-box; }
+    html, body { min-height: 100%; }
+    body {
+      margin: 0;
+      background: #e9eef4;
+      color: #172033;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
     }
-    html.dark .cv-topbar { background: rgba(9, 14, 26, 0.68); }
-    .cv-btn {
-      display: inline-flex; align-items: center; gap: 0.35rem;
-      padding: 0.32rem 0.85rem; border-radius: 999px; font-size: 0.76rem; font-weight: 500;
-      border: 1px solid var(--border-subtle); background: var(--glass-bg-strong); color: var(--text-primary);
-    }
-    .cv-btn.primary { background: #0f2544; color: #ffffff; border-color: transparent; }
-    html.dark .cv-btn.primary { background: #2563eb; }
-    .cv-zoom-group { display: inline-flex; align-items: center; gap: 0.35rem; }
-    .cv-zoom-label { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.72rem; min-width: 44px; text-align: center; color: var(--text-secondary); }
     .cv-stage {
-      flex: 1;
+      min-height: 100vh;
       display: flex;
-      justify-content: center;
       align-items: flex-start;
-      padding: 1.75rem 1rem 3rem;
-      overflow-y: auto;
+      justify-content: center;
+      padding: clamp(0.5rem, 1.8vh, 1.1rem) clamp(0.35rem, 1.4vw, 1rem) 2rem;
     }
     .cv-a4-sheet {
-      width: min(92vw, 794px);
-      height: calc(min(92vw, 794px) * 1.4142);
-      min-height: 82vh;
-      background: #ffffff;
-      border-radius: 14px;
-      overflow: hidden;
-      border: 1px solid rgba(15, 37, 68, 0.10);
-      box-shadow: 0 24px 60px -18px rgba(15, 23, 42, 0.22), 0 4px 12px rgba(15, 23, 42, 0.06);
-      transition: width 0.26s cubic-bezier(0.22, 1, 0.36, 1), height 0.26s cubic-bezier(0.22, 1, 0.36, 1);
       position: relative;
+      width: min(97vw, 960px);
+      aspect-ratio: 210 / 297;
+      overflow: hidden;
+      background: #ffffff;
+      border: 1px solid rgba(15, 37, 68, 0.1);
+      border-radius: 8px;
+      box-shadow: 0 18px 48px -20px rgba(15, 23, 42, 0.28);
     }
-    .cv-frame { width: 100%; height: 100%; border: 0; display: block; background: #ffffff; }
+    .cv-frame {
+      width: 100%;
+      height: 100%;
+      display: block;
+      border: 0;
+      background: #ffffff;
+    }
     .cv-fallback {
-      position: absolute; inset: 0; display: none; align-items: center; justify-content: center;
-      padding: 2rem; text-align: center; background: #ffffff; color: #475467;
+      position: absolute;
+      inset: 0;
+      display: none;
+      place-items: center;
+      padding: 2rem;
+      background: #ffffff;
+      color: #475467;
+      text-align: center;
+      font-size: 0.95rem;
+    }
+    @media (prefers-color-scheme: dark) {
+      body { background: #090e18; }
+    }
+    @media (max-width: 640px) {
+      .cv-stage { padding: 0; }
+      .cv-a4-sheet {
+        width: 100vw;
+        min-height: 100vh;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+      }
     }
   </style>
 </head>
 <body>
-  <header class="cv-topbar">
-    <a href="./" class="cv-btn apple-spring">← Back</a>
-    <div class="cv-zoom-group">
-      <button type="button" id="zoom-out" class="cv-btn apple-spring" aria-label="Zoom out">−</button>
-      <span id="zoom-label" class="cv-zoom-label">100%</span>
-      <button type="button" id="zoom-in" class="cv-btn apple-spring" aria-label="Zoom in">+</button>
-    </div>
-    <a id="cv-download" href="assets/files/cv.pdf" download class="cv-btn primary apple-spring">Download</a>
-  </header>
   <main class="cv-stage">
-    <div id="a4-sheet" class="cv-a4-sheet">
-      <iframe id="cv-frame" class="cv-frame" title="Curriculum Vitae PDF"></iframe>
+    <div class="cv-a4-sheet">
+      <iframe id="cv-frame" class="cv-frame" title="Curriculum Vitae"></iframe>
       <div id="cv-fallback" class="cv-fallback">
-        <div>
-          <p style="margin:0 0 1rem;font-size:0.9rem">PDF file not found yet. Place your CV at <code class="font-mono">assets/files/cv.pdf</code> in your repository.</p>
-          <a href="./" class="cv-btn primary">Return Home</a>
-        </div>
+        CV PDF is unavailable. Place the file at <code>assets/files/cv.pdf</code>.
       </div>
     </div>
   </main>
   <script>
     (function () {
-      let scale = 1.0;
-      const baseW = 794;
-      const sheet = document.getElementById('a4-sheet');
-      const label = document.getElementById('zoom-label');
-      function updateZoom() {
-        const pxW = Math.round(baseW * scale);
-        sheet.style.width = `min(94vw, ${pxW}px)`;
-        sheet.style.height = `calc(min(94vw, ${pxW}px) * 1.4142)`;
-        label.textContent = `${Math.round(scale * 100)}%`;
-      }
-      document.getElementById('zoom-in').addEventListener('click', () => { scale = Math.min(1.3, +(scale + 0.1).toFixed(1)); updateZoom(); });
-      document.getElementById('zoom-out').addEventListener('click', () => { scale = Math.max(0.75, +(scale - 0.1).toFixed(1)); updateZoom(); });
-
       const params = new URLSearchParams(window.location.search);
       let file = params.get('file') || 'assets/files/cv.pdf';
       const ghMatch = file.match(/^https?:\/\/github\.com\/([^/]+)\/([^/]+)\/blob\/(.+)$/);
-      if (ghMatch) {
-        file = `https://raw.githubusercontent.com/${ghMatch[1]}/${ghMatch[2]}/${ghMatch[3]}`;
-      }
+      if (ghMatch) file = `https://raw.githubusercontent.com/${ghMatch[1]}/${ghMatch[2]}/${ghMatch[3]}`;
+
       const frame = document.getElementById('cv-frame');
-      const dl = document.getElementById('cv-download');
-      dl.href = file;
+      const fallback = document.getElementById('cv-fallback');
+      const viewerOptions = '#toolbar=0&navpanes=0&scrollbar=1&view=FitH&page=1';
+
       fetch(file, { method: 'HEAD' })
-        .then(res => {
-          if (!res.ok) throw new Error('missing');
-          frame.src = file + '#view=FitH';
+        .then(response => {
+          if (!response.ok) throw new Error('PDF unavailable');
+          frame.src = file + viewerOptions;
         })
         .catch(() => {
-          if (/^https?:\/\//.test(file)) {
-            frame.src = file + '#view=FitH';
-          } else {
-            document.getElementById('cv-fallback').style.display = 'flex';
-          }
+          if (/^https?:\/\//.test(file)) frame.src = file + viewerOptions;
+          else fallback.style.display = 'grid';
         });
     })();
   </script>

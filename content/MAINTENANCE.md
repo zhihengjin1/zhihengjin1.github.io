@@ -433,21 +433,44 @@ The body is a concise description. Repository items are maintained manually; cre
 
 File: `content/contact/contact.md`
 
-The current layout intentionally shows one horizontal row: a copyable email followed by one address. Do not add `## Intro`, social links or extra address lines unless the layout is redesigned.
+The current module has no separate heading. It renders a two-column, two-row layout: the editable sentence and copyable email are right-aligned in the left column; the structured address is left-aligned in the right column. Do not add social links or visible `EMAIL/ADDRESS` labels.
 
-当前 Contact 只显示一行：左侧为可点击复制的邮箱，右侧紧跟一条地址；不要再写简介、可见的 `EMAIL/ADDRESS` 标签、社交链接或多行地址。
+当前 Contact 没有独立标题，使用两行两列布局：左列靠右显示可维护的一句话和可复制邮箱，右列靠左显示结构化地址的两行内容。不要再添加可见的 `EMAIL/ADDRESS` 标签或社交链接。
 
 ```markdown
+For research inquiries and collaboration, please write by email.
+
 ## Email
 
 zjin73@nuaa.edu.cn
 
 ## Address
 
-No. 29 Jiangjun Avenue, Jiangning District, Nanjing, Jiangsu
+| Field | Value |
+|---|---|
+| Building | No. 29 Jiangjun Avenue |
+| Facility | Jiangning District |
+| City | Nanjing, Jiangsu |
+| Country | China |
 ```
 
-Clicking the email displays the copy toast. Keep the address on one Markdown line so it remains one visual line.
+The sentence before the first `##` heading becomes the upper-left message, not a heading. For compatibility, a `## Intro` section is also accepted, but the plain first-line format above is preferred. Clicking the email displays the copy toast.
+
+The address table accepts exactly these field names: `Building`, `Facility`, `City`, and `Country`. The field names are not displayed. The renderer combines the values as two left-aligned lines in the right column:
+
+```text
+Building  Facility
+City      Country
+```
+
+Final geometry:
+
+| Left column (right-aligned) | Right column (left-aligned) |
+|---|---|
+| Editable sentence | Building + Facility |
+| Copyable email | City + Country |
+
+Keep every table field on one row. Empty values are omitted automatically; do not rename the four fields or translate their keys.
 
 ## 18. Images, PDFs and media / 图片、PDF 与媒体
 
@@ -473,6 +496,15 @@ Clicking the email displays the copy toast. Keep the address on one Markdown lin
 - Shared CV: `assets/files/cv.pdf`.
 - Publication figures live inside their publication folders.
 - Experience logos live inside their respective `media/` folders.
+
+### CV viewer / CV 页面
+
+- The default PDF path is `assets/files/cv.pdf`.
+- The profile CV link opens `cv.html?file=assets%2Ffiles%2Fcv.pdf`.
+- `cv.html` displays only the PDF in a large A4-proportioned frame aligned near the top of the viewport.
+- Browser PDF navigation panels and the built-in toolbar are hidden through viewer parameters; document scrolling remains available for multi-page CVs.
+- To replace the CV, overwrite `assets/files/cv.pdf` with the new file while keeping the same name, then wait for deployment and hard-refresh the viewer.
+- If a different PDF is required, update the `file=` query value in the profile link and URL-encode the path.
 
 ## 19. Updating through GitHub web / 网页端操作
 

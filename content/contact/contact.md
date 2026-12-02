@@ -5,4 +5,9 @@ zjin73@nuaa.edu.cn
 
 ## Address
 
-No. 29 Jiangjun Avenue, Jiangning District, Nanjing, Jiangsu
+| Field | Value |
+|---|---|
+| Building | No. 29 Jiangjun Avenue |
+| Facility | Jiangning District |
+| City | Nanjing, Jiangsu |
+| Country | China |

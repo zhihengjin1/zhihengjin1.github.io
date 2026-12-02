@@ -103,24 +103,37 @@ window.Renderers = (function () {
 
   function renderContact(docs) {
     const raw = (docs && docs[0]) || '';
-    const sections = parseHeadingSections(stripComments(raw));
-    const intro = (sections.Intro || 'For research inquiries and collaboration, please write by email.').trim();
+    const cleaned = stripComments(raw).trim();
+    const sections = parseHeadingSections(cleaned);
+    const firstHeading = cleaned.search(/^##\s+/m);
+    const preamble = (firstHeading >= 0 ? cleaned.slice(0, firstHeading) : cleaned).trim();
+    const intro = (sections.Intro || preamble || 'For research inquiries and collaboration, please write by email.').trim();
     const email = (sections.Email || '').trim().replace(/^mailto:/i, '');
-    const address = (sections.Address || '').split(/\r?\n/).map(line => line.trim()).filter(Boolean);
+    const addressSource = (sections.Address || '').trim();
+    const addressFields = {};
+    addressSource.split(/\r?\n/).forEach(line => {
+      if (!line.includes('|') || /^\s*\|?\s*[-:]+/.test(line)) return;
+      const cells = line.split('|').map(cell => cell.trim()).filter(Boolean);
+      if (cells.length < 2 || /^field$/i.test(cells[0])) return;
+      const key = cells[0].toLowerCase();
+      if (['building', 'facility', 'city', 'country'].includes(key)) addressFields[key] = cells.slice(1).join(' | ');
+    });
+    const hasStructuredAddress = Object.keys(addressFields).length > 0;
+    const address = hasStructuredAddress
+      ? [
+          [addressFields.building, addressFields.facility].filter(Boolean).join('  '),
+          [addressFields.city, addressFields.country].filter(Boolean).join('  ')
+        ].filter(Boolean)
+      : addressSource.split(/\r?\n/).map(line => line.trim()).filter(Boolean);
 
     document.getElementById('contact-root').innerHTML = `
-      ${intro ? `<div class="contact-copy"><p>${inlineMd(intro)}</p></div>` : ''}
       <div class="contact-grid">
+        <div class="contact-message">${inlineMd(intro)}</div>
+        <div class="contact-address-line">${address[0] ? escapeHtml(address[0]) : '<span class="contact-empty">To be added</span>'}</div>
         <section class="contact-block contact-email-block" aria-label="Email address">
-          <span class="contact-label">Email</span>
           ${email ? `<button type="button" class="contact-email apple-spring" data-copy-email="${escapeHtml(email)}">${svg('mail', 16)}<strong>${escapeHtml(email)}</strong></button>` : '<span class="contact-empty">To be added</span>'}
         </section>
-        <address class="contact-block contact-address-block">
-          <span class="contact-label">Address</span>
-          <div class="contact-address-lines">
-            ${address.length ? address.map(line => `<span>${escapeHtml(line)}</span>`).join('') : '<span class="contact-empty">To be added</span>'}
-          </div>
-        </address>
+        <div class="contact-address-line">${address[1] ? escapeHtml(address[1]) : ''}</div>
       </div>
     `;
   }
