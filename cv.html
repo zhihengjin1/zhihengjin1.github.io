@@ -52,8 +52,66 @@
     @media (prefers-color-scheme: dark) {
       body { background: #090e18; }
     }
+    .cv-left-actions {
+      position: fixed;
+      top: clamp(0.75rem, 2vh, 1.25rem);
+      left: clamp(0.75rem, 2vw, 1.4rem);
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .cv-action-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.38rem;
+      padding: 0.44rem 0.92rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      text-decoration: none;
+      color: #141c2b;
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(18px) saturate(180%);
+      -webkit-backdrop-filter: blur(18px) saturate(180%);
+      border: 1px solid rgba(15, 37, 68, 0.12);
+      box-shadow: 0 8px 22px -10px rgba(15, 23, 42, 0.22);
+      transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.2s ease, background-color 0.2s ease;
+    }
+    .cv-action-btn:hover {
+      transform: translateY(-1.5px) scale(1.03);
+      border-color: rgba(29, 99, 220, 0.38);
+      color: #1d63dc;
+    }
+    .cv-action-btn.primary {
+      background: #0f2544;
+      color: #ffffff;
+      border-color: transparent;
+    }
+    .cv-action-btn.primary:hover {
+      background: #1d63dc;
+      color: #ffffff;
+    }
+    @media (prefers-color-scheme: dark) {
+      .cv-action-btn {
+        color: #f1f5f9;
+        background: rgba(16, 25, 42, 0.78);
+        border-color: rgba(255, 255, 255, 0.14);
+      }
+      .cv-action-btn:hover { color: #60a5fa; border-color: rgba(96, 165, 250, 0.42); }
+      .cv-action-btn.primary { background: #2563eb; color: #ffffff; }
+    }
+    @media (max-width: 1120px) {
+      .cv-left-actions {
+        flex-direction: row;
+      }
+      .cv-stage {
+        padding-top: 3.6rem;
+      }
+    }
     @media (max-width: 640px) {
-      .cv-stage { padding: 0; }
+      .cv-stage { padding: 3.4rem 0 0; }
       .cv-a4-sheet {
         width: 100vw;
         min-height: 100vh;
@@ -65,6 +123,10 @@
   </style>
 </head>
 <body>
+  <aside class="cv-left-actions" aria-label="CV Actions">
+    <a href="./" class="cv-action-btn">← Back</a>
+    <a id="cv-download" href="assets/files/cv.pdf" download class="cv-action-btn primary">Download</a>
+  </aside>
   <main class="cv-stage">
     <div class="cv-a4-sheet">
       <iframe id="cv-frame" class="cv-frame" title="Curriculum Vitae"></iframe>
@@ -81,7 +143,9 @@
       if (ghMatch) file = `https://raw.githubusercontent.com/${ghMatch[1]}/${ghMatch[2]}/${ghMatch[3]}`;
 
       const frame = document.getElementById('cv-frame');
+      const dl = document.getElementById('cv-download');
       const fallback = document.getElementById('cv-fallback');
+      dl.href = file;
       const viewerOptions = '#toolbar=0&navpanes=0&scrollbar=1&view=FitH&page=1';
 
       fetch(file, { method: 'HEAD' })
