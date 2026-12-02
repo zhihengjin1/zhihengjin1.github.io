@@ -5,16 +5,22 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <title>Zhiheng Jin</title>
-  <link rel="stylesheet" href="assets/site.css?v=20261201-16">
+  <link rel="stylesheet" href="assets/site.css?v=20261202-17">
 </head>
 <body>
   <button id="theme-toggle" class="round-button floating-theme" type="button" aria-label="Toggle color scheme">◐</button>
 
+  <aside class="workspace-toc" aria-label="Page sections">
+    <span class="toc-liquid" aria-hidden="true"></span>
+    <button class="toc-item active" type="button" data-toc-target="about-section">About</button>
+    <button class="toc-item" type="button" data-toc-target="publications-heading">Publications</button>
+    <button class="toc-item" type="button" data-toc-target="talks-heading">Talks</button>
+    <button class="toc-item" type="button" data-toc-target="teaching-heading">Teaching</button>
+    <button class="toc-item" type="button" data-toc-target="service-heading">Service</button>
+  </aside>
+
   <main class="shell">
-    <section id="about-page" class="page-view" data-page="about">
-      <button class="page-peek page-peek-next" type="button" data-navigate="workspace" aria-label="Open Workspace">
-        <span class="peek-chevron" aria-hidden="true">›</span>
-      </button>
+    <div id="site-layout" class="page-view single-page">
       <aside class="news-rail glass-panel" aria-labelledby="news-heading">
         <div class="rail-heading">
           <p class="eyebrow">Updates</p>
@@ -24,7 +30,7 @@
       </aside>
 
       <div class="about-column">
-        <article class="profile-panel glass-panel">
+        <article id="about-section" class="profile-panel glass-panel">
           <div class="profile-copy">
             <p class="eyebrow">About</p>
             <h1><span id="profile-name">Zhiheng Jin</span><span id="profile-name-zh" class="name-zh">靳志衡</span></h1>
@@ -47,6 +53,35 @@
           <div id="statement-content" class="statement-content"></div>
         </section>
 
+        <div id="workspace-page" class="workspace-embedded">
+          <header class="workspace-hero">
+            <p class="eyebrow">Selected work</p>
+            <h1>Workspace</h1>
+            <p>Publications, talks, teaching, and academic service.</p>
+          </header>
+
+          <section class="workspace-section" aria-labelledby="publications-heading">
+            <div class="section-heading"><div><p class="eyebrow">Research</p><h2 id="publications-heading">Publications</h2></div></div>
+            <div id="publication-toolbar" class="publication-toolbar"></div>
+            <div id="publication-list" class="stack-list"></div>
+          </section>
+
+          <section class="workspace-section" aria-labelledby="talks-heading">
+            <div class="section-heading"><div><p class="eyebrow">Sharing</p><h2 id="talks-heading">Talks</h2></div></div>
+            <div id="talk-list" class="stack-list"></div>
+          </section>
+
+          <section class="workspace-section" aria-labelledby="teaching-heading">
+            <div class="section-heading"><div><p class="eyebrow">Learning</p><h2 id="teaching-heading">Teaching</h2></div></div>
+            <div id="teaching-list" class="stack-list"></div>
+          </section>
+
+          <section class="workspace-section" aria-labelledby="service-heading">
+            <div class="section-heading"><div><p class="eyebrow">Community</p><h2 id="service-heading">Service</h2></div></div>
+            <div id="service-list" class="stack-list"></div>
+          </section>
+        </div>
+
         <div class="about-details">
           <section class="detail-card glass-panel" aria-labelledby="education-heading">
             <p class="eyebrow">Background</p>
@@ -60,47 +95,7 @@
           </section>
         </div>
       </div>
-    </section>
-
-    <section id="workspace-page" class="page-view" data-page="workspace" hidden>
-      <button class="page-peek page-peek-prev" type="button" data-navigate="about" aria-label="Return to About">
-        <span class="peek-chevron" aria-hidden="true">‹</span>
-      </button>
-      <header class="workspace-hero">
-        <p class="eyebrow">Selected work</p>
-        <h1>Workspace</h1>
-        <p>Publications, talks, teaching, and academic service.</p>
-      </header>
-
-      <aside class="workspace-toc" aria-label="Workspace sections">
-        <span class="toc-liquid" aria-hidden="true"></span>
-        <button class="toc-item active" type="button" data-workspace-target="publications-heading">Publications</button>
-        <button class="toc-item" type="button" data-workspace-target="talks-heading">Talks</button>
-        <button class="toc-item" type="button" data-workspace-target="teaching-heading">Teaching</button>
-        <button class="toc-item" type="button" data-workspace-target="service-heading">Service</button>
-      </aside>
-
-      <section class="workspace-section" aria-labelledby="publications-heading">
-        <div class="section-heading"><div><p class="eyebrow">Research</p><h2 id="publications-heading">Publications</h2></div></div>
-        <div id="publication-toolbar" class="publication-toolbar"></div>
-        <div id="publication-list" class="stack-list"></div>
-      </section>
-
-      <section class="workspace-section" aria-labelledby="talks-heading">
-        <div class="section-heading"><div><p class="eyebrow">Sharing</p><h2 id="talks-heading">Talks</h2></div></div>
-        <div id="talk-list" class="stack-list"></div>
-      </section>
-
-      <section class="workspace-section" aria-labelledby="teaching-heading">
-        <div class="section-heading"><div><p class="eyebrow">Learning</p><h2 id="teaching-heading">Teaching</h2></div></div>
-        <div id="teaching-list" class="stack-list"></div>
-      </section>
-
-      <section class="workspace-section" aria-labelledby="service-heading">
-        <div class="section-heading"><div><p class="eyebrow">Community</p><h2 id="service-heading">Service</h2></div></div>
-        <div id="service-list" class="stack-list"></div>
-      </section>
-    </section>
+    </div>
   </main>
 
   <footer class="site-footer"><div class="shell"><span>© 2026 Zhiheng Jin</span><span>Built on GitHub Pages</span></div></footer>
@@ -113,6 +108,6 @@
     </article>
   </div>
 
-  <script src="assets/site.js?v=20261201-16" defer></script>
+  <script src="assets/site.js?v=20261202-17" defer></script>
 </body>
 </html>
