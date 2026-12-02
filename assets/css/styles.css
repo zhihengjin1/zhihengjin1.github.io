@@ -43,6 +43,10 @@ html.dark {
 }
 
 *, *::before, *::after { box-sizing: border-box; }
+@view-transition { navigation: auto; }
+::view-transition-group(presentation-image) { animation-duration: 0.58s; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+::view-transition-old(presentation-image),
+::view-transition-new(presentation-image) { height: 100%; object-fit: contain; overflow: clip; border-radius: 16px; }
 html { scroll-behavior: smooth; }
 
 body {
@@ -501,6 +505,7 @@ html.dark .replay-option:hover { background: rgba(51, 65, 85, 0.76); }
 .presentation-gallery { margin-top: 0.8rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 132px), 1fr)); gap: 0.55rem; }
 .presentation-gallery a { position: relative; display: block; aspect-ratio: 4 / 3; overflow: hidden; border: 1px solid var(--border-subtle); border-radius: 12px; background: var(--bg-subtle); }
 .presentation-gallery img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+.presentation-gallery img.is-transitioning { view-transition-name: presentation-image; }
 .presentation-gallery a:hover img { transform: scale(1.035); }
 .gallery-zoom { position: absolute; right: 0.42rem; bottom: 0.42rem; width: 1.8rem; height: 1.8rem; display: inline-flex; align-items: center; justify-content: center; border-radius: 999px; background: rgba(15, 37, 68, 0.76); color: #fff; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
 @media (max-width: 639px) {

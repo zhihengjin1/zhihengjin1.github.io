@@ -192,9 +192,17 @@ Optional short description.
 
 将该 Markdown 路径加入 `content/presentations/index.json` 后运行构建命令。`type` 拼错、日期格式错误、回放行格式错误、PDF 或照片路径不存在时，验证会失败，以免发布残缺页面。`content/presentations/items/_example/` 是不会发布的完整目录样板，可以直接复制并改名。
 
-照片会先作为缩略图显示在对应 Presentation 卡片内。点击缩略图会进入 `image.html` 独立大图页；图片默认按屏幕完整显示，再点击图片可进一步放大并滚动查看。无需手工创建图片页面，只需维护 `pictures` 路径。
+照片会先作为缩略图显示在对应 Presentation 卡片内。点击缩略图后，图片会以 Apple 风格的共享元素动画从原位置展开到 `image.html` 独立大图页；图片默认按屏幕完整显示，再点击图片可进一步放大并滚动查看。点击右上角 `×`、图片外的空白区域或按 `Esc`，会返回原页面和原缩略图位置。无需手工创建图片页面，只需维护 `pictures` 路径。
 
-Pictures first appear as thumbnails inside the relevant presentation card. Clicking one opens the shared `image.html` viewer, where the image fits the current screen and can be clicked again for a larger zoomed view. Do not create a separate HTML file for each picture.
+`pictures` 同时支持：
+
+- 仓库内路径：`content/presentations/items/.../media/photo.jpg`
+- 普通 HTTPS 图片直链
+- GitHub 图片的 `https://github.com/<owner>/<repo>/blob/<branch>/<path>` 链接；前端会自动转换为 raw 图片地址
+
+如果图片就在当前网站仓库中，优先使用仓库内相对路径，加载更稳定。多个图片路径仍使用英文逗号分隔。
+
+Pictures first appear as thumbnails inside the relevant presentation card. A same-tab shared-element transition expands the selected thumbnail into the `image.html` viewer. Click the image to zoom; click `×`, the surrounding empty area, or press `Esc` to return to the original thumbnail position. Repository-relative paths, HTTPS image URLs, and GitHub `blob` image URLs are supported. Do not create a separate HTML file for each picture.
 
 ## Education and experience / 教育与经历
 

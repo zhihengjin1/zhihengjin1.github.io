@@ -117,6 +117,11 @@ window.Renderers = (function () {
   }
 
   function renderPresentations(docs) {
+    function normalizeImageUrl(src) {
+      const value = String(src || '').trim();
+      const match = value.match(/^https:\/\/github\.com\/([^/]+)\/([^/]+)\/blob\/([^?#]+)(?:[?#].*)?$/i);
+      return match ? `https://raw.githubusercontent.com/${match[1]}/${match[2]}/${match[3]}` : value;
+    }
     const entries = (docs || []).map(r => parseFrontmatterBlock(stripComments(r)))
       .sort((a, b) => String(b.meta.date_sort || '').localeCompare(String(a.meta.date_sort || '')));
     const root = document.getElementById('presentations-root');
@@ -171,8 +176,9 @@ window.Renderers = (function () {
           }).join('')}</div>
         </details>` : '';
         const gallery = pictures.length ? `<div class="presentation-gallery">${pictures.map((src, i) => {
-          const viewer = `image.html?src=${encodeURIComponent(src)}&title=${encodeURIComponent(`${m.title || 'Presentation'} — picture ${i + 1}`)}`;
-          return `<a href="${escapeHtml(viewer)}" target="_blank" rel="noopener noreferrer" aria-label="Enlarge presentation picture ${i + 1}"><img src="${escapeHtml(src)}" alt="${escapeHtml(m.title || 'Presentation')} — picture ${i + 1}" loading="lazy"><span class="gallery-zoom">${svg('maximize-2', 14)}</span></a>`;
+          const imageSrc = normalizeImageUrl(src);
+          const viewer = `image.html?src=${encodeURIComponent(imageSrc)}&title=${encodeURIComponent(`${m.title || 'Presentation'} — picture ${i + 1}`)}`;
+          return `<a href="${escapeHtml(viewer)}" aria-label="Enlarge presentation picture ${i + 1}"><img src="${escapeHtml(imageSrc)}" alt="${escapeHtml(m.title || 'Presentation')} — picture ${i + 1}" loading="lazy"><span class="gallery-zoom">${svg('maximize-2', 14)}</span></a>`;
         }).join('')}</div>` : '';
         return `<article class="liquid-card apple-spring entry-card presentation-card">
           <div class="entry-head">
@@ -188,6 +194,11 @@ window.Renderers = (function () {
       root.querySelectorAll('.replay-island').forEach(island => island.addEventListener('toggle', () => {
         if (!island.open) return;
         root.querySelectorAll('.replay-island[open]').forEach(other => { if (other !== island) other.open = false; });
+      }));
+      root.querySelectorAll('.presentation-gallery a').forEach(link => link.addEventListener('click', () => {
+        root.querySelectorAll('.presentation-gallery img.is-transitioning').forEach(img => img.classList.remove('is-transitioning'));
+        const image = link.querySelector('img');
+        if (image) image.classList.add('is-transitioning');
       }));
     }
 
