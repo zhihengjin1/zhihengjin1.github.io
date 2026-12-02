@@ -27,6 +27,12 @@ content/
 │   └── items/<paper-slug>/
 │       ├── index.md
 │       └── media/figure.png
+├── presentations/
+│   ├── index.json
+│   ├── example.md
+│   └── items/<presentation-slug>/
+│       ├── index.md
+│       └── media/             # slides/poster PDF, event photographs
 ├── education/items/<school-slug>/
 │   ├── index.md
 │   └── media/                 # logo, thesis PDF, photos
@@ -107,7 +113,70 @@ Write the abstract here.
 - Label | icon | URL | style | viewer
 ```
 
-图标允许：`mail`、`github`、`linkedin`、`youtube`、`bilibili`、`globe`、`book-open`、`file-text`、`link`。Email 使用 `mailto:`，点击后自动复制并在右下角提示。PDF 的 `viewer` 写 `pdf`。所有按钮使用同一 Liquid Glass 样式，不再设置 CV 高亮。`## Row` 标题只用于整理 Markdown，网页会把所有链接汇总到同一个自由流式容器中，根据文字长度自动组合、换行和缩放。页面底部 Contact 也自动复用这里的地址（CV 除外），不需要重复维护。
+图标允许：`mail`、`github`、`linkedin`、`youtube`、`bilibili`、`globe`、`book-open`、`file-text`、`link`。Email 使用 `mailto:`，点击后自动复制并在右下角提示。PDF 的 `viewer` 写 `pdf`。所有按钮使用同一 Liquid Glass 样式，不再设置 CV 高亮。`## Row` 标题只用于整理 Markdown，网页会把所有链接汇总到同一个自由流式容器中，根据文字长度自动组合、换行和缩放。
+
+页面底部 Contact 不再复用这些社交链接。它只读取 `content/contact/contact.md`：`## Intro` 写联系说明，`## Email` 写一个邮箱，`## Address` 可写多行单位和地址。点击邮箱仍会复制并显示右下角提示。不要把 GitHub、YouTube、LinkedIn 等链接重复写进 Contact。
+
+The bottom contact panel is maintained independently in `content/contact/contact.md`. Keep only the short introduction, email address, and multi-line institutional/postal address there. Social and profile links remain in the left profile panel and must not be duplicated in Contact.
+
+## Presentations / 报告与海报
+
+原 `talks` 模块已经替换为 `presentations`。网页自动生成 `All`、`Talks`、`Posters` 三个筛选，并按照 `date_sort` 从新到旧排序。每场活动单独建立：
+
+The former `talks` module has been replaced by `presentations`. The page automatically builds the `All`, `Talks`, and `Posters` filters and sorts entries by `date_sort` in descending order. Store each event in its own folder:
+
+```text
+content/presentations/items/<presentation-slug>/
+├── index.md
+└── media/
+    ├── slides.pdf             # 或 poster.pdf
+    ├── photo-01.jpg
+    └── photo-02.jpg
+```
+
+允许字段如下：
+
+| Field | Required | Allowed value / meaning |
+|---|---:|---|
+| `id` | Yes | Unique English identifier, for example `icra-2027-talk` |
+| `type` | Yes | Only `Talk` or `Poster`; controls automatic classification |
+| `title` | Yes | Presentation or poster title |
+| `role` | No | For example `Invited Talk`, `Oral Presentation`, `Poster Presentation`, `Co-Poster Presentation` |
+| `event` | Yes | Full conference, seminar, retreat, or meeting name |
+| `event_short` | No | Official abbreviation, such as `ICRA 2027`; omit if none |
+| `location` | Yes | City and country/region |
+| `date` | Yes | Human-readable display date, for example `May 10–14, 2027` |
+| `date_sort` | Yes | Exact `YYYY-MM-DD`; used only for automatic descending order |
+| `highlight` | No | `true` or `false` |
+| `pdf_url` | No | Local PDF path under the same `media/`, or an HTTPS URL |
+| `video_url` | No | YouTube, Bilibili, or another playback URL |
+| `video_label` | No | Button text such as `YouTube`, `Bilibili`, or `Replay` |
+| `pictures` | No | Comma-separated local/remote image paths, displayed as a gallery |
+
+Minimal example:
+
+```markdown
+---
+id: icra-2027-talk
+type: Talk
+title: Presentation Title
+role: Invited Talk
+event: IEEE International Conference on Robotics and Automation
+event_short: ICRA 2027
+location: City, Country
+date: May 10–14, 2027
+date_sort: 2027-05-10
+highlight: false
+pdf_url: content/presentations/items/icra-2027-talk/media/slides.pdf
+video_url:
+video_label:
+pictures: content/presentations/items/icra-2027-talk/media/photo-01.jpg
+---
+
+Optional short description.
+```
+
+将该 Markdown 路径加入 `content/presentations/index.json` 后运行构建命令。`type` 拼错、日期格式错误、PDF 或照片路径不存在时，验证会失败，以免发布残缺页面。`content/presentations/items/_example/` 是不会发布的完整目录样板，可以直接复制并改名。
 
 ## Education and experience / 教育与经历
 
@@ -126,12 +195,12 @@ Write the abstract here.
 | `about` | `## Bio`, `## Interests`; interest names can trigger matching publication keywords |
 | `statement` | `## Intro`, `## Rules`, `## Closing` |
 | `opensource` | `title`, `badge`, `meta`, `action`, `url` + description |
-| `talks` | `title`, `date`, `venue`, `highlight` + description |
+| `presentations` | `Talk` / `Poster`; structured event, location, date, PDF, video, and picture fields described above |
 | `teaching` / `service` | use each module's `example.md` exactly |
 
 ## Page geometry / 页面几何分组
 
-导航只对应四个外层区域：`About Me`、`Research`、`Experience`、`Open Source`。原有 Markdown 模块仍按原目录维护：About 与 Statement 归入 About Me；Publications 与 Talks 归入 Research；Education、Experience、Teaching、Service 归入 Experience。这里只改变页面外层几何关系，不改变各模块的数据格式。页面底部 Contact 从 `content/profile/profile.md` 自动生成，不出现在导航栏。
+导航只对应四个外层区域：`About Me`、`Research`、`Experience`、`Open Source`。About 与 Statement 归入 About Me；Publications 与 Presentations 归入 Research；Education、Experience、Teaching、Service 归入 Experience。页面底部 Contact 单独读取 `content/contact/contact.md`，不出现在导航栏。
 
 ## Images and PDFs / 图片与 PDF
 

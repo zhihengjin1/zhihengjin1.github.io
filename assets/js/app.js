@@ -413,13 +413,13 @@
       renderPublications();
     }, 'pub-list');
     safeRender('opensource', () => R.renderOpenSource(data.opensource || []), 'opensource-root');
-    safeRender('talks', () => R.renderSimpleEntries(data.talks || [], 'talks-root', 'talks-count', 'Talks and invited presentations will appear here.', true), 'talks-root');
+    safeRender('presentations', () => R.renderPresentations(data.presentations || []), 'presentations-root');
     safeRender('teaching', () => R.renderSimpleEntries(data.teaching || [], 'teaching-root', 'teaching-count', 'Teaching activities will appear here.', false), 'teaching-root');
     safeRender('service', () => R.renderSimpleEntries(data.service || [], 'service-root', 'service-count', 'Academic service and peer-review activities will appear here.', false), 'service-root');
     safeRender('education', () => R.renderTimelineCards(data.education || [], 'education-root', true), 'education-root');
     safeRender('experience', () => R.renderTimelineCards(data.experience || [], 'experience-root', false), 'experience-root');
     safeRender('contact', () => {
-      R.renderContact(data.profile || []);
+      R.renderContact(data.contact || []);
       document.querySelectorAll('#contact-root [data-copy-email]').forEach(btn => btn.addEventListener('click', () => copyText(btn.dataset.copyEmail, 'Email copied')));
     }, 'contact-root');
 

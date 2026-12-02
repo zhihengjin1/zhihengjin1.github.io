@@ -2,9 +2,10 @@
 """Validate manifests, Markdown metadata, enums, and local assets."""
 import json, os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-MODULES = ["profile", "news", "about", "statement", "publications", "opensource", "talks", "teaching", "service", "education", "experience"]
+MODULES = ["profile", "news", "about", "statement", "publications", "opensource", "presentations", "teaching", "service", "education", "experience", "contact"]
 PUB_TYPES = {"Journal", "Conference"}
 PUB_STATUSES = {"Submitted", "Under Review", "Major Revision", "Minor Revision", "Accepted", "In Press", "Published"}
+PRESENTATION_TYPES = {"Talk", "Poster"}
 errors, seen_ids = [], set()
 
 def frontmatter(text):
@@ -45,6 +46,19 @@ for module in MODULES:
             if meta.get("status") not in PUB_STATUSES: errors.append(f"{rel}: unsupported status '{meta.get('status')}'")
             arxiv = meta.get("arxiv_url", "")
             if arxiv and not re.match(r"^https://(www\.)?arxiv\.org/(abs|pdf)/", arxiv): errors.append(f"{rel}: invalid arxiv_url")
+        if module == "presentations":
+            for key in ("id", "type", "title", "event", "location", "date", "date_sort"):
+                if not meta.get(key): errors.append(f"{rel}: missing '{key}'")
+            if meta.get("id") in seen_ids: errors.append(f"{rel}: duplicate id '{meta.get('id')}'")
+            seen_ids.add(meta.get("id"))
+            if meta.get("type") not in PRESENTATION_TYPES: errors.append(f"{rel}: type must be Talk or Poster")
+            if meta.get("date_sort") and not re.match(r"^\d{4}-\d{2}-\d{2}$", meta["date_sort"]): errors.append(f"{rel}: date_sort must use YYYY-MM-DD")
+            val = meta.get("pdf_url", "")
+            if val and not val.startswith(("http://", "https://")) and not os.path.isfile(os.path.join(ROOT, val)):
+                errors.append(f"{rel}: missing pdf_url: {val}")
+            for val in [v.strip() for v in meta.get("pictures", "").split(",") if v.strip()]:
+                if not val.startswith(("http://", "https://", "data:")) and not os.path.isfile(os.path.join(ROOT, val)):
+                    errors.append(f"{rel}: missing picture: {val}")
 
 if errors:
     print("VALIDATION FAILED")

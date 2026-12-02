@@ -6,11 +6,12 @@ window.ContentLoader = (function () {
     ['statement', 'content/statement/index.json'],
     ['publications', 'content/publications/index.json'],
     ['opensource', 'content/opensource/index.json'],
-    ['talks', 'content/talks/index.json'],
+    ['presentations', 'content/presentations/index.json'],
     ['teaching', 'content/teaching/index.json'],
     ['service', 'content/service/index.json'],
     ['education', 'content/education/index.json'],
-    ['experience', 'content/experience/index.json']
+    ['experience', 'content/experience/index.json'],
+    ['contact', 'content/contact/index.json']
   ];
 
   const utf8Decoder = new TextDecoder('utf-8');

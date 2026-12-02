@@ -103,30 +103,75 @@ window.Renderers = (function () {
 
   function renderContact(docs) {
     const raw = (docs && docs[0]) || '';
-    const { meta, body } = parseFrontmatterBlock(stripComments(raw));
-    const sections = parseHeadingSections(body);
-    const linkLines = Object.values(sections).flatMap(block =>
-      block.split(/\r?\n/).map(l => l.trim()).filter(l => l.startsWith('-'))
-    );
-    const items = linkLines.map(line => {
-      const [label, icon, rawUrl, , viewer] = line.replace(/^-\s*/, '').split('|').map(s => s.trim());
-      if (!label || label === 'CV') return '';
-      const isEmail = icon === 'mail' || (rawUrl || '').startsWith('mailto:');
-      const value = isEmail ? (rawUrl || '').replace(/^mailto:/i, '').split('?')[0] : (rawUrl || '');
-      const isPdf = viewer === 'pdf' || value.toLowerCase().endsWith('.pdf');
-      const href = isPdf ? `cv.html?file=${encodeURIComponent(value)}` : value;
-      if (isEmail) {
-        return `<button type="button" class="contact-address-item apple-spring" data-copy-email="${escapeHtml(value)}">${svg(icon || 'mail', 15)}<span><strong>${escapeHtml(label)}</strong><small>${escapeHtml(value)}</small></span></button>`;
-      }
-      return `<a class="contact-address-item apple-spring" href="${escapeHtml(href)}"${href.startsWith('http') ? ' target="_blank" rel="noopener noreferrer"' : ''}>${svg(icon || 'link', 15)}<span><strong>${escapeHtml(label)}</strong><small>${escapeHtml(value.replace(/^https?:\/\//, ''))}</small></span></a>`;
-    }).join('');
+    const sections = parseHeadingSections(stripComments(raw));
+    const intro = (sections.Intro || 'For research inquiries and collaboration, please write by email.').trim();
+    const email = (sections.Email || '').trim().replace(/^mailto:/i, '');
+    const address = (sections.Address || '').split(/\r?\n/).map(l => l.trim()).filter(Boolean);
     document.getElementById('contact-root').innerHTML = `
       <div class="contact-copy">
-        <p>For research discussions, academic collaboration, or technical exchange, please use one of the addresses below.</p>
-        ${meta.affiliation ? `<span>${escapeHtml(meta.affiliation)}</span>` : ''}
+        <p>${inlineMd(intro)}</p>
       </div>
-      <div class="contact-address-grid">${items}</div>
+      ${email ? `<button type="button" class="contact-email apple-spring" data-copy-email="${escapeHtml(email)}">${svg('mail', 16)}<strong>${escapeHtml(email)}</strong></button>` : ''}
+      ${address.length ? `<address class="contact-location">${address.map(escapeHtml).join('<br>')}</address>` : ''}
     `;
+  }
+
+  function renderPresentations(docs) {
+    const entries = (docs || []).map(r => parseFrontmatterBlock(stripComments(r)))
+      .sort((a, b) => String(b.meta.date_sort || '').localeCompare(String(a.meta.date_sort || '')));
+    const root = document.getElementById('presentations-root');
+    const bar = document.getElementById('presentation-category-bar');
+    const countEl = document.getElementById('presentations-count');
+    const counts = {
+      All: entries.length,
+      Talk: entries.filter(e => e.meta.type === 'Talk').length,
+      Poster: entries.filter(e => e.meta.type === 'Poster').length
+    };
+    let active = 'All';
+
+    function renderBar() {
+      bar.innerHTML = ['All', 'Talk', 'Poster'].map(type => {
+        const label = type === 'Talk' ? 'Talks' : type === 'Poster' ? 'Posters' : 'All';
+        return `<button type="button" class="filter-btn${active === type ? ' active' : ''}" data-presentation-type="${type}" aria-pressed="${active === type}">${label} (${counts[type]})</button>`;
+      }).join('');
+      bar.querySelectorAll('[data-presentation-type]').forEach(btn => btn.addEventListener('click', () => {
+        active = btn.dataset.presentationType;
+        renderBar();
+        renderList();
+      }));
+    }
+
+    function renderList() {
+      const visible = active === 'All' ? entries : entries.filter(e => e.meta.type === active);
+      if (countEl) countEl.textContent = `Showing ${visible.length} of ${entries.length}`;
+      if (!visible.length) {
+        root.innerHTML = `<div class="liquid-card empty-card">${entries.length ? `No ${active.toLowerCase()} presentations yet.` : 'Talks and posters will appear here.'}</div>`;
+        return;
+      }
+      root.innerHTML = `<div class="card-stack presentation-stack">${visible.map(e => {
+        const m = e.meta;
+        const pictures = String(m.pictures || '').split(',').map(x => x.trim()).filter(Boolean);
+        const details = [m.role, m.event, m.event_short ? `(${m.event_short})` : '', m.location, m.date].filter(Boolean);
+        const resources = [
+          m.pdf_url ? `<a class="action-pill" href="${escapeHtml(m.pdf_url)}" target="_blank" rel="noopener noreferrer">${svg('file-text', 13)}PDF</a>` : '',
+          m.video_url ? `<a class="action-pill" href="${escapeHtml(m.video_url)}" target="_blank" rel="noopener noreferrer">${svg('youtube', 13)}${escapeHtml(m.video_label || 'Video')}</a>` : ''
+        ].join('');
+        const gallery = pictures.length ? `<div class="presentation-gallery">${pictures.map((src, i) => `<a href="${escapeHtml(src)}" target="_blank" rel="noopener noreferrer" aria-label="Open presentation picture ${i + 1}"><img src="${escapeHtml(src)}" alt="${escapeHtml(m.title || 'Presentation')} — picture ${i + 1}" loading="lazy"></a>`).join('')}</div>` : '';
+        return `<article class="liquid-card apple-spring entry-card presentation-card">
+          <div class="entry-head">
+            <div class="presentation-heading"><span class="badge-blue">${escapeHtml(m.type || '')}</span><h3 class="entry-title">${escapeHtml(m.title || '')}</h3></div>
+            ${m.date_sort ? `<span class="period-pill${String(m.highlight).toLowerCase() === 'true' ? ' highlight' : ''}">${escapeHtml(m.date_sort.slice(0, 4))}</span>` : ''}
+          </div>
+          <p class="presentation-meta">${details.map(escapeHtml).join(' · ')}</p>
+          ${e.body ? `<p class="entry-desc presentation-summary">${inlineMd(e.body)}</p>` : ''}
+          ${resources ? `<div class="pub-actions presentation-actions">${resources}</div>` : ''}
+          ${gallery}
+        </article>`;
+      }).join('')}</div>`;
+    }
+
+    renderBar();
+    renderList();
   }
 
   function parseNewsDocs(docs) {
@@ -337,6 +382,7 @@ window.Renderers = (function () {
     paperDiagramSvg,
     renderProfile,
     renderContact,
+    renderPresentations,
     parseNewsDocs,
     renderAbout,
     renderStatement,
