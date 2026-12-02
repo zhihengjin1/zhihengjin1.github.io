@@ -5,7 +5,7 @@ My research interests lie in **System and Control**, **Automation**, and **AI Ag
 
 Previously, I earned my bachelor's degree from Shenyang Aerospace University in June 2023. 
 
-Before that, I was born and raised in **[Tai’an, Shandong]**(https://www.google.com/maps/search/Tai'an,+Shandong,+China), China.
+Before that, I was born and raised in **[Tai’an, Shandong](https://www.google.com/maps/search/Tai'an,+Shandong,+China), China**.
 
 ## Interests
 - Control Theory
