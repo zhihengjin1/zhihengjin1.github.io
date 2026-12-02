@@ -7,4 +7,5 @@ highlight: false
 logo: https://thumb.wikimedia.org/wikipedia/en/thumb/0/0b/Shenyang_Aerospace_University_logo.png/250px-Shenyang_Aerospace_University_logo.png
 fallback_abbr: SAU
 ---
-Thesis: *Comparative Study of Population-Based Metaheuristic Algorithms* · Supervisor: Associate Prof. Yiming Du
+Thesis: *Comparative Study of Population-Based Metaheuristic Algorithms*
+Supervisor: Associate Prof. Yiming Du

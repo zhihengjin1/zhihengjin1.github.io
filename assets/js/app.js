@@ -88,7 +88,7 @@
     const pillRect = activePill.getBoundingClientRect();
     if (!pillRect.width) return;
     slider.style.width = `${pillRect.width}px`;
-    slider.style.transform = `translateX(${pillRect.left - navRect.left + nav.scrollLeft}px)`;
+    slider.style.transform = `translate3d(${pillRect.left - navRect.left + nav.scrollLeft}px, 0, 0)`;
   }
 
   function renderThemeIcon() {
@@ -392,33 +392,57 @@
   }
 
   function initObservers() {
-    const sections = document.querySelectorAll('main section[id]');
-    const navPills = document.querySelectorAll('#desktop-nav .nav-pill');
+    const sections = Array.from(document.querySelectorAll('main section[id]'));
+    const navPills = Array.from(document.querySelectorAll('#desktop-nav .nav-pill'));
+    let activeId = 'about';
+    let clickLockUntil = 0;
+    let scrollRaf = false;
 
     const revealObs = new IntersectionObserver((entries) => {
       entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
-    }, { threshold: 0.05 });
+    }, { threshold: 0.04 });
     sections.forEach(s => revealObs.observe(s));
 
-    const spyObs = new IntersectionObserver((entries) => {
-      entries.forEach(e => {
-        if (e.isIntersecting) {
-          const id = e.target.getAttribute('id');
-          navPills.forEach(p => {
-            const act = p.getAttribute('data-section') === id;
-            p.classList.toggle('active', act);
-            if (act) moveNavSlider(p);
-          });
-        }
+    function setActiveNav(id) {
+      if (!id || id === activeId) return;
+      activeId = id;
+      let targetPill = null;
+      navPills.forEach(p => {
+        const isAct = p.getAttribute('data-section') === id;
+        p.classList.toggle('active', isAct);
+        if (isAct) targetPill = p;
       });
-    }, { rootMargin: '-22% 0px -62% 0px' });
-    sections.forEach(s => spyObs.observe(s));
+      if (targetPill) moveNavSlider(targetPill);
+    }
+
+    function updateSpyOnScroll() {
+      scrollRaf = false;
+      if (performance.now() < clickLockUntil) return;
+      const anchorY = window.scrollY + 140;
+      let current = sections[0]?.id || 'about';
+      for (let i = 0; i < sections.length; i++) {
+        if (sections[i].offsetTop <= anchorY) {
+          current = sections[i].id;
+        } else {
+          break;
+        }
+      }
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24) {
+        current = sections[sections.length - 1]?.id || current;
+      }
+      setActiveNav(current);
+    }
+
+    window.addEventListener('scroll', () => {
+      if (scrollRaf) return;
+      scrollRaf = true;
+      requestAnimationFrame(updateSpyOnScroll);
+    }, { passive: true });
 
     navPills.forEach(p => {
       p.addEventListener('click', () => {
-        navPills.forEach(x => x.classList.remove('active'));
-        p.classList.add('active');
-        moveNavSlider(p);
+        clickLockUntil = performance.now() + 750;
+        setActiveNav(p.getAttribute('data-section'));
       });
     });
 

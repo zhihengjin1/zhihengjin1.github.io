@@ -271,7 +271,10 @@ window.Renderers = (function () {
         ? `<img src="${escapeHtml(m.logo)}" alt="${abbr}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div class="emblem-fallback" style="display:none"><span>${abbr}</span>${sub}</div>`
         : `<div class="emblem-fallback"><span>${abbr}</span>${sub}</div>`;
       const subtitle = isEdu ? m.degree : m.role;
-      const detailParts = [m.location, e.body].filter(Boolean).map(p => inlineMd(p)).join(' · ');
+      const bodyLines = (e.body || '').split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      const bodyHtml = bodyLines.length
+        ? `<div class="entry-desc-lines">${bodyLines.map(l => `<p class="entry-desc">${inlineMd(l)}</p>`).join('')}</div>`
+        : '';
 
       return `<div class="liquid-card apple-spring entry-card">
         <div class="entry-card-row">
@@ -282,7 +285,8 @@ window.Renderers = (function () {
               ${m.period ? `<span class="period-pill${hi ? ' highlight' : ''}">${escapeHtml(m.period)}</span>` : ''}
             </div>
             ${subtitle ? `<p class="entry-sub">${escapeHtml(subtitle)}</p>` : ''}
-            ${detailParts ? `<p class="entry-desc">${detailParts}</p>` : ''}
+            ${m.location ? `<p class="entry-loc">${escapeHtml(m.location)}</p>` : ''}
+            ${bodyHtml}
           </div>
         </div>
       </div>`;
