@@ -327,12 +327,13 @@
           <div class="pub-body">
             <div class="pub-tags-row">
               <div class="pub-tag-set">
-                ${pub.categories.map((category, index) => `<span class="${index === 0 ? 'badge-blue' : 'badge-muted'}">${escapeHtml(category)}</span>`).join('')}
-                ${pub.status && !pub.categories.includes(pub.status) ? `<span class="badge-muted">${escapeHtml(pub.status)}</span>` : ''}
+                ${pub.type ? `<span class="badge-muted">${escapeHtml(pub.type)}</span>` : ''}
+                ${pub.status ? `<span class="badge-muted">${escapeHtml(pub.status)}</span>` : ''}
+                ${pub.arxivUrl ? `<span class="badge-muted">Preprint</span>` : ''}
                 ${pub.year ? `<span class="badge-muted font-mono">${escapeHtml(pub.year)}</span>` : ''}
               </div>
               <div class="pub-tag-set">
-                ${pub.keywords.map(k => `<span class="badge-muted">${escapeHtml(k)}</span>`).join('')}
+                ${pub.keywords.map(k => `<button type="button" class="pub-keyword-chip apple-spring" data-pub-keyword="${escapeHtml(k)}" aria-label="Filter publications by ${escapeHtml(k)}">${escapeHtml(k)}</button>`).join('')}
               </div>
             </div>
             <h3 class="pub-title">${escapeHtml(pub.title)}</h3>
@@ -360,6 +361,15 @@
       btn.addEventListener('click', (e) => {
         e.stopPropagation();
         togglePubDrawer(btn.getAttribute('data-drawer-toggle'), btn.getAttribute('data-drawer-mode'));
+      });
+    });
+    list.querySelectorAll('[data-pub-keyword]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.pubKeyword = btn.getAttribute('data-pub-keyword');
+        state.kwOpen = false;
+        buildKeywordChips();
+        syncKeywordIslandState();
+        renderPublications();
       });
     });
   }
