@@ -11,7 +11,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "validate_content.py")], check=True)
 MODULES = [
     "profile", "news", "about", "statement", "publications",
-    "opensource", "skills", "talks", "teaching", "service",
+    "opensource", "talks", "teaching", "service",
     "education", "experience"
 ]
 

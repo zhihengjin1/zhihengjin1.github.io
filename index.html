@@ -5,10 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Zhiheng Jin</title>
   <meta name="description" content="Academic homepage of Zhiheng Jin (靳志衡), Control Science and Engineering at NUAA." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Lora:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/styles.css?v=14d7e5f8cba1" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=04258fa52fad" />
   <script>
     (function () {
       try {
@@ -27,16 +24,10 @@
     <div class="header-inner">
       <nav id="desktop-nav" aria-label="Primary" class="liquid-dock desktop-nav">
         <div id="nav-slider" class="nav-slider"></div>
-        <a href="#about" class="nav-pill active" data-section="about">About</a>
-        <a href="#statement" class="nav-pill" data-section="statement">Statement</a>
-        <a href="#publications" class="nav-pill" data-section="publications">Publications</a>
-        <a href="#opensource" class="nav-pill" data-section="opensource">Open Source</a>
-        <a href="#skills" class="nav-pill" data-section="skills">Skills</a>
-        <a href="#talks" class="nav-pill" data-section="talks">Talks</a>
-        <a href="#teaching" class="nav-pill" data-section="teaching">Teaching</a>
-        <a href="#service" class="nav-pill" data-section="service">Service</a>
-        <a href="#education" class="nav-pill" data-section="education">Education</a>
+        <a href="#about-me" class="nav-pill active" data-section="about-me">About Me</a>
+        <a href="#research" class="nav-pill" data-section="research">Research</a>
         <a href="#experience" class="nav-pill" data-section="experience">Experience</a>
+        <a href="#opensource" class="nav-pill" data-section="opensource">Open Source</a>
       </nav>
 
       <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" class="liquid-dock apple-spring mobile-menu-btn">
@@ -51,16 +42,10 @@
 
     <div id="mobile-menu" class="mobile-menu liquid-glass hidden">
       <div class="mobile-menu-grid">
-        <a href="#about" class="mobile-nav-link nav-pill">About</a>
-        <a href="#statement" class="mobile-nav-link nav-pill">Statement</a>
-        <a href="#publications" class="mobile-nav-link nav-pill">Publications</a>
-        <a href="#opensource" class="mobile-nav-link nav-pill">Open Source</a>
-        <a href="#skills" class="mobile-nav-link nav-pill">Skills</a>
-        <a href="#talks" class="mobile-nav-link nav-pill">Talks</a>
-        <a href="#teaching" class="mobile-nav-link nav-pill">Teaching</a>
-        <a href="#service" class="mobile-nav-link nav-pill">Service</a>
-        <a href="#education" class="mobile-nav-link nav-pill">Education</a>
+        <a href="#about-me" class="mobile-nav-link nav-pill">About Me</a>
+        <a href="#research" class="mobile-nav-link nav-pill">Research</a>
         <a href="#experience" class="mobile-nav-link nav-pill">Experience</a>
+        <a href="#opensource" class="mobile-nav-link nav-pill">Open Source</a>
       </div>
     </div>
   </header>
@@ -84,17 +69,19 @@
       </aside>
 
       <main class="main-column">
-        <section id="about" class="liquid-glass content-section reveal-section visible">
-          <h2 class="section-title mb-4">About</h2>
-          <div id="about-root"></div>
+        <section id="about-me" class="liquid-glass content-group section-group reveal-section visible">
+          <div id="about" class="content-subsection">
+            <h2 class="section-title mb-4">About</h2>
+            <div id="about-root"></div>
+          </div>
+          <div id="statement" class="content-subsection">
+            <h2 class="section-title mb-4">Statement</h2>
+            <div id="statement-root"></div>
+          </div>
         </section>
 
-        <section id="statement" class="liquid-glass content-section reveal-section">
-          <h2 class="section-title mb-4">Statement</h2>
-          <div id="statement-root"></div>
-        </section>
-
-        <section id="publications" class="liquid-glass content-section reveal-section">
+        <section id="research" class="liquid-glass content-group section-group reveal-section">
+          <div id="publications" class="content-subsection">
           <div class="pub-header-row">
             <div style="display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap">
               <h2 class="section-title">Publications</h2>
@@ -122,58 +109,56 @@
           </div>
           <div id="pub-category-bar" class="pub-category-bar" role="group" aria-label="Filter by category"></div>
           <div id="pub-list" class="pub-list"></div>
-        </section>
-
-        <section id="opensource" class="liquid-glass content-section reveal-section">
-          <h2 class="section-title mb-4">Open Source</h2>
-          <div id="opensource-root"></div>
-        </section>
-
-        <section id="skills" class="liquid-glass content-section reveal-section">
-          <div class="section-head-split">
-            <h2 class="section-title">AI Skills</h2>
-            <span id="skills-count" class="count-mono"></span>
           </div>
-          <div id="skills-root"></div>
-        </section>
-
-        <section id="talks" class="liquid-glass content-section reveal-section">
-          <div class="section-head-split">
-            <h2 class="section-title">Talks</h2>
-            <span id="talks-count" class="count-mono"></span>
+          <div id="talks" class="content-subsection">
+            <div class="section-head-split">
+              <h2 class="section-title">Talks</h2>
+              <span id="talks-count" class="count-mono"></span>
+            </div>
+            <div id="talks-root"></div>
           </div>
-          <div id="talks-root"></div>
         </section>
 
-        <section id="teaching" class="liquid-glass content-section reveal-section">
-          <div class="section-head-split">
-            <h2 class="section-title">Teaching</h2>
-            <span id="teaching-count" class="count-mono"></span>
+        <section id="experience" class="liquid-glass content-group section-group reveal-section">
+          <div id="education" class="content-subsection">
+            <h2 class="section-title mb-5">Education</h2>
+            <div id="education-root"></div>
           </div>
-          <div id="teaching-root"></div>
-        </section>
-
-        <section id="service" class="liquid-glass content-section reveal-section">
-          <div class="section-head-split">
-            <h2 class="section-title">Service</h2>
-            <span id="service-count" class="count-mono"></span>
+          <div id="internships-jobs" class="content-subsection">
+            <h2 class="section-title mb-5">Internships &amp; Jobs</h2>
+            <div id="experience-root"></div>
           </div>
-          <div id="service-root"></div>
+          <div id="teaching" class="content-subsection">
+            <div class="section-head-split">
+              <h2 class="section-title">Teaching</h2>
+              <span id="teaching-count" class="count-mono"></span>
+            </div>
+            <div id="teaching-root"></div>
+          </div>
+          <div id="service" class="content-subsection">
+            <div class="section-head-split">
+              <h2 class="section-title">Service</h2>
+              <span id="service-count" class="count-mono"></span>
+            </div>
+            <div id="service-root"></div>
+          </div>
         </section>
 
-        <section id="education" class="liquid-glass content-section reveal-section">
-          <h2 class="section-title mb-5">Education</h2>
-          <div id="education-root"></div>
+        <section id="opensource" class="liquid-glass content-group section-group reveal-section">
+          <div class="content-subsection">
+            <h2 class="section-title mb-4">Open Source</h2>
+            <div id="opensource-root"></div>
+          </div>
         </section>
 
-        <section id="experience" class="liquid-glass content-section reveal-section">
-          <h2 class="section-title mb-5">Experience</h2>
-          <div id="experience-root"></div>
+        <section id="contact" class="liquid-glass contact-panel">
+          <h2 class="section-title">Contact</h2>
+          <div id="contact-root"></div>
         </section>
 
         <footer class="liquid-glass site-footer">
           <div id="footer-copy">© 2026 Zhiheng Jin · Built on GitHub Pages</div>
-          <a href="#about" class="back-top-link">
+          <a href="#about-me" class="back-top-link">
             <span>Back to top</span>
             <span id="back-top-icon"></span>
           </a>
@@ -204,12 +189,12 @@
     <span id="toast-text">Copied</span>
   </div>
 
-  <script src="assets/data/bundle.js?v=066636568041" defer></script>
+  <script src="assets/data/bundle.js?v=8fb75249d753" defer></script>
   <script src="assets/js/icons.js?v=4a888cd874b5" defer></script>
   <script src="assets/js/md-parser.js?v=7e7418944abf" defer></script>
-  <script src="assets/js/content-loader.js?v=4cd0b7258d5c" defer></script>
+  <script src="assets/js/content-loader.js?v=58a7ea096eee" defer></script>
   <script src="assets/js/mesh.js?v=cc36652aa953" defer></script>
-  <script src="assets/js/renderers.js?v=27257ab1066d" defer></script>
-  <script src="assets/js/app.js?v=7a4a47c65dde" defer></script>
+  <script src="assets/js/renderers.js?v=91a70f4ba331" defer></script>
+  <script src="assets/js/app.js?v=f791c42cedd9" defer></script>
 </body>
 </html>

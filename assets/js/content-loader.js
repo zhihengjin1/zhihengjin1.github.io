@@ -6,7 +6,6 @@ window.ContentLoader = (function () {
     ['statement', 'content/statement/index.json'],
     ['publications', 'content/publications/index.json'],
     ['opensource', 'content/opensource/index.json'],
-    ['skills', 'content/skills/index.json'],
     ['talks', 'content/talks/index.json'],
     ['teaching', 'content/teaching/index.json'],
     ['service', 'content/service/index.json'],

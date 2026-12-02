@@ -413,20 +413,23 @@
       renderPublications();
     }, 'pub-list');
     safeRender('opensource', () => R.renderOpenSource(data.opensource || []), 'opensource-root');
-    safeRender('skills', () => R.renderSkills(data.skills || []), 'skills-root');
     safeRender('talks', () => R.renderSimpleEntries(data.talks || [], 'talks-root', 'talks-count', 'Talks and invited presentations will appear here.', true), 'talks-root');
     safeRender('teaching', () => R.renderSimpleEntries(data.teaching || [], 'teaching-root', 'teaching-count', 'Teaching activities will appear here.', false), 'teaching-root');
     safeRender('service', () => R.renderSimpleEntries(data.service || [], 'service-root', 'service-count', 'Academic service and peer-review activities will appear here.', false), 'service-root');
     safeRender('education', () => R.renderTimelineCards(data.education || [], 'education-root', true), 'education-root');
     safeRender('experience', () => R.renderTimelineCards(data.experience || [], 'experience-root', false), 'experience-root');
+    safeRender('contact', () => {
+      R.renderContact(data.profile || []);
+      document.querySelectorAll('#contact-root [data-copy-email]').forEach(btn => btn.addEventListener('click', () => copyText(btn.dataset.copyEmail, 'Email copied')));
+    }, 'contact-root');
 
     bindCardGlare(document);
   }
 
   function initObservers() {
-    const sections = Array.from(document.querySelectorAll('main section[id]'));
+    const sections = Array.from(document.querySelectorAll('main .section-group[id]'));
     const navPills = Array.from(document.querySelectorAll('#desktop-nav .nav-pill'));
-    let activeId = 'about';
+    let activeId = 'about-me';
     let clickLockUntil = 0;
     let scrollRaf = false;
 
@@ -451,7 +454,7 @@
       scrollRaf = false;
       if (performance.now() < clickLockUntil) return;
       const anchorY = window.scrollY + 140;
-      let current = sections[0]?.id || 'about';
+      let current = sections[0]?.id || 'about-me';
       for (let i = 0; i < sections.length; i++) {
         if (sections[i].offsetTop <= anchorY) {
           current = sections[i].id;

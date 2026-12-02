@@ -2,7 +2,7 @@
 """Validate manifests, Markdown metadata, enums, and local assets."""
 import json, os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-MODULES = ["profile", "news", "about", "statement", "publications", "opensource", "skills", "talks", "teaching", "service", "education", "experience"]
+MODULES = ["profile", "news", "about", "statement", "publications", "opensource", "talks", "teaching", "service", "education", "experience"]
 PUB_TYPES = {"Journal", "Conference"}
 PUB_STATUSES = {"Submitted", "Under Review", "Major Revision", "Minor Revision", "Accepted", "In Press", "Published"}
 errors, seen_ids = [], set()

@@ -107,7 +107,7 @@ Write the abstract here.
 - Label | icon | URL | style | viewer
 ```
 
-图标允许：`mail`、`github`、`linkedin`、`youtube`、`bilibili`、`globe`、`book-open`、`file-text`、`link`。Email 使用 `mailto:`，点击后自动复制并在右下角提示。PDF 的 `viewer` 写 `pdf`。所有按钮使用同一 Liquid Glass 样式，不再设置 CV 高亮。新增链接只需增加一行，按钮会自动换行和缩放。
+图标允许：`mail`、`github`、`linkedin`、`youtube`、`bilibili`、`globe`、`book-open`、`file-text`、`link`。Email 使用 `mailto:`，点击后自动复制并在右下角提示。PDF 的 `viewer` 写 `pdf`。所有按钮使用同一 Liquid Glass 样式，不再设置 CV 高亮。`## Row` 标题只用于整理 Markdown，网页会把所有链接汇总到同一个自由流式容器中，根据文字长度自动组合、换行和缩放。页面底部 Contact 也自动复用这里的地址（CV 除外），不需要重复维护。
 
 ## Education and experience / 教育与经历
 
@@ -126,9 +126,12 @@ Write the abstract here.
 | `about` | `## Bio`, `## Interests`; interest names can trigger matching publication keywords |
 | `statement` | `## Intro`, `## Rules`, `## Closing` |
 | `opensource` | `title`, `badge`, `meta`, `action`, `url` + description |
-| `skills` | `name`, `github_repo`, `url`, `tag`, `show_stars` |
 | `talks` | `title`, `date`, `venue`, `highlight` + description |
 | `teaching` / `service` | use each module's `example.md` exactly |
+
+## Page geometry / 页面几何分组
+
+导航只对应四个外层区域：`About Me`、`Research`、`Experience`、`Open Source`。原有 Markdown 模块仍按原目录维护：About 与 Statement 归入 About Me；Publications 与 Talks 归入 Research；Education、Experience、Teaching、Service 归入 Experience。这里只改变页面外层几何关系，不改变各模块的数据格式。页面底部 Contact 从 `content/profile/profile.md` 自动生成，不出现在导航栏。
 
 ## Images and PDFs / 图片与 PDF
 

@@ -66,9 +66,10 @@ window.Renderers = (function () {
       ? `<img src="${escapeHtml(meta.avatar)}" alt="${escapeHtml(meta.name_en || '')}" onerror="this.style.display='none';this.nextElementSibling.style.display='block';"><div style="display:none;width:100%;height:100%">${monogramSvg(initials)}</div>`
       : monogramSvg(initials);
 
-    const rowsHtml = Object.values(sections).map(block => {
-      const items = block.split(/\r?\n/).map(l => l.trim()).filter(l => l.startsWith('-'));
-      const pills = items.map(line => {
+    const linkLines = Object.values(sections).flatMap(block =>
+      block.split(/\r?\n/).map(l => l.trim()).filter(l => l.startsWith('-'))
+    );
+    const linksHtml = linkLines.map(line => {
         const parts = line.replace(/^-\s*/, '').split('|').map(s => s.trim());
         const [label, icon, rawUrl, style, viewer] = parts;
         const isEmail = icon === 'mail' || (rawUrl || '').startsWith('mailto:');
@@ -81,8 +82,6 @@ window.Renderers = (function () {
         }
         return `<a href="${escapeHtml(href)}"${target} class="social-pill apple-spring">${svg(icon || 'link', 12)}<span>${escapeHtml(label || '')}</span></a>`;
       }).join('');
-      return `<div class="profile-link-row">${pills}</div>`;
-    }).join('');
 
     document.getElementById('profile-root').innerHTML = `
       <div class="avatar-frame apple-spring"><div class="avatar-inner">${avatarHtml}</div></div>
@@ -95,11 +94,39 @@ window.Renderers = (function () {
         ${meta.major ? `<p class="profile-major">${escapeHtml(meta.major)}</p>` : ''}
         ${meta.affiliation ? `<p class="profile-affil">${escapeHtml(meta.affiliation)}</p>` : ''}
       </div>
-      <div class="profile-links">${rowsHtml}</div>
+      <div class="profile-links profile-link-flow">${linksHtml}</div>
     `;
     if (meta.footer_copyright) {
       document.getElementById('footer-copy').textContent = meta.footer_copyright;
     }
+  }
+
+  function renderContact(docs) {
+    const raw = (docs && docs[0]) || '';
+    const { meta, body } = parseFrontmatterBlock(stripComments(raw));
+    const sections = parseHeadingSections(body);
+    const linkLines = Object.values(sections).flatMap(block =>
+      block.split(/\r?\n/).map(l => l.trim()).filter(l => l.startsWith('-'))
+    );
+    const items = linkLines.map(line => {
+      const [label, icon, rawUrl, , viewer] = line.replace(/^-\s*/, '').split('|').map(s => s.trim());
+      if (!label || label === 'CV') return '';
+      const isEmail = icon === 'mail' || (rawUrl || '').startsWith('mailto:');
+      const value = isEmail ? (rawUrl || '').replace(/^mailto:/i, '').split('?')[0] : (rawUrl || '');
+      const isPdf = viewer === 'pdf' || value.toLowerCase().endsWith('.pdf');
+      const href = isPdf ? `cv.html?file=${encodeURIComponent(value)}` : value;
+      if (isEmail) {
+        return `<button type="button" class="contact-address-item apple-spring" data-copy-email="${escapeHtml(value)}">${svg(icon || 'mail', 15)}<span><strong>${escapeHtml(label)}</strong><small>${escapeHtml(value)}</small></span></button>`;
+      }
+      return `<a class="contact-address-item apple-spring" href="${escapeHtml(href)}"${href.startsWith('http') ? ' target="_blank" rel="noopener noreferrer"' : ''}>${svg(icon || 'link', 15)}<span><strong>${escapeHtml(label)}</strong><small>${escapeHtml(value.replace(/^https?:\/\//, ''))}</small></span></a>`;
+    }).join('');
+    document.getElementById('contact-root').innerHTML = `
+      <div class="contact-copy">
+        <p>For research discussions, academic collaboration, or technical exchange, please use one of the addresses below.</p>
+        ${meta.affiliation ? `<span>${escapeHtml(meta.affiliation)}</span>` : ''}
+      </div>
+      <div class="contact-address-grid">${items}</div>
+    `;
   }
 
   function parseNewsDocs(docs) {
@@ -309,6 +336,7 @@ window.Renderers = (function () {
   return {
     paperDiagramSvg,
     renderProfile,
+    renderContact,
     parseNewsDocs,
     renderAbout,
     renderStatement,
