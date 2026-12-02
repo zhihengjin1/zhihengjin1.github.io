@@ -20,5 +20,4 @@ footer_copyright: © 2026 Zhiheng Jin · Built on GitHub Pages
 - Bilibili | bilibili | https://space.bilibili.com/352777465
 
 ## Row 3
-- Resources | globe | https://zjin73.github.io/
 - Substack | book-open | https://substack.com/@zjin73

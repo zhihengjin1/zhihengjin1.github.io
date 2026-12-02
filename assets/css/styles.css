@@ -845,6 +845,12 @@ html.dark .action-pill.active-pill { background: #2563eb; }
   background: rgba(239, 246, 255, 0.78);
   color: var(--accent-blue);
 }
+.pub-keyword-chip.active {
+  border-color: rgba(15, 37, 68, 0.72);
+  background: rgba(15, 37, 68, 0.9);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 5px 14px -7px rgba(15, 37, 68, 0.72);
+  color: #ffffff;
+}
 html.dark .pub-keyword-chip {
   border-color: rgba(148, 163, 184, 0.22);
   background: rgba(30, 41, 59, 0.56);
@@ -853,6 +859,7 @@ html.dark .pub-keyword-chip {
 }
 html.dark .pub-keyword-chip:hover,
 html.dark .pub-keyword-chip:focus-visible { background: rgba(37, 99, 235, 0.2); color: #bfdbfe; }
+html.dark .pub-keyword-chip.active { border-color: rgba(96, 165, 250, 0.62); background: rgba(37, 99, 235, 0.76); color: #ffffff; }
 
 .pub-title { margin: 0 0 0.35rem; font-family: 'Lora', Georgia, serif; font-size: 1.02rem; font-weight: 700; line-height: 1.38; color: var(--accent-navy); }
 .pub-authors { margin: 0 0 0.25rem; font-size: 0.85rem; color: var(--text-secondary); }

@@ -333,7 +333,7 @@
                 ${pub.year ? `<span class="badge-muted font-mono">${escapeHtml(pub.year)}</span>` : ''}
               </div>
               <div class="pub-tag-set">
-                ${pub.keywords.map(k => `<button type="button" class="pub-keyword-chip apple-spring" data-pub-keyword="${escapeHtml(k)}" aria-label="Filter publications by ${escapeHtml(k)}">${escapeHtml(k)}</button>`).join('')}
+                ${pub.keywords.map(k => `<button type="button" class="pub-keyword-chip apple-spring${state.pubKeyword === k ? ' active' : ''}" data-pub-keyword="${escapeHtml(k)}" aria-pressed="${state.pubKeyword === k}" aria-label="Filter publications by ${escapeHtml(k)}">${escapeHtml(k)}</button>`).join('')}
               </div>
             </div>
             <h3 class="pub-title">${escapeHtml(pub.title)}</h3>
@@ -365,7 +365,8 @@
     });
     list.querySelectorAll('[data-pub-keyword]').forEach(btn => {
       btn.addEventListener('click', () => {
-        state.pubKeyword = btn.getAttribute('data-pub-keyword');
+        const keyword = btn.getAttribute('data-pub-keyword');
+        state.pubKeyword = state.pubKeyword === keyword ? 'All' : keyword;
         state.kwOpen = false;
         buildKeywordChips();
         syncKeywordIslandState();
