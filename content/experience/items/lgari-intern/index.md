@@ -4,7 +4,7 @@ role: Engineering Intern
 period: Aug 2021
 location: Shenyang, China
 highlight: false
-logo:
+logo: content/experience/items/lgari-intern/media/logo.png
 fallback_abbr: LGARI
 fallback_sub: AVIA
 ---

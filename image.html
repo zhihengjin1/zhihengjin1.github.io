@@ -53,7 +53,8 @@
       const image = document.getElementById('viewer-image');
       document.title = title;
       document.getElementById('viewer-title').textContent = title;
-      const closeViewer = () => history.length > 1 ? history.back() : location.assign('index.html#presentations');
+      const cameFromSite = document.referrer.startsWith(`${location.origin}/`) && !document.referrer.includes('/image.html');
+      const closeViewer = () => cameFromSite ? history.back() : location.assign('index.html#presentations');
       document.getElementById('close-btn').addEventListener('click', closeViewer);
       stage.addEventListener('click', event => { if (event.target === stage) closeViewer(); });
       document.addEventListener('keydown', event => { if (event.key === 'Escape') closeViewer(); });
