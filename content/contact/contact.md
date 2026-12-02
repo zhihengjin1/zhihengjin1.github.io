@@ -7,5 +7,5 @@ zjin73@nuaa.edu.cn
 
 | Field | Value |
 |---|---|
-| Facility | Nanjing University of Aeronautics and Astronautics |
-| Address | Jiangning District, Nanjing, China |
+| Facility | Jiangning District, Nanjing, China |
+
