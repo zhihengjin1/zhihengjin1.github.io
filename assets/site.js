@@ -268,7 +268,7 @@ function attachLiquidPointerSheen() {
   let rafId = 0;
   let lastEvent = null;
   document.addEventListener('pointermove', e => {
-    const card = e.target.closest('.work-card, .glass-panel, .workspace-toc');
+    const card = e.target.closest('.work-card, .glass-panel, .workspace-embedded, .workspace-toc');
     if (!card) return;
     lastEvent = { card, x: e.clientX, y: e.clientY };
     if (rafId) return;
