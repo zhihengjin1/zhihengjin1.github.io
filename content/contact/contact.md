@@ -1,4 +1,4 @@
-For research inquiries and collaboration, please write by email.
+For research inquiries, please write by email.
 ## Email
 
 zjin73@nuaa.edu.cn
@@ -7,7 +7,7 @@ zjin73@nuaa.edu.cn
 
 | Field | Value |
 |---|---|
-| Building | No. 29 Jiangjun Avenue |
-| Facility | Jiangning District |
-| City | Nanjing, Jiangsu |
+| Building | D11 |
+| Facility | NUAA |
+| City | Nanjing |
 | Country | China |
