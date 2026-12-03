@@ -11,11 +11,20 @@ on:
 permissions:
   contents: write
 
+# Process content edits one at a time. This prevents two rapid browser uploads
+# from trying to rebuild and push the generated bundle simultaneously.
+concurrency:
+  group: content-bundle-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
