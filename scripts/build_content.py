@@ -14,6 +14,26 @@ MODULES = [
     "opensource", "presentations", "teaching", "service",
     "education", "experience", "contact"
 ]
+AUTO_DISCOVER_MODULES = {
+    "news", "publications", "opensource", "presentations",
+    "teaching", "service", "education", "experience",
+}
+
+
+def discover_markdown(module):
+    """Find publishable Markdown while excluding examples and private drafts."""
+    base = os.path.join(ROOT, "content", module)
+    found = []
+    for directory, dirnames, filenames in os.walk(base):
+        dirnames[:] = sorted(name for name in dirnames if not name.startswith("_"))
+        for filename in sorted(filenames):
+            if not filename.endswith(".md") or filename in {"example.md", "README.md"}:
+                continue
+            full = os.path.join(directory, filename)
+            rel = os.path.relpath(full, ROOT).replace(os.sep, "/")
+            if "/entries/" in rel or "/items/" in rel:
+                found.append(rel)
+    return found
 
 errors = []
 bundle = {}
@@ -42,8 +62,12 @@ for mod in MODULES:
         errors.append(f"content/{mod}/index.json must contain an 'items' array")
         continue
 
+    ordered_items = list(dict.fromkeys(items))
+    if mod in AUTO_DISCOVER_MODULES:
+        ordered_items.extend(rel for rel in discover_markdown(mod) if rel not in ordered_items)
+
     docs = []
-    for rel in items:
+    for rel in ordered_items:
         md_full = os.path.join(ROOT, rel)
         if not os.path.isfile(md_full):
             errors.append(f"Broken link in content/{mod}/index.json -> {rel} does not exist")
