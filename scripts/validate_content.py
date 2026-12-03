@@ -1,14 +1,38 @@
 #!/usr/bin/env python3
-"""Validate manifests, Markdown metadata, enums, and local assets."""
-import json, os, re, sys
+"""Validate single-file Markdown modules, metadata enums, and local assets."""
+import os
+import re
+import sys
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-MODULES = ["profile", "news", "about", "statement", "publications", "opensource", "presentations", "teaching", "service", "education", "experience", "contact"]
+CONTENT_FILES = {
+    "profile": "content/profile/profile.md",
+    "news": "content/news/news.md",
+    "about": "content/about/about.md",
+    "statement": "content/statement/statement.md",
+    "publications": "content/publications/publications.md",
+    "opensource": "content/opensource/opensource.md",
+    "presentations": "content/presentations/presentations.md",
+    "teaching": "content/teaching/teaching.md",
+    "service": "content/service/service.md",
+    "education": "content/education/education.md",
+    "experience": "content/experience/experience.md",
+    "contact": "content/contact/contact.md",
+}
+MULTI_ENTRY_MODULES = {
+    "news", "publications", "opensource", "presentations",
+    "teaching", "service", "education", "experience",
+}
 PUB_TYPES = {"Journal", "Conference"}
 PUB_STATUSES = {"Submitted", "Under Review", "Major Revision", "Minor Revision", "Accepted", "In Press", "Published"}
 PRESENTATION_TYPES = {"Talk", "Poster"}
-AUTO_DISCOVER_MODULES = {"news", "publications", "opensource", "presentations", "teaching", "service", "education", "experience"}
 PLACEHOLDER_MARKERS = ("VIDEO_ID", "BV_ID", "example.com", "presentation-2027-example")
-errors, seen_pub_ids, seen_presentation_ids, seen_news = [], set(), set(), set()
+errors = []
+seen_pub_ids = set()
+seen_presentation_ids = set()
+seen_news = set()
+counts = {module: 0 for module in CONTENT_FILES}
+
 
 def frontmatter(text):
     parts = re.split(r"(?m)^---\s*$", text.strip(), maxsplit=2)
@@ -16,84 +40,102 @@ def frontmatter(text):
     if len(parts) >= 3:
         for line in parts[1].splitlines():
             if ":" in line:
-                key, value = line.split(":", 1); meta[key.strip()] = value.strip()
+                key, value = line.split(":", 1)
+                meta[key.strip()] = value.strip()
     return meta
 
-def discover_markdown(module):
-    base = os.path.join(ROOT, "content", module)
-    found = []
-    for directory, dirnames, filenames in os.walk(base):
-        dirnames[:] = sorted(name for name in dirnames if not name.startswith("_"))
-        for filename in sorted(filenames):
-            if not filename.endswith(".md") or filename in {"example.md", "README.md"}: continue
-            rel = os.path.relpath(os.path.join(directory, filename), ROOT).replace(os.sep, "/")
-            if "/entries/" in rel or "/items/" in rel: found.append(rel)
-    return found
 
-for module in MODULES:
-    base = os.path.join(ROOT, "content", module)
-    manifest_path = os.path.join(base, "index.json")
-    if not os.path.isfile(os.path.join(base, "example.md")): errors.append(f"content/{module}: missing example.md")
-    try: manifest = json.load(open(manifest_path, encoding="utf-8"))
-    except Exception as exc: errors.append(f"content/{module}/index.json: {exc}"); continue
-    if set(manifest) != {"items"} or not isinstance(manifest.get("items"), list):
-        errors.append(f"content/{module}/index.json must contain only one 'items' array"); continue
-    listed = manifest["items"]
-    if len(listed) != len(set(listed)): errors.append(f"content/{module}/index.json: duplicate paths")
-    items = list(dict.fromkeys(listed))
-    if module in AUTO_DISCOVER_MODULES:
-        items.extend(rel for rel in discover_markdown(module) if rel not in items)
-    for rel in items:
-        if not isinstance(rel, str) or not rel.startswith(f"content/{module}/") or ".." in rel:
-            errors.append(f"content/{module}/index.json: unsafe path: {rel}"); continue
-        full = os.path.join(ROOT, rel)
-        if not os.path.isfile(full): errors.append(f"content/{module}/index.json: missing file: {rel}"); continue
-        try: text = open(full, encoding="utf-8").read()
-        except UnicodeDecodeError as exc: errors.append(f"{rel}: not UTF-8 ({exc})"); continue
-        meta = frontmatter(text)
-        if any(marker in text for marker in PLACEHOLDER_MARKERS):
-            errors.append(f"{rel}: contains an example placeholder; replace or remove it")
+def split_entries(text):
+    if "<!-- CONTENT START -->" not in text:
+        return []
+    content = text.split("<!-- CONTENT START -->", 1)[1]
+    return [part.strip() for part in content.split("<!-- ITEM -->")[1:] if part.strip()]
+
+
+def resolve_local(module, value):
+    if value.startswith("media/"):
+        return os.path.join(ROOT, "content", module, value)
+    return os.path.join(ROOT, value)
+
+
+for module, rel in CONTENT_FILES.items():
+    full = os.path.join(ROOT, rel)
+    if not os.path.isfile(full):
+        errors.append(f"{rel}: required module file is missing")
+        continue
+    try:
+        text = open(full, encoding="utf-8").read()
+    except UnicodeDecodeError as exc:
+        errors.append(f"{rel}: not UTF-8 ({exc})")
+        continue
+    if "\ufffd" in text:
+        errors.append(f"{rel}: contains a replacement character (encoding problem)")
+
+    docs = split_entries(text) if module in MULTI_ENTRY_MODULES else [text]
+    counts[module] = len(docs)
+    if module in MULTI_ENTRY_MODULES and not docs and module != "service":
+        errors.append(f"{rel}: no entries found below '<!-- CONTENT START -->'")
+
+    for position, doc in enumerate(docs, 1):
+        label = f"{rel} item #{position}"
+        meta = frontmatter(doc)
+        if any(marker in doc for marker in PLACEHOLDER_MARKERS):
+            errors.append(f"{label}: contains an example placeholder; replace or remove it")
+
         for key in ("image", "avatar", "logo"):
-            val = meta.get(key, "")
-            if val and not val.startswith(("http://", "https://", "data:")) and not os.path.isfile(os.path.join(ROOT, val)):
-                errors.append(f"{rel}: missing {key}: {val}")
+            value = meta.get(key, "")
+            if value and not value.startswith(("http://", "https://", "data:")) and not os.path.isfile(resolve_local(module, value)):
+                errors.append(f"{label}: missing {key}: {value}")
+
         if module == "publications":
             for key in ("id", "title", "authors", "type", "status", "year"):
-                if not meta.get(key): errors.append(f"{rel}: missing '{key}'")
-            if meta.get("id") in seen_pub_ids: errors.append(f"{rel}: duplicate publication id '{meta.get('id')}'")
-            seen_pub_ids.add(meta.get("id"))
-            if meta.get("type") not in PUB_TYPES: errors.append(f"{rel}: type must be Journal or Conference")
-            if meta.get("status") not in PUB_STATUSES: errors.append(f"{rel}: unsupported status '{meta.get('status')}'")
+                if not meta.get(key): errors.append(f"{label}: missing '{key}'")
+            pub_id = meta.get("id", "")
+            if pub_id in seen_pub_ids: errors.append(f"{label}: duplicate publication id '{pub_id}'")
+            seen_pub_ids.add(pub_id)
+            if meta.get("type") not in PUB_TYPES: errors.append(f"{label}: type must be Journal or Conference")
+            if meta.get("status") not in PUB_STATUSES: errors.append(f"{label}: unsupported status '{meta.get('status')}'")
             arxiv = meta.get("arxiv_url", "")
-            if arxiv and not re.match(r"^https://(www\.)?arxiv\.org/(abs|pdf)/", arxiv): errors.append(f"{rel}: invalid arxiv_url")
+            if arxiv and not re.match(r"^https://(www\.)?arxiv\.org/(abs|pdf)/", arxiv): errors.append(f"{label}: invalid arxiv_url")
+            paper = meta.get("paper_url", "")
+            if paper and not paper.startswith(("http://", "https://")) and not os.path.isfile(resolve_local(module, paper)):
+                errors.append(f"{label}: missing paper_url: {paper}")
+
         if module == "news":
             for key in ("date", "title"):
-                if not meta.get(key): errors.append(f"{rel}: missing '{key}'")
+                if not meta.get(key): errors.append(f"{label}: missing '{key}'")
             fingerprint = (meta.get("date", ""), meta.get("title", "").casefold())
-            if fingerprint in seen_news: errors.append(f"{rel}: duplicate news date and title")
+            if fingerprint in seen_news: errors.append(f"{label}: duplicate news date and title")
             seen_news.add(fingerprint)
+
         if module == "presentations":
             for key in ("id", "type", "title", "event", "location", "date", "date_sort"):
-                if not meta.get(key): errors.append(f"{rel}: missing '{key}'")
-            if meta.get("id") in seen_presentation_ids: errors.append(f"{rel}: duplicate presentation id '{meta.get('id')}'")
-            seen_presentation_ids.add(meta.get("id"))
-            if meta.get("type") not in PRESENTATION_TYPES: errors.append(f"{rel}: type must be Talk or Poster")
-            if meta.get("date_sort") and not re.match(r"^\d{4}-\d{2}-\d{2}$", meta["date_sort"]): errors.append(f"{rel}: date_sort must use YYYY-MM-DD")
-            val = meta.get("pdf_url", "")
-            if val and not val.startswith(("http://", "https://")) and not os.path.isfile(os.path.join(ROOT, val)):
-                errors.append(f"{rel}: missing pdf_url: {val}")
-            for val in [v.strip() for v in meta.get("pictures", "").split(",") if v.strip()]:
-                if not val.startswith(("http://", "https://", "data:")) and not os.path.isfile(os.path.join(ROOT, val)):
-                    errors.append(f"{rel}: missing picture: {val}")
-            replay_match = re.search(r"(?ms)^## Replays\s*$\n(.*?)(?=^## |\Z)", text)
+                if not meta.get(key): errors.append(f"{label}: missing '{key}'")
+            item_id = meta.get("id", "")
+            if item_id in seen_presentation_ids: errors.append(f"{label}: duplicate presentation id '{item_id}'")
+            seen_presentation_ids.add(item_id)
+            if meta.get("type") not in PRESENTATION_TYPES: errors.append(f"{label}: type must be Talk or Poster")
+            if meta.get("date_sort") and not re.match(r"^\d{4}-\d{2}-\d{2}$", meta["date_sort"]): errors.append(f"{label}: date_sort must use YYYY-MM-DD")
+            pdf = meta.get("pdf_url", "")
+            if pdf and not pdf.startswith(("http://", "https://")) and not os.path.isfile(resolve_local(module, pdf)):
+                errors.append(f"{label}: missing pdf_url: {pdf}")
+            for picture in [value.strip() for value in meta.get("pictures", "").split(",") if value.strip()]:
+                if not picture.startswith(("http://", "https://", "data:")) and not os.path.isfile(resolve_local(module, picture)):
+                    errors.append(f"{label}: missing picture: {picture}")
+            replay_match = re.search(r"(?ms)^## Replays\s*$\n(.*?)(?=^## |\Z)", doc)
             if replay_match:
-                for line in [x.strip() for x in replay_match.group(1).splitlines() if x.strip().startswith("-")]:
-                    parts = [x.strip() for x in line[1:].split("|", 1)]
+                for line in [value.strip() for value in replay_match.group(1).splitlines() if value.strip().startswith("-")]:
+                    parts = [value.strip() for value in line[1:].split("|", 1)]
                     if len(parts) != 2 or not parts[0] or not re.match(r"^https://", parts[1]):
-                        errors.append(f"{rel}: replay must use '- Platform | https://...' format")
+                        errors.append(f"{label}: replay must use '- Platform | https://...' format")
 
 if errors:
     print("VALIDATION FAILED")
-    for error in errors: print(" -", error)
+    for error in errors:
+        print(" -", error)
     sys.exit(1)
-print(f"VALIDATION PASSED: {len(MODULES)} modules; {len(seen_pub_ids)} publications; {len(seen_presentation_ids)} presentations.")
+
+print(
+    "VALIDATION PASSED: "
+    + "; ".join(f"{module}={count}" for module, count in counts.items())
+)

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Validate content/<module>/index.json + UTF-8 .md files and compile into assets/data/bundle.js for zero-latency loading."""
-import json
+"""Validate the single-file Markdown content system and build a static bundle."""
 import hashlib
+import json
 import os
 import re
 import subprocess
@@ -9,143 +9,109 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "validate_content.py")], check=True)
-MODULES = [
-    "profile", "news", "about", "statement", "publications",
-    "opensource", "presentations", "teaching", "service",
-    "education", "experience", "contact"
-]
-AUTO_DISCOVER_MODULES = {
+
+CONTENT_FILES = {
+    "profile": "content/profile/profile.md",
+    "news": "content/news/news.md",
+    "about": "content/about/about.md",
+    "statement": "content/statement/statement.md",
+    "publications": "content/publications/publications.md",
+    "opensource": "content/opensource/opensource.md",
+    "presentations": "content/presentations/presentations.md",
+    "teaching": "content/teaching/teaching.md",
+    "service": "content/service/service.md",
+    "education": "content/education/education.md",
+    "experience": "content/experience/experience.md",
+    "contact": "content/contact/contact.md",
+}
+MULTI_ENTRY_MODULES = {
     "news", "publications", "opensource", "presentations",
     "teaching", "service", "education", "experience",
 }
 
 
-def discover_markdown(module):
-    """Find publishable Markdown while excluding examples and private drafts."""
-    base = os.path.join(ROOT, "content", module)
-    found = []
-    for directory, dirnames, filenames in os.walk(base):
-        dirnames[:] = sorted(name for name in dirnames if not name.startswith("_"))
-        for filename in sorted(filenames):
-            if not filename.endswith(".md") or filename in {"example.md", "README.md"}:
-                continue
-            full = os.path.join(directory, filename)
-            rel = os.path.relpath(full, ROOT).replace(os.sep, "/")
-            if "/entries/" in rel or "/items/" in rel:
-                found.append(rel)
-    return found
+def split_entries(text):
+    """Return entries in file order; maintainers add new entries at the top."""
+    if "<!-- CONTENT START -->" not in text:
+        return []
+    content = text.split("<!-- CONTENT START -->", 1)[1]
+    return [part.strip() + "\n" for part in content.split("<!-- ITEM -->")[1:] if part.strip()]
 
-errors = []
+
+def expand_media_paths(module, text):
+    """Allow media/file.ext paths beside the module Markdown."""
+    prefix = f"content/{module}/"
+    for key in ("image", "avatar", "logo", "pdf_url", "paper_url"):
+        text = re.sub(rf"(?m)^({key}:[ \t]*)media/", rf"\1{prefix}media/", text)
+    text = re.sub(
+        r"(?m)^(pictures:[ \t]*)([^\r\n]+)$",
+        lambda match: match.group(1) + ", ".join(
+            prefix + value.strip() if value.strip().startswith("media/") else value.strip()
+            for value in match.group(2).split(",")
+        ),
+        text,
+    )
+    return text
+
+
 bundle = {}
-total_md = 0
 total_img = 0
 
-for mod in MODULES:
-    mod_dir = os.path.join(ROOT, "content", mod)
-    manifest_path = os.path.join(mod_dir, "index.json")
-    example_path = os.path.join(mod_dir, "example.md")
-
-    if not os.path.isfile(manifest_path):
-        errors.append(f"Missing manifest: content/{mod}/index.json")
-        continue
-    if not os.path.isfile(example_path):
-        errors.append(f"Missing template: content/{mod}/example.md")
-
+for module, rel in CONTENT_FILES.items():
+    full = os.path.join(ROOT, rel)
     try:
-        manifest = json.loads(open(manifest_path, "r", encoding="utf-8").read())
-    except Exception as exc:
-        errors.append(f"Invalid JSON in content/{mod}/index.json: {exc}")
-        continue
+        text = open(full, "r", encoding="utf-8").read().lstrip("\ufeff")
+    except UnicodeDecodeError as exc:
+        raise SystemExit(f"UTF-8 encoding error in {rel}: {exc}")
 
-    items = manifest.get("items")
-    if not isinstance(items, list):
-        errors.append(f"content/{mod}/index.json must contain an 'items' array")
-        continue
+    docs = split_entries(text) if module in MULTI_ENTRY_MODULES else [text]
+    docs = [expand_media_paths(module, doc) for doc in docs]
+    bundle[module] = docs
 
-    ordered_items = list(dict.fromkeys(items))
-    if mod in AUTO_DISCOVER_MODULES:
-        ordered_items.extend(rel for rel in discover_markdown(mod) if rel not in ordered_items)
-
-    docs = []
-    for rel in ordered_items:
-        md_full = os.path.join(ROOT, rel)
-        if not os.path.isfile(md_full):
-            errors.append(f"Broken link in content/{mod}/index.json -> {rel} does not exist")
-            continue
-        try:
-            text = open(md_full, "r", encoding="utf-8").read().lstrip("\ufeff")
-        except UnicodeDecodeError as exc:
-            errors.append(f"UTF-8 encoding error in {rel}: {exc}")
-            continue
-        if "\ufffd" in text:
-            errors.append(f"Replacement character (mojibake) detected in {rel}")
-
+    for doc in docs:
         for key in ("image", "avatar", "logo"):
-            m = re.search(rf"(?m)^{key}:[ \t]*([^\r\n]+)$", text)
-            if m:
-                val = m.group(1).strip()
-                if val and not val.startswith(("http://", "https://", "data:")):
-                    if not os.path.isfile(os.path.join(ROOT, val)):
-                        errors.append(f"Missing local image in {rel} ({key}: {val})")
-                    else:
-                        total_img += 1
-        docs.append(text)
-        total_md += 1
-
-    bundle[mod] = docs
-
-if errors:
-    print("BUILD / VALIDATION FAILED:")
-    for e in errors:
-        print("  -", e)
-    sys.exit(1)
+            match = re.search(rf"(?m)^{key}:[ \t]*([^\r\n]+)$", doc)
+            if match:
+                value = match.group(1).strip()
+                if value and not value.startswith(("http://", "https://", "data:")):
+                    total_img += 1
 
 out_path = os.path.join(ROOT, "assets/data/bundle.js")
-os.makedirs(os.path.dirname(out_path), exist_ok=True)
 js_payload = (
     "/* Auto-generated by scripts/build_content.py — zero-latency static content bundle */\n"
     "window.__CONTENT_BUNDLE__ = "
     + json.dumps(bundle, ensure_ascii=False, separators=(",", ":"))
     + ";\n"
 )
-with open(out_path, "w", encoding="utf-8", newline="\n") as f:
-    f.write(js_payload)
+with open(out_path, "w", encoding="utf-8", newline="\n") as handle:
+    handle.write(js_payload)
 
-# Give the content bundle a deterministic URL derived from its contents. This
-# keeps normal browser caching fast while preventing a refreshed HTML page from
-# loading an older bundle after a content update.
 bundle_version = hashlib.sha256(js_payload.encode("utf-8")).hexdigest()[:12]
 index_path = os.path.join(ROOT, "index.html")
 index_html = open(index_path, "r", encoding="utf-8").read()
 versioned_html = re.sub(
-    r'assets/data/bundle\.js(?:\?v=[a-f0-9]+)?',
-    f'assets/data/bundle.js?v={bundle_version}',
+    r"assets/data/bundle\.js(?:\?v=[a-f0-9]+)?",
+    f"assets/data/bundle.js?v={bundle_version}",
     index_html,
 )
 
-# Fingerprint the presentation assets too. Browsers can cache them aggressively
-# because a code/style change produces a new URL automatically.
 for asset_rel in (
-    "assets/css/styles.css",
-    "assets/js/icons.js",
-    "assets/js/md-parser.js",
-    "assets/js/content-loader.js",
-    "assets/js/mesh.js",
-    "assets/js/renderers.js",
-    "assets/js/app.js",
+    "assets/css/styles.css", "assets/js/icons.js", "assets/js/md-parser.js",
+    "assets/js/content-loader.js", "assets/js/mesh.js",
+    "assets/js/renderers.js", "assets/js/app.js",
 ):
-    asset_bytes = open(os.path.join(ROOT, asset_rel), "rb").read()
-    asset_version = hashlib.sha256(asset_bytes).hexdigest()[:12]
+    asset_version = hashlib.sha256(open(os.path.join(ROOT, asset_rel), "rb").read()).hexdigest()[:12]
     versioned_html = re.sub(
-        re.escape(asset_rel) + r'(?:\?v=[a-f0-9]+)?',
-        f'{asset_rel}?v={asset_version}',
+        re.escape(asset_rel) + r"(?:\?v=[a-f0-9]+)?",
+        f"{asset_rel}?v={asset_version}",
         versioned_html,
     )
+
 if versioned_html != index_html:
-    with open(index_path, "w", encoding="utf-8", newline="\n") as f:
-        f.write(versioned_html)
+    with open(index_path, "w", encoding="utf-8", newline="\n") as handle:
+        handle.write(versioned_html)
 
 print(
     f"BUILT assets/data/bundle.js?v={bundle_version} ({len(js_payload)} bytes) — "
-    f"{len(MODULES)} modules, {total_md} UTF-8 .md files, {total_img} local figures passed."
+    f"{len(CONTENT_FILES)} module Markdown files, {total_img} local figures passed."
 )
