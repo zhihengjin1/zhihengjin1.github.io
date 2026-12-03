@@ -238,7 +238,7 @@ window.Renderers = (function () {
         title: meta.title || '',
         detail: body || ''
       };
-    });
+    }).sort((a, b) => String(b.date).localeCompare(String(a.date)));
   }
 
   function renderAbout(docs, onTagClick) {
